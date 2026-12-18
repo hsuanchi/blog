@@ -5,14 +5,28 @@
     <link>https://www.maxlist.xyz/</link>
     <description>行銷、數據分析、與 Python</description>
     <language>zh-TW</language>
-    <lastBuildDate>Sat, 21 Nov 2026 05:38:34 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 08:09:44 GMT</lastBuildDate>
     <atom:link href="https://www.maxlist.xyz/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Python 數據分析 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/analytics/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/analytics/</guid>
+      <pubDate>Fri, 18 Dec 2026 08:05:29 GMT</pubDate>
+      <description>分類: Python 數據分析 &lt;img width=&quot;1896&quot; height=&quot;1066&quot; src=&quot;https://www.maxlist.xyz/wp-content/uploads/2024/08/電商小細節-1.jpg&quot; class=&quot;attachment-large-thumb size-large-t…</description>
+    </item>
     <item>
       <title>All posts 彙整 - Max行銷誌</title>
       <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/</link>
       <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/</guid>
-      <pubDate>Sat, 21 Nov 2026 05:36:02 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 08:05:29 GMT</pubDate>
       <description>Max行銷誌全部 184 篇文章，涵蓋行銷、數據分析、Python、資料工程、咖啡地圖、NetSuite 與瀏覽器工具教學。</description>
+    </item>
+    <item>
+      <title>【電商數據分析】讀懂顧客的購買習慣，用兩張圖找出加購與回購的機會</title>
+      <link>https://www.maxlist.xyz/post/market-basket-analysis/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/post/market-basket-analysis/</guid>
+      <pubDate>Fri, 18 Dec 2026 03:16:00 GMT</pubDate>
+      <description>從一家咖啡店的 3,295 筆模擬訂單，看哪些商品一起買、顧客下次買什麼。透過商品關聯網絡圖、購買路徑桑基圖和支持度、信賴度、提升度圖解，找出加購與回購的機會。</description>
     </item>
     <item>
       <title>數據自動化 彙整 - Max行銷誌</title>
@@ -190,13 +204,6 @@
       <description>本篇教學將帶你快速安裝 n8n：將帶大家使用 Zeabur 部署自己的 n8n，過程中不需要自己架設伺服器，也不用處理繁瑣的網路設定與憑證 SSL 安裝。只要幾個按鍵簡單步驟，你就能在 3 分鐘內啟動 n8n，自由串接各種服務、開始你的工作流程自動化。 選擇架設 n8n 的方式 要使用 n8n，首先你得決定把它「架在…</description>
     </item>
     <item>
-      <title>Python 數據分析 彙整 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/category/analytics/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/category/analytics/</guid>
-      <pubDate>Thu, 05 Sep 2024 12:09:26 GMT</pubDate>
-      <description>分類: Python 數據分析 &lt;img width=&quot;1896&quot; height=&quot;1066&quot; src=&quot;https://www.maxlist.xyz/wp-content/uploads/2024/08/電商小細節-1.jpg&quot; class=&quot;attachment-large-thumb size-large-t…</description>
-    </item>
-    <item>
       <title>All posts 彙整 - 第 2 頁，總計 20 頁 - Max行銷誌</title>
       <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/2/</link>
       <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/2/</guid>
@@ -209,13 +216,6 @@
       <guid isPermaLink="true">https://www.maxlist.xyz/post/page-optimize/</guid>
       <pubDate>Mon, 05 Aug 2024 09:54:23 GMT</pubDate>
       <description>▍不斷奔跑：更多實驗，更快成長 Airbnb、Amazon、Booking.com、Netflix 和 Uber 等都有著實驗文化精神。這種快速且持續的實驗和迭代，使產品能夠精確地滿足用戶需求並迅速應對市場變化。 Amazon 每年進行約 12,000 次實驗，甚至允許賣家進行商品頁面的 A/B 測試；Booking…</description>
-    </item>
-    <item>
-      <title>FastAPI Contributor 繁體中文翻譯計畫 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/fastapi-contributor/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/fastapi-contributor/</guid>
-      <pubDate>Sun, 14 Apr 2024 13:46:06 GMT</pubDate>
-      <description>嗨你好，我是 Max，很歡迎你一起參與 FastAPI 繁體中文翻譯計畫，希望這份紀錄對你在開始第一篇翻譯時有幫助 🙂 ㄧ. 起手式 Fork FastAPI 首先到 FastAPI (https://github.com/tiangolo/fastapi)，點擊右上角的 Fork 專案 接下來到本地終端機 git…</description>
     </item>
   </channel>
 </rss>

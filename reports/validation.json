@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-11-21T17:17:12.335Z",
+  "generatedAt": "2026-12-18T08:10:50.611Z",
   "files": {
-    "total": 10424,
-    "html": 854,
-    "assets": 9570
+    "total": 10430,
+    "html": 855,
+    "assets": 9575
   },
   "componentCoverage": {
-    "header": 854,
-    "sidebar": 185,
-    "footer": 854
+    "header": 855,
+    "sidebar": 186,
+    "footer": 855
   },
   "offlineCoverage": {
-    "runtime": 854,
-    "pagesWithoutPreloader": 854
+    "runtime": 855,
+    "pagesWithoutPreloader": 855
   },
   "analytics": {
-    "pagesWithGtm": 854,
+    "pagesWithGtm": 855,
     "gtmContainer": "GTM-WSG8N3Q",
     "ga4Delivery": "via-gtm",
     "ga4MeasurementId": "G-YR986G8PX3"
   },
   "seo": {
-    "pagesWithCanonical": 853,
+    "pagesWithCanonical": 854,
     "missingDescriptions": [],
     "missingIndexableH1": [],
     "missingImageAlts": [],
@@ -30,19 +30,19 @@
   },
   "generatedFeatures": {
     "staticFixesStylesheet": true,
-    "searchIndexDocuments": 185,
+    "searchIndexDocuments": 186,
     "cname": "www.maxlist.xyz",
     "obsoleteCommercePaths": []
   },
   "urlMigration": {
     "migratedPosts": 178,
-    "addedStaticPosts": 7,
-    "expectedPosts": 185,
-    "actualPosts": 185,
+    "addedStaticPosts": 8,
+    "expectedPosts": 186,
+    "actualPosts": 186,
     "migratedImages": 9418,
-    "addedStaticImages": 22,
-    "expectedImages": 9440,
-    "actualImages": 9440,
+    "addedStaticImages": 25,
+    "expectedImages": 9443,
+    "actualImages": 9443,
     "legacyDatedPostFiles": [],
     "legacyUploadImages": [],
     "staleLegacyReferences": [],
@@ -53,7 +53,7 @@
     "yearMismatches": [],
     "missingArchives": [],
     "articleCounts": {
-      "total": 185,
+      "total": 186,
       "byYear": {
         "2018": 31,
         "2019": 35,
@@ -63,7 +63,7 @@
         "2023": 14,
         "2024": 4,
         "2025": 8,
-        "2026": 8
+        "2026": 9
       }
     },
     "countMismatches": []
@@ -82,15 +82,15 @@
     "missingAuthorSections": []
   },
   "articleDates": {
-    "headersChecked": 185,
+    "headersChecked": 186,
     "errors": []
   },
   "articleMetadata": {
-    "headersChecked": 185,
+    "headersChecked": 186,
     "errors": []
   },
   "externalLinkNavigation": {
-    "linksChecked": 790,
+    "linksChecked": 791,
     "linksMissingAttributes": []
   },
   "netsuiteImageNavigation": {

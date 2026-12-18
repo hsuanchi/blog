@@ -1,0 +1,224 @@
+<div id="intro" class="mb-opening">
+<p>顧客買咖啡豆，你會推薦他加購濾紙，還是多帶一包豆子？幾週後寄回購信，你的答案還會一樣嗎？我們把同一家咖啡店的 3,295 筆模擬訂單畫成兩張圖，看看顧客怎麼選。</p>
+<figure class="mb-duo" aria-label="同一家咖啡店，從兩張圖看加購與回購">
+<a href="#network-graph">
+<span class="mb-duo-title">這次一起買什麼？</span>
+<span class="mb-duo-chart"><img src="/image/market-basket-analysis/network.png" width="770" height="542" alt="商品關聯網絡圖中，咖啡豆和濾紙之間的線最粗。"></span>
+<span class="mb-duo-result">最常和咖啡豆一起買的是<strong>濾紙</strong>。</span>
+<span class="mb-duo-link">看商品關聯網絡圖<span aria-hidden="true">↓</span></span>
+</a>
+<a href="#sankey-diagram">
+<span class="mb-duo-title">下次回來買什麼？</span>
+<span class="mb-duo-chart"><img src="/image/market-basket-analysis/sankey.png" width="772" height="620" alt="購買路徑桑基圖中，從首購咖啡豆出發，最寬的流線通往第二次買咖啡豆。"></span>
+<span class="mb-duo-result">首購咖啡豆，第二單最常買的還是<strong>咖啡豆</strong>。</span>
+<span class="mb-duo-link">看購買路徑桑基圖<span aria-hidden="true">↓</span></span>
+</a>
+</figure>
+</div>
+
+<details class="mb-toc" open><summary>文章目錄</summary>
+<ol>
+<li><a href="#bestsellers">熱銷排行榜看不出什麼？</a></li>
+<li><a href="#basket">哪些商品常被一起買？商品關聯網絡圖</a>
+<ul>
+<li><a href="#metrics">圖解支持度、信賴度與提升度</a></li>
+<li><a href="#metric-cases">買咖啡豆時，值得推薦濾紙嗎？</a></li>
+</ul></li>
+<li><a href="#journey">顧客下次買什麼？購買路徑桑基圖</a></li>
+<li><a href="#compare">同一項商品，這次和下次該推薦什麼？</a></li>
+<li><a href="#roles">銷量低的商品，該下架嗎？</a></li>
+<li><a href="#closing">把推薦放在顧客需要的時候</a></li>
+<li><a href="#reading">其他延伸閱讀</a></li>
+</ol></details>
+
+<h2 id="bestsellers">一、熱銷排行榜看不出什麼？</h2>
+<p>咖啡豆出現在 <strong>1,430 筆訂單</strong>裡，排名第一。光看這個數字，在手沖壺的商品頁推薦咖啡豆，似乎很合理。</p>
+
+<figure class="mb-figure" id="sales-ranking">
+<div class="mb-window">
+<div class="mb-bar">
+  <b>商品熱銷排行</b>
+  <div class="mb-scope" role="group" aria-label="切換排行的訂單範圍">
+    <button type="button" data-scope="store" aria-pressed="true">全店訂單</button>
+    <button type="button" data-scope="kettle" aria-pressed="false">手沖壺訂單</button>
+  </div>
+</div>
+<div class="mb-ranking" aria-live="polite" aria-atomic="true">
+  <div class="mb-rank-title">全店 3,295 筆訂單中，最常出現的六項商品</div>
+  <div class="mb-bars">咖啡豆以 1,430 筆排名第一，濾杯以 384 筆排名第六。</div>
+</div>
+</div>
+<figcaption>依訂單筆數排名。同一筆訂單買了兩包咖啡豆，仍只算一筆。</figcaption>
+</figure>
+
+<p>但這 1,430 筆訂單裡，顧客買手沖壺時順手帶一包豆子，算一筆。買了壺，隔兩週才回來買豆子，也算一筆。<strong>排行榜把兩種買法加在一起，卻看不出推薦的時機。</strong></p>
+<p><strong>結帳前，我會先試著推薦濾杯。</strong>把上圖切到「手沖壺訂單」，全店第六名的濾杯就成了第一名。540 筆手沖壺訂單裡，有 324 筆也買了濾杯，只有 135 筆也買了咖啡豆。</p>
+<p><strong>寄回購信時，我會介紹咖啡豆。</strong>第一次買手沖壺的顧客中，有 300 人在 90 天內回來下第二單，其中 210 人買了咖啡豆。</p>
+<p class="mb-note">本文以 1,800 位顧客的模擬交易為例，統計每人首購後 90 天內的前三筆訂單，共 3,295 筆。</p>
+
+<h2 id="basket">二、哪些商品常被一起買？</h2>
+<p><strong>購物車關聯分析（Market Basket Analysis）</strong>看的是同一筆訂單裡有哪些商品。把常見的搭配畫成<strong>商品關聯網絡圖（Network Graph）</strong>，兩件商品一起結帳的次數越多，線就越粗。從咖啡豆出發，最粗的線連到濾紙。</p>
+
+<figure class="mb-figure" id="network-graph">
+<div class="mb-label">互動圖 01　商品關聯網絡圖</div>
+<div class="mb-window">
+<div class="mb-bar"><b>哪些商品一起結帳？</b><button type="button" id="basket-all">看全部</button></div>
+<div id="basket-map" class="mb-plot" role="group" aria-label="19 種商品的同單關聯。選擇商品查看搭配與比例"></div>
+<div class="mb-detail" id="basket-pairs" aria-live="polite">1,430 筆含咖啡豆的訂單中，有 350 筆也買了濾紙。</div>
+</div>
+<figcaption>點選商品，珊瑚紅線會標出最常一起買的搭配。百分比表示含有選定商品的訂單中，有多少也買了另一件商品。</figcaption>
+</figure>
+
+<h3 id="metrics">圖解支持度、信賴度與提升度</h3>
+<p>假設今天有 10 筆訂單。5 筆買了咖啡豆，其中 <strong>3 筆也買了濾紙</strong>。這 3 筆占 30% 還是 60%？答案要看你把哪些訂單算進來。</p>
+
+<figure class="mb-figure" id="metric-basics">
+<div class="mb-window">
+<div class="mb-bar"><b>咖啡豆和濾紙，常一起買嗎？</b></div>
+<div class="mb-lesson">
+<div class="mb-step-row">
+  <div class="mb-question"><b>全店有幾成訂單兩樣都買？</b><span>支持度 <strong>30%</strong></span></div>
+  <div class="mb-tally">
+    <div class="mb-receipts" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <span>全店 10 筆中，<b>3 筆</b>兩樣都買。</span>
+  </div>
+</div>
+<div class="mb-step-row">
+  <div class="mb-question"><b>買咖啡豆的訂單裡，有幾成也買濾紙？</b><span>信賴度 <strong>60%</strong></span></div>
+  <div class="mb-tally">
+    <div class="mb-receipts" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <span>只看買咖啡豆的 5 筆，還是那 <b>3 筆</b>。</span>
+  </div>
+</div>
+<div class="mb-step-row">
+  <div class="mb-question"><b>買咖啡豆時，買濾紙的比例是全店的幾倍？</b><span>提升度 <strong>1.5 倍</strong></span></div>
+  <div class="mb-extra">另有 1 筆只買濾紙，所以全店有 4 筆買了濾紙。</div>
+  <div class="mb-lesson-rate"><span>全店訂單 <small>4 / 10 筆</small></span><i aria-hidden="true" style="--share:40%"></i><b>40%</b></div>
+  <div class="mb-lesson-rate"><span>咖啡豆訂單 <small>3 / 5 筆</small></span><i aria-hidden="true" style="--share:60%"></i><b>60%</b></div>
+  <div class="mb-verdict">買咖啡豆時，買濾紙的比例是全店的 <b>1.5 倍</b>（60% ÷ 40%）。</div>
+</div>
+</div>
+</div>
+<figcaption>提升度等於 1 時，買濾紙的比例和全店一樣。大於 1 代表更常買，小於 1 代表較少買。<a href="https://docs.oracle.com/en/database/oracle/oracle-database/18/dmapi/apriori.html" target="_blank" rel="noopener noreferrer">三項指標的定義</a></figcaption>
+</figure>
+
+<h3 id="metric-cases">買咖啡豆時，值得推薦濾紙嗎？</h3>
+<p>你想在購物車裡加一句「濾紙還夠用嗎？」先看看剛才那 10 張收據。</p>
+
+<h4 class="mb-case" id="support"><span>支持度</span>這兩樣常一起買嗎？</h4>
+<p>10 張收據裡，有 <strong>3 張</strong>同時列出咖啡豆和濾紙，剛好占三成。</p>
+
+<h4 class="mb-case" id="confidence"><span>信賴度</span>買豆子時，幾成也買濾紙？</h4>
+<p>把沒買咖啡豆的收據拿走。桌上只剩 5 張，買了濾紙的還是<strong>同樣那 3 張</strong>。現在，3 張占了 5 張的六成。</p>
+
+<h4 class="mb-case" id="lift"><span>提升度</span>六成算高嗎？</h4>
+<p>全店 10 筆訂單中，有 4 筆買了濾紙，換算成每 5 筆，平均就有 2 筆。</p>
+<div class="mb-five" role="group" aria-label="每 5 筆訂單中有幾筆買了濾紙">
+  <div><span>全店平均</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>每 5 筆有 <b>2 筆</b>買濾紙</span></div>
+  <div><span>咖啡豆訂單</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>每 5 筆有 <b>3 筆</b>買濾紙</span></div>
+</div>
+<p>3 是 2 的 <strong>1.5 倍</strong>。換句話說，買咖啡豆時，顧客比平常更常買濾紙。</p>
+
+<p><strong>我會試，但只提醒購物車裡有咖啡豆、還沒放濾紙的顧客。</strong>這 1.5 倍說的是顧客原本的購買習慣。加了提醒能多賣幾包，還得另外測試。</p>
+
+<details class="mb-more-rates">
+<summary>展開查看網絡圖裡的兩組搭配</summary>
+<figure class="mb-figure" id="metric-figure">
+<div class="mb-window">
+<div class="mb-bar"><b>跟全店平均比一比</b><button type="button" id="show-counts" aria-expanded="false" aria-controls="pair-rates">看筆數</button></div>
+<div id="pair-rates">
+  <div class="mb-pair-study" data-base="咖啡豆" data-extra="濾紙">
+    <div class="mb-study-title"><b>買濾紙的比例</b><span>提升度 <strong>1.69 倍</strong></span></div>
+    <div class="mb-rate"><span>全店訂單</span><i aria-hidden="true" style="--share:14.4%"></i><b>14.4%</b><small hidden>476 / 3,295 筆</small></div>
+    <div class="mb-rate"><span>咖啡豆訂單</span><i aria-hidden="true" style="--share:24.5%"></i><b>24.5%</b><small hidden>350 / 1,430 筆</small></div>
+    <div class="mb-study-count" hidden>咖啡豆和濾紙一起結帳的 350 筆，占全店訂單的 10.6%（支持度）。</div>
+  </div>
+  <div class="mb-pair-study" data-base="手沖壺" data-extra="咖啡豆">
+    <div class="mb-study-title"><b>買咖啡豆的比例</b><span>提升度 <strong>0.58 倍</strong></span></div>
+    <div class="mb-rate"><span>全店訂單</span><i aria-hidden="true" style="--share:43.4%"></i><b>43.4%</b><small hidden>1,430 / 3,295 筆</small></div>
+    <div class="mb-rate"><span>手沖壺訂單</span><i aria-hidden="true" style="--share:25%"></i><b>25%</b><small hidden>135 / 540 筆</small></div>
+    <div class="mb-study-count" hidden>手沖壺和咖啡豆一起結帳的 135 筆，占全店訂單的 4.1%（支持度）。</div>
+  </div>
+</div>
+</div>
+<figcaption>點「看筆數」可查看各比例對應的訂單數。提升度用原始筆數計算，圖中的百分比經過四捨五入。</figcaption>
+</figure>
+</details>
+
+<h2 id="journey">三、顧客下次會買什麼？</h2>
+<p>購物車裡看得到顧客這次一起買了什麼。那麼，開頭提到的手沖壺買家，下次回來最常買什麼？把同一位顧客的訂單按時間排開，觀察他接著買了什麼，這就是<strong>購買序列分析</strong>。</p>
+<p><strong>購買路徑桑基圖（Sankey Diagram）</strong>把每位顧客的第一、第二、第三筆訂單依序排開。假如有人先買壺，再買磨豆機，第三次才買豆子，買壺後的「下一單」就算在磨豆機。</p>
+<p>為了讓每人在每一欄只出現一次，範例替每張訂單指定一項主商品。例如，買手沖壺順便帶走濾杯，網絡圖會連起這兩件商品，桑基圖只記在手沖壺。</p>
+
+<figure class="mb-figure" id="sankey-diagram">
+<div class="mb-label">互動圖 02　購買路徑桑基圖</div>
+<div class="mb-window">
+<div class="mb-bar"><b>首購後 90 天的去向</b><button type="button" id="flow-all">看全部</button></div>
+<div class="mb-hint">點選商品或流線，追蹤同一群人。灰色表示期限內沒有下一單。</div>
+<div id="basket-flow" class="mb-plot" role="group" aria-label="前三筆訂單的主商品流向。選擇各欄商品查看同一群顧客的購買路徑"></div>
+<div class="mb-detail" id="flow-detail" aria-live="polite" aria-atomic="true">1,800 位顧客中，875 人在 90 天內下了第二單，620 人買到第三單。</div>
+</div>
+<figcaption>線越寬，走這條路的人越多。選取後，各欄會顯示這群人的人數。「無第三單」只包含已經買過兩次的顧客。</figcaption>
+</figure>
+
+<h3>買壺的顧客有幾成回來買豆子？</h3>
+<p>首購手沖壺的 500 人中，有 300 人在 90 天內回來消費。第二單有 210 人買咖啡豆，90 人買磨豆機。</p>
+<ul>
+<li>看全部 500 位買壺的新客，下一單買咖啡豆的占 <strong>42%</strong>（210 ÷ 500）。</li>
+<li>只看回來的 300 人，第二單選咖啡豆的占 <strong>70%</strong>（210 ÷ 300）。</li>
+</ul>
+<p>如果要寄信給所有買壺的新客，參考 42% 才合適。用 70% 估算，會高估回來買豆子的人數。</p>
+<p>沿著「手沖壺 → 咖啡豆」繼續看，這 210 人中有 120 人第三單又買豆子，30 人改買磨豆機，60 人在 90 天內沒有第三單。想做定期配送，我會先了解那 120 人隔多久補貨、會不會換口味。</p>
+
+<h3>首購人數最多的商品，最值得投廣告嗎？</h3>
+<table class="mb-table"><caption>三群新客從首購起 90 天內的消費表現</caption>
+<thead><tr><th scope="col">首購主商品</th><th scope="col">首購人數</th><th scope="col">回購率</th><th scope="col">平均累積消費</th></tr></thead>
+<tbody>
+<tr><th scope="row">濾掛咖啡</th><td>1,000</td><td>35%</td><td>$886</td></tr>
+<tr><th scope="row">手沖壺</th><td>500</td><td>60%</td><td>$2,868</td></tr>
+<tr><th scope="row">咖啡豆</th><td>300</td><td>75%</td><td>$1,738</td></tr>
+</tbody></table>
+<p class="mb-source">回購率指首購後 90 天內至少再買一次的比例。平均累積消費以各群全體首購客計算，含首單，最多計入三筆訂單，單位為新台幣。</p>
+<p>濾掛咖啡的回購率最低，卻帶回了 <strong>350 位</strong>顧客，比首購咖啡豆的 225 位還多。若想擴大回購客群，首購人數和回購率都得看。</p>
+<p>那該把廣告預算投給平均消費最高的手沖壺嗎？光是壺的單價就可能拉高首單金額。要比較哪一群新客最賺錢，還得扣掉廣告費、進貨和配送成本，把每位新客留下的利潤算出來。</p>
+
+<h2 id="compare">四、同一項商品，這次和下次該推薦什麼？</h2>
+<p>手沖壺最常和濾杯一起結帳，買壺的新客回來時，第二單最常選的卻是咖啡豆。</p>
+<figure class="mb-figure">
+<div class="mb-label">互動比較　選一項商品看兩種買法</div>
+<div class="mb-window">
+<div id="basket-choice" role="group" aria-label="比較商品"><button type="button" aria-pressed="true">手沖壺</button><button type="button" aria-pressed="false">濾掛咖啡</button><button type="button" aria-pressed="false">咖啡豆</button></div>
+<div id="basket-result" aria-live="polite"></div>
+<div class="mb-detail" id="basket-insight" aria-live="polite"></div>
+</div>
+<figcaption>「同一筆訂單」統計含這件商品的訂單，「下一筆訂單」追蹤首購以它為主商品的顧客。各列前兩名。</figcaption>
+</figure>
+<p>那麼，該在第幾天寄出咖啡豆推薦信？桑基圖看得出先後順序，卻看不出兩次購買隔了多久。要排寄信時間，還得看大家從買壺到買豆子通常隔幾天。</p>
+<p>要知道這封信多帶來多少生意，可以把買壺的新客隨機分成兩組，一組收到推薦信，另一組維持原本的做法。比較兩組在相同期間的回購率和每人平均毛利，才不會把顧客原本就會買的豆子，全算成這封信的功勞。</p>
+
+<h2 id="roles">五、銷量低的商品，該下架嗎？</h2>
+<p>密封罐只出現在 210 筆訂單，比餅乾的 215 筆還少。從咖啡豆看，只有 14.7% 的訂單買了密封罐。反過來看，<strong>這 210 筆密封罐訂單，每一筆都有咖啡豆。</strong></p>
+<p>假如採購想少進一款密封罐，我會先查缺貨那幾週，顧客改買了哪一款。要是其他容器的銷量跟著上升，精簡品項或許影響不大。如果大家改成單買豆子，就得算算少賣配件損失的毛利，能不能靠省下的庫存成本補回來。</p>
+<p>評估一件商品值不值得留，我會看它在顧客的購買過程中扮演什麼角色。</p>
+<dl class="mb-roles">
+<dt>吸引新客</dt><dd>用<b>濾掛咖啡</b>讓顧客初次嘗鮮，平均花多少廣告費能帶來一位新客？</dd>
+<dt>搭配購買</dt><dd>有了尺寸相符的<b>濾紙</b>，顧客會更願意連濾杯一起買嗎？</dd>
+<dt>定期補貨</dt><dd>買過<b>咖啡豆</b>的熟客，通常隔多久會再買下一包？</dd>
+<dt>添購器具</dt><dd>從<b>手沖壺</b>開始的顧客，有多少人後來添購了磨豆機？</dd>
+</dl>
+
+<h2 id="closing">六、把推薦放在顧客需要的時候</h2>
+<p>咖啡豆是店裡的熱銷冠軍，我還是會把手沖壺的加購位置留給濾杯。等顧客開始沖咖啡，再寄一封信介紹不同風味的豆子。</p>
+<p>挑一件你店裡的商品，看看顧客結帳時順手帶走了什麼，過一陣子又回來買了什麼。<strong>如果兩份清單不同，加購欄和回購信就值得分開安排。</strong></p>
+
+<h2 id="reading">其他延伸閱讀</h2>
+<ul>
+<li><a href="/post/cohort_analysis/">初心者入門，電商數據分析指標</a></li>
+<li><a href="/post/cohort_analysis_part2/">Data Studio 教學，打造電商數據儀表板</a></li>
+<li><a href="/post/page-optimize/">【電商小細節】頁面優化經驗談：細節決定成敗</a></li>
+<li><a href="/post/shopee-crawler/">蝦皮賣家競品分析</a></li>
+</ul>
