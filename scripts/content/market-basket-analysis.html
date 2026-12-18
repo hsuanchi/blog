@@ -74,46 +74,32 @@
 
 <figure class="mb-figure" id="metric-basics">
 <div class="mb-window">
-<div class="mb-bar"><b>10 張收據，3 個問題</b></div>
+<div class="mb-bar"><b>咖啡豆和濾紙，常一起買嗎？</b></div>
 <div class="mb-lesson">
 <div class="mb-step-row">
-  <div class="mb-question">
-    <span>支持度 <small lang="en">Support</small></span>
-    <strong>30%</strong>
-    <b>這個組合常不常見？</b>
-  </div>
+  <div class="mb-question"><b>全店有幾成訂單兩樣都買？</b><span>支持度 <strong>30%</strong></span></div>
   <div class="mb-tally">
     <div class="mb-receipts" aria-hidden="true">
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
-    <span>全店 10 筆訂單中，<b>3 筆</b>兩樣都買。</span>
+    <span>全店 10 筆中，<b>3 筆</b>兩樣都買。</span>
   </div>
 </div>
 <div class="mb-step-row">
-  <div class="mb-question">
-    <span>信賴度 <small lang="en">Confidence</small></span>
-    <strong>60%</strong>
-    <b>買咖啡豆的訂單裡，有幾成也買了濾紙？</b>
-  </div>
+  <div class="mb-question"><b>買咖啡豆的訂單裡，有幾成也買濾紙？</b><span>信賴度 <strong>60%</strong></span></div>
   <div class="mb-tally">
     <div class="mb-receipts" aria-hidden="true">
       <i></i><i></i><i></i><i></i><i></i>
     </div>
-    <span>買咖啡豆的 5 筆中，<b>3 筆</b>也買了濾紙。</span>
+    <span>只看買咖啡豆的 5 筆，還是那 <b>3 筆</b>。</span>
   </div>
 </div>
 <div class="mb-step-row">
-  <div class="mb-question">
-    <span>提升度 <small lang="en">Lift</small></span>
-    <strong>1.5 倍</strong>
-    <b>兩樣真的有關聯，還是濾紙本來就賣得好？</b>
-  </div>
-  <div class="mb-baseline">
-    <div class="mb-extra">加上 1 筆只買濾紙的訂單，合計 4 筆。</div>
-    <div class="mb-lesson-rate"><span>全店訂單 <small>4 / 10 筆</small></span><i aria-hidden="true" style="--share:40%"></i><b>40%</b></div>
-    <div class="mb-lesson-rate"><span>咖啡豆訂單 <small>3 / 5 筆</small></span><i aria-hidden="true" style="--share:60%"></i><b>60%</b></div>
-    <div class="mb-verdict">咖啡豆訂單裡，濾紙出現的比例是全店平均的 <b>1.5 倍</b>（60% ÷ 40%）。</div>
-  </div>
+  <div class="mb-question"><b>買咖啡豆時，買濾紙的比例是全店的幾倍？</b><span>提升度 <strong>1.5 倍</strong></span></div>
+  <div class="mb-extra">另有 1 筆只買濾紙，所以全店有 4 筆買了濾紙。</div>
+  <div class="mb-lesson-rate"><span>全店訂單 <small>4 / 10 筆</small></span><i aria-hidden="true" style="--share:40%"></i><b>40%</b></div>
+  <div class="mb-lesson-rate"><span>咖啡豆訂單 <small>3 / 5 筆</small></span><i aria-hidden="true" style="--share:60%"></i><b>60%</b></div>
+  <div class="mb-verdict">買咖啡豆時，買濾紙的比例是全店的 <b>1.5 倍</b>（60% ÷ 40%）。</div>
 </div>
 </div>
 </div>
@@ -121,23 +107,24 @@
 </figure>
 
 <h3 id="metric-cases">買咖啡豆時，值得推薦濾紙嗎？</h3>
-<p>假設你想在購物車裡加一句「濾紙還夠用嗎？」剛才那 10 張收據能告訴你什麼？</p>
+<p>你想在購物車裡加一句「濾紙還夠用嗎？」先看看剛才那 10 張收據。</p>
 
-<h4 class="mb-case" id="support"><span>支持度</span>全店有幾成訂單兩樣都買？</h4>
+<h4 class="mb-case" id="support"><span>支持度</span>這個組合常不常見？</h4>
 <p>10 張收據裡，有 <strong>3 張</strong>同時列出咖啡豆和濾紙，剛好占三成。</p>
 
-<h4 class="mb-case" id="confidence"><span>信賴度</span>推薦濾紙，就有六成的人會買嗎？</h4>
-<p>把沒買咖啡豆的收據拿走。桌上剩下 5 張，買了濾紙的還是<strong>同樣那 3 張</strong>。3 張占 5 張的六成。這六成反映顧客過去的買法，不能當成推薦後的成交率。</p>
+<h4 class="mb-case" id="confidence"><span>信賴度</span>買咖啡豆的訂單裡，有幾成也買了濾紙？</h4>
+<p>把沒買咖啡豆的收據拿走。桌上剩下 5 張，買了濾紙的還是<strong>同樣那 3 張</strong>，占了六成。</p>
+<p>推薦濾紙，就有六成的人會買嗎？這六成反映顧客過去的買法，不能當成推薦後的成交率。</p>
 
-<h4 class="mb-case" id="lift"><span>提升度</span>六成算高嗎？</h4>
-<p>如果全店也有六成訂單買濾紙，這個組合就沒什麼特別。翻回那 10 張收據，會發現全店只有四成訂單買了濾紙。</p>
+<h4 class="mb-case" id="lift"><span>提升度</span>兩樣真的有關聯，還是濾紙本來就賣得好？</h4>
+<p>六成算高嗎？如果全店也有六成訂單買濾紙，這個組合就沒什麼特別。翻回那 10 張收據，會發現全店只有四成訂單買了濾紙。</p>
 <div class="mb-five" role="group" aria-label="每 5 筆訂單中有幾筆買了濾紙">
   <div><span>全店平均</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>每 5 筆有 <b>2 筆</b>買濾紙</span></div>
   <div><span>咖啡豆訂單</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>每 5 筆有 <b>3 筆</b>買濾紙</span></div>
 </div>
-<p>3 是 2 的 <strong>1.5 倍</strong>。即使把濾紙本身的熱銷程度考慮進去，買咖啡豆時，顧客還是更常買濾紙。</p>
+<p>3 是 2 的 <strong>1.5 倍</strong>。換句話說，買咖啡豆時，顧客比平常更常買濾紙。</p>
 
-<p><strong>我會試，但只提醒購物車裡有咖啡豆、還沒放濾紙的顧客。</strong>這句提醒能不能讓更多人加購，還得另外測試。</p>
+<p><strong>我會試，但只提醒購物車裡有咖啡豆、還沒放濾紙的顧客。</strong>這 1.5 倍說的是顧客原本的購買習慣。加了提醒能多賣幾包，還得另外測試。</p>
 
 <details class="mb-more-rates">
 <summary>展開查看網絡圖裡的兩組搭配</summary>
