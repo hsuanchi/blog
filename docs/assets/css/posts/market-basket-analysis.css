@@ -230,16 +230,24 @@
 #metric-basics { margin:22px 0 24px; scroll-margin-top:112px; container:lesson / inline-size; }
 #metric-basics .mb-bar { padding-block:14px; }
 #metric-basics figcaption a { white-space:nowrap; }
-.mb-lesson { padding:0 26px; }
-.mb-step-row { padding:20px 0 22px; }
-.mb-step-row + .mb-step-row { border-top:1px solid #e8eef5; }
-.mb-question { display:flex; justify-content:space-between; gap:10px; align-items:center; }
-.mb-question > b { font-size:17px; line-height:1.5; text-wrap:pretty; }
-.mb-question > span { display:flex; align-items:center; gap:12px; font-size:14px; color:#475971; font-weight:600; white-space:nowrap; }
-.mb-question strong { font-size:24px; line-height:1.35; color:var(--mb-accent-text); min-width:74px; text-align:right; }
-.mb-tally { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; align-items:center; margin-top:14px; }
+.mb-lesson {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:12px;
+  padding:22px 24px; color:var(--mb-ink);
+}
+.mb-step-row { display:contents; }
+.mb-question {
+  grid-row:1; display:grid; align-content:start; gap:6px; padding:15px 16px;
+  background:#f7f9fc; border:1px solid #e1e8f1; border-radius:10px;
+}
+.mb-question > span { color:#355884; font-size:15px; font-weight:650; }
+.mb-question small { margin-left:3px; font-size:13px; color:var(--mb-muted); font-weight:400; }
+.mb-question strong { font-size:28px; line-height:1.3; color:var(--mb-accent-text); }
+.mb-question > b { font-size:16px; line-height:1.6; text-wrap:balance; }
+.mb-tally, .mb-baseline { grid-column:1 / -1; }
+.mb-tally { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; align-items:center; margin-top:18px; }
+.mb-baseline { margin-top:18px; border-top:1px solid #e8eef5; }
 .mb-tally b, .mb-verdict b { color:var(--mb-accent-text); }
-.mb-receipts { display:grid; grid-template-columns:repeat(10,1fr); gap:clamp(3px,.8cqi,7px); max-width:342px; }
+.mb-receipts { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:clamp(3px,.8cqi,7px); max-width:342px; }
 .mb-receipts i, .mb-five i {
   position:relative; background:#e8eef5; aspect-ratio:4 / 5;
   clip-path:polygon(0 0,100% 0,100% 100%,83% 92%,66% 100%,50% 92%,34% 100%,17% 92%,0 100%);
@@ -253,7 +261,7 @@
   border:solid white; border-width:0 2px 2px 0;
 }
 .mb-receipts i:nth-child(n+4)::after { content:''; position:absolute; inset:30% 23% 43%; border-block:2px solid #b7c6d9; }
-.mb-extra { margin:8px 0 12px; }
+.mb-extra { margin:16px 0 12px; }
 .mb-lesson-rate { display:grid; grid-template-columns:10em 1fr 3em; align-items:center; gap:10px; font-size:14px; padding:3px 0; }
 .mb-lesson-rate span { display:flex; justify-content:space-between; align-items:baseline; }
 .mb-lesson-rate small { font-size:13px; color:var(--mb-muted); }
@@ -263,13 +271,23 @@
 .mb-lesson-rate + .mb-lesson-rate i::before { background:var(--mb-accent); }
 .mb-lesson-rate + .mb-lesson-rate b { color:var(--mb-accent-text); }
 .mb-verdict { margin-top:14px; padding:10px 14px; border-radius:6px; background:#f7f9fb; }
-@container lesson (max-width:645px) {
-  .mb-lesson { padding-inline:16px; font-size:14px; }
-  .mb-step-row { padding:16px 0; }
-  .mb-question { flex-direction:column-reverse; align-items:stretch; gap:4px; }
+@container lesson (min-width:641px) and (max-width:700px) {
+  .mb-lesson { padding-inline:16px; }
+  .mb-question { padding-inline:12px; }
   .mb-question > b { font-size:15px; }
-  .mb-question > span { justify-content:space-between; color:#375984; }
-  .mb-question strong { font-size:21px; }
+}
+@container lesson (max-width:640px) {
+  .mb-lesson { display:block; padding:0 16px; font-size:14px; }
+  .mb-step-row { display:block; padding:16px 0; }
+  .mb-step-row + .mb-step-row { border-top:1px solid #e1e8f1; }
+  .mb-question {
+    grid-template-columns:1fr auto; gap:4px; align-items:center;
+    padding:0; border:0; background:transparent;
+  }
+  .mb-question > b { grid-column:1 / -1; font-size:15px; }
+  .mb-question strong { font-size:22px; }
+  .mb-baseline { margin-top:0; border:0; }
+  .mb-extra { margin-top:8px; }
   .mb-tally { grid-template-columns:1fr; margin-top:12px; gap:8px; }
   .mb-receipts { gap:clamp(3px,1.2cqi,6px); }
   .mb-lesson-rate { grid-template-columns:9.5em 1fr 3em; gap:8px; }
