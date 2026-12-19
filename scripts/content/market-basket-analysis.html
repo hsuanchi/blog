@@ -22,7 +22,7 @@
 <li><a href="#basket">哪些商品常被一起買？商品關聯網絡圖</a>
 <ul>
 <li><a href="#metrics">圖解支持度、信賴度與提升度</a></li>
-<li><a href="#metric-cases">買咖啡豆時，值得推薦濾紙嗎？</a></li>
+<li><a href="#metric-cases">咖啡豆該推薦給誰？</a></li>
 </ul></li>
 <li><a href="#journey">顧客下次買什麼？購買路徑桑基圖</a></li>
 <li><a href="#compare">同一項商品，這次和下次該推薦什麼？</a></li>
@@ -68,64 +68,88 @@
 </figure>
 
 <h3 id="metrics">圖解支持度、信賴度與提升度</h3>
-<p>假設今天有 10 筆訂單。5 筆買了咖啡豆，其中 <strong>3 筆也買了濾紙</strong>。這 3 筆占 30% 還是 60%？答案要看你把哪些訂單算進來。</p>
+<p>假設你在上方網絡圖選的是商品 A，想推薦的是商品 B。B 旁邊的百分比就是<strong>信賴度</strong>。這個比例很高，是因為 A 和 B 特別搭，還是 B 本來就很熱賣？</p>
 
-<figure class="mb-figure" id="metric-basics">
-<div class="mb-window">
-<div class="mb-bar"><b>咖啡豆和濾紙，常一起買嗎？</b></div>
-<div class="mb-lesson">
-<div class="mb-step-row">
-  <div class="mb-question"><b>全店有幾成訂單兩樣都買？</b><span>支持度 <strong>30%</strong></span></div>
-  <div class="mb-tally">
-    <div class="mb-receipts" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+<figure class="mb-figure" id="metric-basics" aria-labelledby="guide-title">
+    <div class="mb-window">
+      <div class="mb-bar"><b id="guide-title">購物車關聯分析，該看哪個指標？</b></div>
+      <div class="mb-lesson">
+        <section class="mb-metric" id="support">
+          <h4>支持度<small lang="en">Support</small></h4>
+          <svg aria-hidden="true" viewBox="0 0 128 76">
+            <rect x="1" y="1" width="126" height="74" rx="8" fill="#dfedff" stroke="#b8cce7"/>
+            <g fill="none" stroke="#6d8fbc" stroke-width="1.5">
+              <circle cx="47" cy="38" r="25"/><circle cx="81" cy="38" r="25"/>
+            </g>
+            <path d="M64 19.67A25 25 0 0 1 64 56.33A25 25 0 0 1 64 19.67Z" fill="#d65050" stroke="#d65050" stroke-width="1.5"/>
+            <g text-anchor="middle" fill="#325889" font-weight="600" font-size="14"><text x="39" y="43">A</text><text x="89" y="43">B</text></g>
+          </svg>
+          <div>
+            <div class="mb-purpose">找出常見搭配</div>
+            <p><b>全店訂單</b>中，<br class="narrow">有幾成<br class="regular"><strong>同時<br class="narrow">買了 A 和 B</strong>？</p>
+          </div>
+        </section>
+        <section class="mb-metric" id="confidence">
+          <h4>信賴度<small lang="en">Confidence</small></h4>
+          <svg aria-hidden="true" viewBox="0 0 128 76">
+            <rect x="1" y="1" width="126" height="74" rx="8" fill="#fff" stroke="#dfe5ed"/>
+            <circle cx="81" cy="38" r="25" fill="none" stroke="#b3bece" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="47" cy="38" r="25" fill="#dfedff" stroke="#3569b1" stroke-width="1.5"/>
+            <path d="M64 19.67A25 25 0 0 1 64 56.33A25 25 0 0 1 64 19.67Z" fill="#d65050" stroke="#d65050" stroke-width="1.5"/>
+            <g text-anchor="middle" font-weight="600" font-size="14"><text x="39" y="43" fill="#28579b">A</text><text x="89" y="43" fill="#73859d">B</text></g>
+          </svg>
+          <div>
+            <div class="mb-purpose">挑選加購商品</div>
+            <p><b>買 A 的訂單</b>中，<br>有幾成<br class="narrow"><strong>也買了 B</strong>？</p>
+          </div>
+        </section>
+        <section class="mb-metric" id="lift">
+          <h4>提升度<small lang="en">Lift</small></h4>
+          <svg aria-hidden="true" viewBox="0 0 128 76">
+            <g fill="none" stroke="#dfe5ed"><rect x="1" y="1" width="126" height="74" rx="8"/></g>
+            <g fill="#475971" font-size="12" font-weight="500"><text x="12" y="30">全店</text><text x="12" y="55">買 A</text></g>
+            <g fill="#edf1f6"><rect x="45" y="20" width="71" height="10" rx="2"/><rect x="45" y="45" width="71" height="10" rx="2"/></g>
+            <rect x="45" y="20" width="36" height="10" rx="2" fill="#486995"/>
+            <rect x="45" y="45" width="60" height="10" rx="2" fill="#d65050"/>
+          </svg>
+          <div>
+            <div class="mb-purpose">判斷關聯強度</div>
+            <p>買 A 時，<br class="narrow"><strong>B 的購買率</strong><br class="regular">是<br class="narrow"><b>全店平均</b>的幾倍？</p>
+          </div>
+        </section>
+      </div>
     </div>
-    <span>全店 10 筆中，<b>3 筆</b>兩樣都買。</span>
-  </div>
-</div>
-<div class="mb-step-row">
-  <div class="mb-question"><b>買咖啡豆的訂單裡，有幾成也買濾紙？</b><span>信賴度 <strong>60%</strong></span></div>
-  <div class="mb-tally">
-    <div class="mb-receipts" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i>
-    </div>
-    <span>只看買咖啡豆的 5 筆，還是那 <b>3 筆</b>。</span>
-  </div>
-</div>
-<div class="mb-step-row">
-  <div class="mb-question"><b>買咖啡豆時，買濾紙的比例是全店的幾倍？</b><span>提升度 <strong>1.5 倍</strong></span></div>
-  <div class="mb-extra">另有 1 筆只買濾紙，所以全店有 4 筆買了濾紙。</div>
-  <div class="mb-lesson-rate"><span>全店訂單 <small>4 / 10 筆</small></span><i aria-hidden="true" style="--share:40%"></i><b>40%</b></div>
-  <div class="mb-lesson-rate"><span>咖啡豆訂單 <small>3 / 5 筆</small></span><i aria-hidden="true" style="--share:60%"></i><b>60%</b></div>
-  <div class="mb-verdict">買咖啡豆時，買濾紙的比例是全店的 <b>1.5 倍</b>（60% ÷ 40%）。</div>
-</div>
-</div>
-</div>
-<figcaption>提升度等於 1 時，買濾紙的比例和全店一樣。大於 1 代表更常買，小於 1 代表較少買。<a href="https://docs.oracle.com/en/database/oracle/oracle-database/18/dmapi/apriori.html" target="_blank" rel="noopener noreferrer">三項指標的定義</a></figcaption>
+    <figcaption>前兩欄的紅色交集代表同時買了 A 和 B 的訂單。<a href="https://docs.oracle.com/en/database/oracle/oracle-database/18/dmapi/apriori.html" target="_blank" rel="noopener noreferrer">三項指標的定義</a></figcaption>
 </figure>
 
-<h3 id="metric-cases">買咖啡豆時，值得推薦濾紙嗎？</h3>
-<p>你想在購物車裡加一句「濾紙還夠用嗎？」先看看剛才那 10 張收據。</p>
+<p>左圖的方框代表全店訂單。紅色交集占整個方框的比例，就是<strong>支持度</strong>。中間那張圖只看買了 A 的訂單。同一塊紅色交集占 A 圓圈的比例，就是<strong>信賴度</strong>。</p>
+<p>再看右圖。把信賴度（紅色）除以全店買 B 的比例（藍色），就得到<strong>提升度</strong>。兩條一樣長，提升度就等於 1。紅色比較長，提升度大於 1，代表買 A 時更常買 B。紅色比較短，提升度小於 1，代表買 A 時反而比較少買 B。</p>
 
-<h4 class="mb-case" id="support"><span>支持度</span>這個組合常不常見？</h4>
-<p>10 張收據裡，有 <strong>3 張</strong>同時列出咖啡豆和濾紙，剛好占三成。</p>
+<h3 id="metric-cases">咖啡豆該推薦給誰？</h3>
+<p>以下兩個案例另用一組簡化的模擬訂單。假設這家店一個月有 1,000 筆訂單，其中 800 筆買了咖啡豆。也就是說，<strong>全店有 80% 的訂單買了豆子</strong>。</p>
 
-<h4 class="mb-case" id="confidence"><span>信賴度</span>買咖啡豆的訂單裡，有幾成也買了濾紙？</h4>
-<p>把沒買咖啡豆的收據拿走。桌上剩下 5 張，買了濾紙的還是<strong>同樣那 3 張</strong>，占了六成。</p>
-<p>推薦濾紙，就有六成的人會買嗎？這六成反映顧客過去的買法，不能當成推薦後的成交率。</p>
+<h4 class="mb-case" id="case-lift"><span>案例一</span>支持度、信賴度高，提升度低</h4>
+<p>400 筆濾掛咖啡訂單裡，有 240 筆也買了咖啡豆。這 240 筆占全店訂單的 <strong>24%（支持度）</strong>，占濾掛咖啡訂單的 <strong>60%（信賴度）</strong>。</p>
+<p>六成聽起來很高。但全店平均每 10 筆訂單就有 8 筆買豆子，換成 10 筆濾掛咖啡訂單，卻只有 6 筆買豆子。<strong>提升度只有 0.75 倍</strong>（60% ÷ 80%）。</p>
+<p>只看那 240 筆，很容易以為濾掛咖啡和豆子特別搭。看了提升度才發現，咖啡豆本來就熱賣，在濾掛咖啡訂單裡反而比平常少見。</p>
 
-<h4 class="mb-case" id="lift"><span>提升度</span>兩樣真的有關聯，還是濾紙本來就賣得好？</h4>
-<p>六成算高嗎？如果全店也有六成訂單買濾紙，這個組合就沒什麼特別。翻回那 10 張收據，會發現全店只有四成訂單買了濾紙。</p>
-<div class="mb-five" role="group" aria-label="每 5 筆訂單中有幾筆買了濾紙">
-  <div><span>全店平均</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>每 5 筆有 <b>2 筆</b>買濾紙</span></div>
-  <div><span>咖啡豆訂單</span><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>每 5 筆有 <b>3 筆</b>買濾紙</span></div>
-</div>
-<p>3 是 2 的 <strong>1.5 倍</strong>。換句話說，買咖啡豆時，顧客比平常更常買濾紙。</p>
+<h4 class="mb-case" id="case-confidence"><span>案例二</span>支持度低，信賴度高</h4>
+<p>同一個月，只有 25 筆訂單買了磨豆機，其中 24 筆也買了咖啡豆。這 24 筆占全店 1,000 筆訂單的 <strong>2.4%（支持度）</strong>，卻占磨豆機訂單的 <strong>96%（信賴度）</strong>。</p>
+<p>就算這 25 筆全都買了豆子，支持度最高也只有 2.5%。<strong>這組搭配少見，是因為買磨豆機的訂單本來就少。</strong></p>
 
-<p><strong>我會試，但只提醒購物車裡有咖啡豆、還沒放濾紙的顧客。</strong>這 1.5 倍說的是顧客原本的購買習慣。加了提醒能多賣幾包，還得另外測試。</p>
+<table class="mb-table mb-case-table">
+<caption>同樣搭配咖啡豆，兩組訂單的差別</caption>
+<thead><tr><th scope="col">已選商品</th><th scope="col">支持度</th><th scope="col">信賴度</th><th scope="col">提升度</th></tr></thead>
+<tbody>
+<tr><th scope="row">濾掛咖啡</th><td>24%</td><td>60%</td><td>0.75 倍</td></tr>
+<tr><th scope="row">磨豆機</th><td>2.4%</td><td>96%</td><td>1.2 倍</td></tr>
+</tbody></table>
+
+<p>濾掛咖啡和豆子一起結帳的次數，是磨豆機和豆子的 10 倍。但在這兩組搭配中，只有磨豆機訂單買豆子的比例高於全店平均，是全店的 <strong>1.2 倍</strong>（96% ÷ 80%）。</p>
+<p>我會先看前幾個月的磨豆機訂單，確認這個搭配是否一直都很常見，再決定要不要測試加購推薦。畢竟這個月的 <strong>96% 只來自 25 筆訂單</strong>，也不能當成推薦後的成交率。</p>
 
 <details class="mb-more-rates">
-<summary>展開查看網絡圖裡的兩組搭配</summary>
+<summary>查看網絡圖的搭配（3,295 筆訂單）</summary>
 <figure class="mb-figure" id="metric-figure">
 <div class="mb-window">
 <div class="mb-bar"><b>跟全店平均比一比</b><button type="button" id="show-counts" aria-expanded="false" aria-controls="pair-rates">看筆數</button></div>
