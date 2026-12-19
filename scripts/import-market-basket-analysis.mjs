@@ -17,8 +17,9 @@ const title = `【${topic}】${headline}，${subtitle.join('')}`;
 const description = '從一家咖啡店的 3,295 筆模擬訂單，看哪些商品一起買、顧客下次買什麼。透過商品關聯網絡圖、購買路徑桑基圖和支持度、信賴度、提升度圖解，找出加購與回購的機會。';
 const alt = `【${topic}】讀懂顧客的購買習慣`;
 const date = '2026-12-18T11:16:00+08:00';
-const modified = '2026-12-18T22:40:43+08:00';
+const modified = '2026-12-19T13:41:08+08:00';
 const dateText = '2026 年 12 月 18 日';
+const modifiedText = '2026 年 12 月 19 日';
 const id = '11012';
 const classes = 'post-' + id + ' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-165';
 const read = async file => load(await readFile(path.join(docs,file,'index.html'),'utf8'));
@@ -82,7 +83,7 @@ const layer = {
 };
 analytics.html(analytics.html().replace(/var dataLayer_content = .*?;/, 'var dataLayer_content = '+JSON.stringify(layer)+';'));
 article.find('time.published-time').attr('datetime',date).text(dateText);
-article.find('time.updated-time').attr('datetime',modified).text(dateText);
+article.find('time.updated-time').attr('datetime',modified).text(modifiedText);
 article.find('.entry-thumb').html(`<img src="../..${cover}" width="1200" height="675" alt="${alt}" decoding="async" fetchpriority="high">`);
 article.find('.entry-content').attr('class','entry-content basket-story').html(
   await readFile(path.join(root,'scripts/content',slug+'.html'),'utf8')
@@ -98,7 +99,7 @@ for (const dir of ['2026','category/所有文章','category/analytics','tag/電�
   archive('#post-'+id).remove();
   const row = archive('.posts-layout > .row').first();
   if (!row.length) throw new Error('Archive layout changed in '+dir);
-  row.prepend(`<article id="post-${id}" class="${classes} post-align-center post-vertical-align-middle col-lg-4 col-md-4"><div class="content-inner"><div class="entry-thumb"><a href="${route}" title="${title}"><img src="${cover}" width="1200" height="675" alt="${alt}" loading="lazy" decoding="async"></a></div><header class="entry-header"><h2 class="title-post entry-title"><a href="${route}" rel="bookmark">${title}</a></h2></header><div class="entry-meta below-excerpt delimiter-dot"><span class="posted-on">最後更新時間 <a href="${route}" rel="bookmark"><time class="entry-date updated-time" datetime="${modified}">${dateText}</time></a></span></div></div></article>`);
+  row.prepend(`<article id="post-${id}" class="${classes} post-align-center post-vertical-align-middle col-lg-4 col-md-4"><div class="content-inner"><div class="entry-thumb"><a href="${route}" title="${title}"><img src="${cover}" width="1200" height="675" alt="${alt}" loading="lazy" decoding="async"></a></div><header class="entry-header"><h2 class="title-post entry-title"><a href="${route}" rel="bookmark">${title}</a></h2></header><div class="entry-meta below-excerpt delimiter-dot"><span class="posted-on">最後更新時間 <a href="${route}" rel="bookmark"><time class="entry-date updated-time" datetime="${modified}">${modifiedText}</time></a></span></div></div></article>`);
   await save(dir,archive);
 }
 const home = await read('');
