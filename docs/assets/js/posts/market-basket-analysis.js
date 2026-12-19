@@ -250,7 +250,7 @@
     }
     const {total,items} = stats[key];
     const rows = items.map(([name,n]) =>
-      '<div class="mb-pair"><span>'+name+'</span><i style="--share:'+n/total*100+'%"></i><span>'+n+' 筆</span><strong>'+percent(n,total)+'</strong></div>'
+      '<div class="mb-pair"><span>'+name+'</span><i style="--share:'+n/total*100+'%"></i><span>'+n+' 筆</span><strong>'+percent(n,total)+'</strong><small>信賴度</small></div>'
     );
     const keepOpen = caption.querySelector('details')?.open && caption.dataset.key === key;
     caption.dataset.key = key;

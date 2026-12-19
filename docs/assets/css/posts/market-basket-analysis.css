@@ -157,8 +157,9 @@
 }
 .mb-detail { border-top:1px solid #e1e8f0; padding:17px 22px 18px; font-size:14px; line-height:1.75; color:#485c75; background:#f7f9fb; border-radius:0 0 13px 13px; }
 .mb-detail > b { display:block; font-size:16px; font-weight:600; margin-bottom:3px; }
-.mb-pair { display:grid; grid-template-columns:5em 1fr 4.5em 4.5em; text-align:right; align-items:center; padding-top:8px; gap:8px; }
+.mb-pair { display:grid; grid-template-columns:5em 1fr 4.5em 4.5em auto; text-align:right; align-items:center; padding-top:8px; gap:8px; }
 .mb-pair span:first-child { text-align:left; }
+.mb-pair small { color:var(--mb-muted); font-size:12px; white-space:nowrap; }
 .mb-pair i { height:6px; background:linear-gradient(to right,var(--mb-brewing) var(--share),#e3e9f0 var(--share)); border-radius:3px; }
 #basket-flow { margin:20px 18px 12px; }
 .mb-stage { position:absolute; display:flex; justify-content:space-between; top:0; left:0; width:100%; pointer-events:none; }
@@ -195,7 +196,7 @@
   .mb-window .mb-plot button { font-size:13px; width:58px; }
   .mb-stage b { width:64px; font-size:13px; }
   .mb-detail { padding:14px; }
-  .mb-pair { font-size:13px; grid-template-columns:4em 1fr 3.7em 3.7em; gap:5px; }
+  .mb-pair { font-size:13px; grid-template-columns:4em 1fr 3.7em 3.7em auto; gap:5px; }
   #basket-choice { padding:10px 4px; gap:4px; }
   #basket-choice button { padding:12px 10px; font-size:14px; }
   #basket-result { grid-template-columns:1fr; gap:12px; padding:14px 16px; }
