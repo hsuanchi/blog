@@ -17,7 +17,9 @@ const ADDED_STATIC_POSTS = 8;
 // Six coffee assets, nine NetSuite assets, one Chrome cover, five Data Studio assets, one SHOPLINE cover, and three market basket images.
 // Two responsive homepage illustrations and four learning path thumbnails.
 // Each of the 27 analytics covers has a full and a thumbnail image.
-const ADDED_STATIC_IMAGES = 25 + 6 + 27 * 2;
+// Each of the eight additional visualization covers has two image sizes.
+// Each of the 19 tracking articles has two cover sizes.
+const ADDED_STATIC_IMAGES = 25 + 6 + 27 * 2 + 8 * 2 + 19 * 2;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
