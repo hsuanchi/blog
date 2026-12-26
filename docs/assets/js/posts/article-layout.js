@@ -263,17 +263,6 @@
   sidebar.dataset.rail="d-plus";
   sidebar.innerHTML=rail;
   layout.append(sidebar);
-  for (const a of document.querySelectorAll(".start-reading,.toc-jump")) {
-    a.addEventListener("click",e=>{
-      const target=document.getElementById(a.hash.slice(1));
-      if(!target)return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if(target.matches("details"))target.open=true;
-      target.focus({preventScroll:true});
-      target.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"start"});
-    });
-  }
 
   // Keep canonical URLs (including on local previews), click reporting and the
   // existing service endpoints together with the matching monochrome mark.
@@ -367,6 +356,124 @@ SOFTWARE.
     return entries;
   }
 
+  // The same chapter links and summary tools move between the sidebar and
+  // the mobile reader. Older browsers keep the original inline index.
+  function mobileReader(panel, guide, index, count) {
+    const sheet = document.createElement("dialog");
+    if (typeof sheet.showModal !== "function") return;
+    const caption = english ? "Contents" : "文章目錄";
+    const title = '<span class="m-word">'+caption+'</span><span class="m-count">'+
+      (english ? count+" section"+(count===1?"":"s") : count+" 節")+'</span>';
+    const control = 'type="button" aria-haspopup="dialog" aria-controls="reader-sheet"';
+    const upButton = '<button type="button" class="m-up" aria-label="'+(english?"Back to top":"回到頂端")+'">'+
+      svg("M5 4h14M6 13l6-6 6 6M12 8v13")+'</button>';
+    const reader = document.createElement("section");
+    reader.id = "mobile-index";
+    reader.className = "mobile-reader";
+    reader.setAttribute("aria-label", caption);
+    reader.innerHTML = `<button ${control} class="m-opener"><i class="m-mascot lens" aria-hidden="true"></i>
+      ${title}${svg("m9 5 7 7-7 7","more")}</button>`;
+    const opener = reader.querySelector("button");
+    if (toc) toc.before(reader);
+    else article.querySelector(".entry-content").prepend(reader);
+    let jump = layout.querySelector(".toc-jump");
+    if (!jump) {
+      jump = document.createElement("a");
+      jump.className = "toc-jump";
+      jump.innerHTML = caption+down;
+      layout.querySelector("#story-body").append(jump);
+    }
+    jump.href = "#mobile-index";
+
+    const floating = document.createElement("div");
+    floating.className = "m-float";
+    floating.hidden = true;
+    floating.innerHTML = `<button ${control} class="m-menu">
+      ${svg("M8 6h13M8 12h13M8 18h9M3 6h.1M3 12h.1M3 18h.1")}
+      <span>${english?"Contents":"目錄"}</span><small></small></button>${upButton}`;
+    const menu = floating.querySelector(".m-menu");
+    const position = menu.querySelector("small");
+    const toggle = guide.querySelector("button");
+    const footerTop = end.shadowRoot.querySelector(".to-top");
+    const up = floating.querySelector(".m-up");
+    const providers = panel.querySelector(".providers");
+    const preference = panel.querySelector(".preferred-source");
+    sheet.id = "reader-sheet";
+    sheet.className = "mobile-reader m-sheet";
+    sheet.setAttribute("aria-label",caption);
+    sheet.innerHTML = `<div class="m-sheet-h"><i class="m-mascot writer" aria-hidden="true"></i>${title}
+      <button class="m-close" type="button" aria-label="${english?"Close":"關閉文章目錄"}">${svg("M5 5 19 19M5 19 19 5")}</button></div>
+      <div class="m-sheet-foot"><button class="m-resume" type="button">${english?"Continue reading":"繼續閱讀"}</button>${upButton}</div>`;
+    document.body.append(floating, sheet);
+    let trigger;
+    function dismiss(restore = true) {
+      if (!sheet.open) return;
+      sheet.close();
+      document.documentElement.classList.remove("sheet-shown");
+      if (restore) trigger.focus({preventScroll:true});
+    }
+    function openSheet(event) {
+      trigger = event.currentTarget;
+      document.documentElement.classList.add("sheet-shown");
+      sheet.showModal();
+      const current = index.querySelector("[aria-current]");
+      index.scrollTop = current ?
+        index.scrollTop + current.getBoundingClientRect().top - index.getBoundingClientRect().top - index.clientHeight*.35 : 0;
+    }
+    opener.onclick = menu.onclick = openSheet;
+    sheet.querySelector(".m-close").onclick = sheet.querySelector(".m-resume").onclick = () => dismiss();
+    sheet.addEventListener("cancel", event => { event.preventDefault(); dismiss(); });
+    sheet.addEventListener("click", event => {
+      if (event.target !== sheet) return;
+      const rect = sheet.getBoundingClientRect();
+      if (event.clientY < rect.top || event.clientX < rect.left || event.clientX > rect.right) dismiss();
+    });
+    up.onclick = sheet.querySelector(".m-up").onclick = () => {
+      dismiss(false);
+      brand.focus({preventScroll:true});
+      scrollTo({top:0, behavior:reduced.matches?"instant":"smooth"});
+    };
+
+    function adapt() {
+      // Keep a single return control and leave the copyright line clear.
+      footerTop.style.visibility = wide.matches ? "" : "hidden";
+      if (wide.matches) {
+        dismiss(false);
+        floating.hidden = true;
+        toggle.after(index);
+        index.hidden = toggle.getAttribute("aria-expanded")==="false";
+        panel.prepend(guide);
+        sidebar.append(panel);
+      } else {
+        guide.remove();
+        sheet.querySelector(".m-sheet-h").after(index);
+        index.hidden = false;
+        reader.append(panel);
+      }
+    }
+    function update(current) {
+      if (sheet.open) return;
+      const atTop = scrollY <= Math.min(310,innerHeight*.5);
+      if (floating.hidden !== atTop) floating.hidden = atTop;
+      if (floating.hidden) return;
+      const reading = reader.getBoundingClientRect().bottom <= top.offsetHeight+16 &&
+        end.getBoundingClientRect().top > innerHeight-70;
+      if (menu.hidden === reading) menu.hidden = !reading;
+      const label = current ? current.querySelector("b").textContent+" / "+count : "";
+      if (position.textContent !== label) position.textContent = label;
+      const max = Math.max(1,document.documentElement.scrollHeight-innerHeight);
+      up.style.setProperty("--progress",Math.min(1,scrollY/max)*360+"deg");
+      // Keep the rightmost provider and Google link tappable on short screens.
+      const box = floating.getBoundingClientRect();
+      const icons = providers.getBoundingClientRect();
+      const pref = preference.getBoundingClientRect();
+      const overlaps = rect => rect.right>box.right-51 && rect.bottom>box.top-5 && rect.top<box.bottom+5;
+      const lift = overlaps(icons)||overlaps(pref) ? Math.ceil(box.bottom-icons.top+12) : 0;
+      up.style.setProperty("--lift",lift+"px");
+    }
+    return {adapt, dismiss, update};
+  }
+
   function installReadingTools() {
     const entries = chapters();
     const panel = summaryPanel();
@@ -394,6 +501,7 @@ SOFTWARE.
       nav.hidden = !nav.hidden;
       button.setAttribute("aria-expanded", String(!nav.hidden));
     });
+    const reader = mobileReader(panel, guide, nav, entries.length);
     const prefix = /^([一二三四五六七八九十]+、|\d+[.、] +)\s*/;
     const links = entries.map(({target, hash, label}, i) => {
       const number = String(i+1).padStart(2,"0");
@@ -420,6 +528,7 @@ SOFTWARE.
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         event.stopPropagation();
+        reader?.dismiss(false);
         for (let d = target.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
         if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
         target.focus({preventScroll:true});
@@ -430,34 +539,48 @@ SOFTWARE.
     let current, queued = false;
     function mark() {
       queued = false;
-      if (!wide.matches) return;
-      const threshold = top.offsetHeight + 64;
+      const threshold = top.offsetHeight + (wide.matches ? 64 : 46);
       let next;
       for (let i=0; i<entries.length; i++) {
         if (entries[i].target.getBoundingClientRect().top > threshold) break;
         next = links[i];
       }
+      if (!wide.matches) reader?.update(next);
       if (next === current) return;
       current?.removeAttribute("aria-current");
       next?.setAttribute("aria-current","location");
       current = next;
     }
     function scheduleMark() {
-      if (queued || !wide.matches) return;
+      if (queued) return;
       queued = true;
       requestAnimationFrame(mark);
     }
     addEventListener("scroll", scheduleMark, {passive:true});
     addEventListener("resize", scheduleMark);
     addEventListener("load", scheduleMark);
-    fitPanel();
-    mark();
+    function arrange() {
+      reader?.adapt();
+      fitPanel();
+      mark();
+    }
+    wide.addEventListener("change", arrange);
+    arrange();
   }
-  // Keep the original in-article TOC and mobile index below the breakpoint.
   const wide = matchMedia("(min-width:992px)");
-  if (wide.matches) installReadingTools();
-  else wide.addEventListener("change", installReadingTools, {once:true});
+  installReadingTools();
 
+  for (const a of document.querySelectorAll(".start-reading,.toc-jump")) {
+    a.addEventListener("click",e=>{
+      const target=document.getElementById(a.hash.slice(1));
+      if(!target)return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if(target.matches("details"))target.open=true;
+      (target.querySelector(".m-opener") || target).focus({preventScroll:true});
+      target.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"start"});
+    });
+  }
 
   function fit(){
     heading.textContent=mobile.matches && details ? details.line : fullTitle;
@@ -486,7 +609,7 @@ SOFTWARE.
   // The old TOC plugin counts all headings in the document. Its fallback can
   // duplicate a real section anchor in the new sidebar or the mobile directory.
   window.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("#secondary .ez-toc-section,.section-index .ez-toc-section,#story-hero .ez-toc-section")
+    document.querySelectorAll("#secondary .ez-toc-section,.mobile-reader .ez-toc-section,.section-index .ez-toc-section,#story-hero .ez-toc-section")
       .forEach(anchor => anchor.remove());
   }, {once:true});
   fit();
