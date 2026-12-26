@@ -1,0 +1,4 @@
+/* Let long URLs and identifiers wrap in the article text. Code blocks scroll independently. */
+.category-swift .entry-content :is(p, li, a) {
+  overflow-wrap: anywhere;
+}
