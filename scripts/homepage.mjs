@@ -4,10 +4,10 @@ import { load } from "cheerio";
 
 // The site, the homepage and the older /首頁/ alias share one public identity.
 export const HOMEPAGE_META = {
-  title: "Max行銷誌｜數據怪獸的行銷分析與 Python 教學",
+  title: "Max行銷誌｜行銷、數據與自動化",
   description: "跟著 Max 的「數據怪獸」系列，從真實電商案例學數據分析。用 GTM 和 GA4 追蹤點擊與表單，用 Data Studio 製作儀表板，再用 Python 自動整理資料、分析競品。",
   site: "Max行銷誌",
-  modified: "2026-12-26T14:59:00+08:00",
+  modified: "2026-12-26T15:28:27+08:00",
   image: "/image/data-monster/home-09a32a064e7c.jpg",
   alt: "Max行銷誌的數據怪獸拿著放大鏡，觀察城市上方的橘色折線圖",
   width: 1200,
