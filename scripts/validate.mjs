@@ -3,7 +3,7 @@ import path from "node:path";
 import { load } from "cheerio";
 import { writeFileEnsured, isNetsuiteImageZoomLink, isExternalWebLink } from "./lib.mjs";
 import { countArticleArchives, archiveCountLabel } from "./archive-counts.mjs";
-import { HOMEPAGE_TOPICS, collectHomepagePosts, homepageCountText, homepageTopicCounts } from "./homepage.mjs";
+import { HOMEPAGE_META, HOMEPAGE_TOPICS, collectHomepagePosts, homepageCountText, homepageTopicCounts } from "./homepage.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const DOCS_ROOT = path.join(REPO_ROOT, "docs");
@@ -15,13 +15,13 @@ const IMAGE_EXTENSIONS = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".sv
 // Two coffee guides, NetSuite tutorials 01–02, the Chrome extension guide, Data Studio, Claude × SHOPLINE MCP, and market basket analysis.
 const ADDED_STATIC_POSTS = 8;
 // Six coffee assets, nine NetSuite assets, one Chrome cover, five Data Studio assets, one SHOPLINE cover, and three market basket images.
-// Two responsive homepage illustrations and four learning path thumbnails.
+// Two responsive homepage illustrations, four topic thumbnails and one social preview.
 // Each of the 27 analytics covers has a full and a thumbnail image.
 // Each of the eight additional visualization covers has two image sizes.
 // Each of the 19 tracking articles has two cover sizes.
 // 98 more programming covers, each with a full size and a thumbnail.
 // 22 additional Data Monster article covers, each with a full size and a thumbnail.
-const ADDED_STATIC_IMAGES = 25 + 6 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2;
+const ADDED_STATIC_IMAGES = 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -353,8 +353,43 @@ for (const component of ["sidebar", "footer"]) {
 const homepageCounts = homepageTopicCounts(await collectHomepagePosts(DOCS_ROOT));
 const $homepage = load(await readFile(path.join(DOCS_ROOT, "index.html"), "utf8"), { decodeEntities: false });
 const homepageSections = {
-  topicCountMismatches: []
+  topicCountMismatches: [],
+  metadataMismatches: []
 };
+const homeUrl = "https://www.maxlist.xyz/";
+const shareImage = new URL(HOMEPAGE_META.image, homeUrl).href;
+const expectedHomeTags = {
+  "title": HOMEPAGE_META.title,
+  "description": HOMEPAGE_META.description,
+  "image": shareImage,
+  "image:alt": HOMEPAGE_META.alt
+};
+for (const [field, value] of Object.entries(expectedHomeTags)) {
+  for (const selector of [`meta[property="og:${field}"]`, `meta[name="twitter:${field}"]`]) {
+    if ($homepage(selector).length !== 1 || $homepage(selector).attr("content") !== value) {
+      homepageSections.metadataMismatches.push(selector);
+    }
+  }
+}
+if ($homepage("title").text() !== HOMEPAGE_META.title ||
+    $homepage('meta[name="description"]').attr("content") !== HOMEPAGE_META.description ||
+    $homepage('link[rel="canonical"]').attr("href") !== homeUrl ||
+    $homepage('meta[property="og:url"]').attr("content") !== homeUrl ||
+    $homepage('meta[property="og:type"]').attr("content") !== "website" ||
+    $homepage('meta[name="twitter:card"]').attr("content") !== "summary_large_image") {
+  homepageSections.metadataMismatches.push("homepage identity");
+}
+const homeGraph = JSON.parse($homepage("script[data-home-schema]").html() || "{}")["@graph"] ?? [];
+const homePageNode = homeGraph.find(node => node["@type"] === "WebPage");
+const homeSiteNode = homeGraph.find(node => node["@type"] === "WebSite");
+const homeImageNode = homeGraph.find(node => node["@type"] === "ImageObject");
+if (homePageNode?.name !== HOMEPAGE_META.title || homePageNode?.url !== homeUrl ||
+    homePageNode?.description !== HOMEPAGE_META.description || homeSiteNode?.name !== HOMEPAGE_META.site ||
+    homeSiteNode?.description !== HOMEPAGE_META.description || homeImageNode?.url !== shareImage ||
+    homePageNode?.primaryImageOfPage?.["@id"] !== homeImageNode?.["@id"]) {
+  homepageSections.metadataMismatches.push("homepage JSON-LD");
+}
+await access(path.join(DOCS_ROOT, HOMEPAGE_META.image));
 for (const topic of HOMEPAGE_TOPICS) {
   const expected = homepageCountText(homepageCounts[topic.anchor]);
   const labels = $homepage(`[data-topic-count="${topic.anchor}"]`).toArray().map((element) => plainText($homepage(element).text()));
@@ -550,6 +585,7 @@ if (
   || archiveNavigation.missingArchives.length > 0
   || archiveNavigation.countMismatches.length > 0
   || homepageSections.topicCountMismatches.length > 0
+  || homepageSections.metadataMismatches.length > 0
 ) {
   process.exitCode = 1;
 }

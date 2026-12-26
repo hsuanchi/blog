@@ -2,6 +2,53 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { load } from "cheerio";
 
+// The site, the homepage and the older /首頁/ alias share one public identity.
+export const HOMEPAGE_META = {
+  title: "Max行銷誌｜數據怪獸的行銷分析與 Python 教學",
+  description: "跟著 Max 的「數據怪獸」系列，從真實電商案例學數據分析。用 GTM 和 GA4 追蹤點擊與表單，用 Data Studio 製作儀表板，再用 Python 自動整理資料、分析競品。",
+  site: "Max行銷誌",
+  modified: "2026-12-26T14:59:00+08:00",
+  image: "/image/data-monster/home-09a32a064e7c.jpg",
+  alt: "Max行銷誌的數據怪獸拿著放大鏡，觀察城市上方的橘色折線圖",
+  width: 1200,
+  height: 630
+};
+
+export function homepageSchema(origin) {
+  const { title, description, site, image, alt, width, height, modified } = HOMEPAGE_META;
+  const url = origin + "/";
+  const website = { "@id": url + "#website" };
+  const primary = { "@id": url + "#primaryimage" };
+  const author = { "@id": url + "#/schema/person/e66635bb66154fb8e67d40281a5de5aa" };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage", "@id": url, url, name: title, description, inLanguage: "zh-TW",
+        isPartOf: website, author, primaryImageOfPage: primary, image: primary, thumbnailUrl: origin + image,
+        datePublished: "2025-08-25T04:42:26+00:00", dateModified: modified
+      },
+      {
+        "@type": "WebSite", ...website, url, name: site, alternateName: "Max行銷誌｜數據怪獸",
+        description, inLanguage: "zh-TW", publisher: author, image: primary,
+        potentialAction: [{
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: url + "search/?q={search_term_string}" },
+          "query-input": "required name=search_term_string"
+        }]
+      },
+      {
+        "@type": "ImageObject", ...primary, url: origin + image, contentUrl: origin + image,
+        width, height, caption: alt, inLanguage: "zh-TW"
+      },
+      {
+        "@type": "Person", ...author, name: "Max", url: url + "post/author/",
+        image: url + "image/Max-Su-400x400-1.png"
+      }
+    ]
+  };
+}
+
 // Entry cards at the top of the homepage, counted from each post's category classes.
 export const HOMEPAGE_TOPICS = [
   { anchor: "data-analyst", label: "數據分析", categories: ["analytics"] },

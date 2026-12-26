@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { writeFileEnsured, isNetsuiteImageZoomLink, normalizeExternalLinks } from "./lib.mjs";
 import { syncArchiveCounts } from "./archive-counts.mjs";
-import { collectHomepagePosts, enhanceHomepage, homepageTopicCounts } from "./homepage.mjs";
+import { HOMEPAGE_META, collectHomepagePosts, enhanceHomepage, homepageSchema, homepageTopicCounts } from "./homepage.mjs";
 import { enhanceAuthorPage } from "./author-page.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
@@ -75,6 +75,44 @@ function ensureMeta($, selector, attributes) {
 
 function setNoindex($) {
   ensureMeta($, 'meta[name="robots"]', { name: "robots", content: "noindex, follow" });
+}
+
+// Search and 404 are derived from the homepage. Do not copy its identity or article metadata.
+function setHomepageHead($, { title, description, url, schema }) {
+  $('head meta[name="description"], head meta[property^="og:"], head meta[name^="twitter:"], head meta[property^="article:"]').remove();
+  $('head script.yoast-schema-graph, head script[data-home-schema], head link[rel="canonical"]').remove();
+  $("title").text(title);
+  // The WordPress export also passes a static page title to Tag Manager.
+  $('head script:not([src])').each((_, element) => {
+    const script = $(element).html() ?? "";
+    if (!script.includes("var dataLayer_content")) return;
+    $(element).text(script.replace(/(var dataLayer_content\s*=\s*)(\{[^\n]+\});/, (_, prefix, json) => {
+      const data = { ...JSON.parse(json), pageTitle: title };
+      return prefix + JSON.stringify(data).replaceAll("<", "\\u003c") + ";";
+    }));
+  });
+  const tags = [$("<meta>").attr({ name: "description", content: description })];
+  if (url) {
+    const { image, alt, width, height, site } = HOMEPAGE_META;
+    tags.push($("<link>").attr({ rel: "canonical", href: url }));
+    const og = {
+      locale: "zh_TW", type: "website", site_name: site, title, description, url,
+      image: SITE_ORIGIN + image, "image:type": "image/jpeg", "image:width": width,
+      "image:height": height, "image:alt": alt
+    };
+    const twitter = { card: "summary_large_image", title, description, image: og.image, "image:alt": alt };
+    for (const [key, content] of Object.entries(og)) {
+      tags.push($("<meta>").attr({ property: "og:" + key, content: String(content) }));
+    }
+    for (const [key, content] of Object.entries(twitter)) {
+      tags.push($("<meta>").attr({ name: "twitter:" + key, content }));
+    }
+  }
+  if (schema) {
+    tags.push($("<script>").attr({ type: "application/ld+json", "data-home-schema": "" })
+      .text(JSON.stringify(schema).replaceAll("<", "\\u003c")));
+  }
+  $("title").after(...tags);
 }
 
 function canonicalForFile(file) {
@@ -796,11 +834,9 @@ for (const file of htmlFiles) {
     $("#coffee-guides, #netsuite-guides, #maxlist-coffee-home-style").remove();
     $('link[href*="assets/css/posts/netsuite.css"]').remove();
     enhanceHomepage($, homepageData);
-    const homepageTitle = "Max行銷誌｜行銷、數據分析與 Python 教學";
-    $("title").text(homepageTitle);
-    ensureMeta($, 'meta[property="og:title"]', { property: "og:title", content: homepageTitle });
-    const twitterTitle = $('meta[name="twitter:title"]');
-    if (twitterTitle.length) twitterTitle.attr("content", homepageTitle);
+  }
+  if (relativeFile === "index.html" || relativeFile === "首頁/index.html") {
+    setHomepageHead($, { ...HOMEPAGE_META, url: SITE_ORIGIN + "/", schema: homepageSchema(SITE_ORIGIN) });
   }
 
   const fallbackDescription =
@@ -845,7 +881,7 @@ for (const file of htmlFiles) {
 
   const noindex = /(?:^|,)\s*noindex\b/i.test($('meta[name="robots"]').attr("content") ?? "");
 
-  const modified =
+  const modified = relativeFile === "index.html" ? HOMEPAGE_META.modified :
     $('meta[property="article:modified_time"]').attr("content") ??
     $("time.updated, time.entry-date").first().attr("datetime") ??
     "";
@@ -891,22 +927,12 @@ await writeFileEnsured(
 const $search = load(homepage, { decodeEntities: false });
 $search('link[href*="assets/css/homepage.css"], #maxlist-home-fonts-css, #maxlist-home-header').remove();
 $search("body").removeClass("home blog").addClass("search-results-page");
-$search("title").text("搜尋文章 — Max行銷誌");
-$search('link[rel="canonical"]').attr("href", `${SITE_ORIGIN}/search/`);
+setHomepageHead($search, {
+  title: "搜尋文章 — Max行銷誌",
+  description: "搜尋 Max行銷誌的文章與教學內容。",
+  url: `${SITE_ORIGIN}/search/`
+});
 ensureMeta($search, 'meta[name="robots"]', { name: "robots", content: "noindex, follow" });
-ensureMeta($search, 'meta[name="description"]', {
-  name: "description",
-  content: "搜尋 Max行銷誌的文章與教學內容。"
-});
-ensureMeta($search, 'meta[property="og:title"]', {
-  property: "og:title",
-  content: "搜尋文章 — Max行銷誌"
-});
-ensureMeta($search, 'meta[property="og:description"]', {
-  property: "og:description",
-  content: "搜尋 Max行銷誌的文章與教學內容。"
-});
-$search('script.yoast-schema-graph[type="application/ld+json"]').remove();
 $search("#content").replaceWith(`<div id="content" class="page-wrap">
   <div class="content-wrapper container">
     <div class="row">
@@ -935,8 +961,10 @@ $404('link[href*="assets/css/homepage.css"], #maxlist-home-fonts-css, #maxlist-h
 $404("body")
   .removeClass("home blog")
   .addClass("error404");
-$404("title").text("找不到頁面 — Max行銷誌");
-$404('link[rel="canonical"]').remove();
+setHomepageHead($404, {
+  title: "找不到頁面 — Max行銷誌",
+  description: "找不到這個頁面。請回到 Max行銷誌首頁，或搜尋想閱讀的文章。"
+});
 $404('meta[name="robots"]').remove();
 $404("head").append('<meta name="robots" content="noindex, follow">');
 $404("#primary main").html(`<section class="error-404 not-found">
