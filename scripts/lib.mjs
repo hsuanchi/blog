@@ -36,8 +36,11 @@ export function isNetsuiteImageZoomLink($, element, pagePath) {
     const base = new URL(pagePath, `${ORIGIN}/`);
     const image = new URL(source, base);
     const target = new URL(href, base);
-    return SITE_HOSTS.has(target.hostname) && target.href === image.href &&
-      /^\/image\/netsuite-[^/]+\/[^/]+\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(target.pathname);
+    if (!SITE_HOSTS.has(target.hostname) || target.href !== image.href) return false;
+    if (/^\/image\/netsuite-[^/]+\/[^/]+\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(target.pathname)) return true;
+    // The two Data Monster covers share a directory with other topics.
+    const cover = target.pathname.match(/^\/image\/data-monster\/topics\/(netsuite-[a-z0-9-]+)-[a-f0-9]{12}\.jpg$/);
+    return !!cover && base.pathname === `/post/${cover[1]}/index.html` && link.closest(".entry-thumb").length > 0;
   } catch {
     return false;
   }
