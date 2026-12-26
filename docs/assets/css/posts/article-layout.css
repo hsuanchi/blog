@@ -206,6 +206,12 @@ html:has(>body.monster-story){
   /* Lazy WordPress placeholders can be wider than the desktop column. */
   .monster-story #main .entry-content figure.is-resized{display:block;max-width:100%}
   .monster-story #main .entry-content figure.is-resized img{max-width:100%;height:auto}
+  /* A table-caption inside a block figure shrinks to a single character. */
+  .monster-story #main .entry-content figure.is-resized.aligncenter{text-align:center}
+  .monster-story #main .entry-content figure.is-resized>figcaption{
+    display:block;max-width:100%;overflow-wrap:anywhere
+  }
+  .monster-story #main .entry-content figure.is-resized>figcaption>br:only-child{display:none}
   #story-body .topic-name{display:inline-flex;align-items:center;margin-left:auto;gap:8px;text-decoration:none;color:var(--burn);font:650 14px/1.5 var(--type);text-wrap:balance;overflow-wrap:anywhere}
   #story-body .topic-name:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent)}
   #story-body .topic-name:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
@@ -431,4 +437,67 @@ html:has(>body.monster-story){
   body.monster-story .m-float button{pointer-events:auto}
   body.monster-story .m-float .m-up{transition:none}
   body.monster-story :is(.m-float,.m-sheet) .m-up svg{width:23px;height:23px;stroke-width:2}
+}
+
+/* Keep comparison columns readable. Only the table scrolls on narrow screens. */
+.monster-story #main .entry-content figure.wp-block-table{
+  display:block;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain
+}
+.monster-story #main .wp-block-table table{overflow-wrap:normal;word-break:normal}
+.monster-story #main .wp-block-table th:first-child{min-width:5.5em}
+.monster-story #main .wp-block-table table:has(tr>:nth-child(3)){min-width:380px}
+.monster-story #main .wp-block-table table:has(tr>:nth-child(4)){min-width:560px}
+@media(max-width:480px){
+  .monster-story #main .entry-content>:is(ul,ol) li :is(ul,ol){padding-inline-start:1.25em}
+}
+
+/* In the article layout the café guides share a column with the sidebar.
+   Use the map's own square for both the image and its percentage markers. */
+.monster-story .cafe-guide-thonglor .map-shell,
+.monster-story .cafe-guide-miyako .map-wrapper{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:24px;height:auto
+}
+.monster-story .cafe-guide-thonglor .map-canvas,
+.monster-story .cafe-guide-miyako .map-osm-wrap{width:100%;height:auto;aspect-ratio:1}
+/* Keep labels away from nearby pins in the narrower map. */
+.monster-story .cafe-guide-thonglor .origin-marker{--anchor:50%;transform:translate(calc(-1 * var(--anchor)),calc(-100% - 32px))}
+.monster-story .cafe-guide-thonglor .origin-marker::after{
+  content:"";position:absolute;top:100%;left:var(--anchor);width:1px;height:32px;background:currentColor;
+  border-left:1px solid #29211d;pointer-events:none
+}
+.monster-story .cafe-guide-thonglor .callout-1{top:14%}
+.monster-story .cafe-guide-thonglor .callout-4{top:49%}
+.monster-story .cafe-guide-thonglor .callout-15{bottom:5%;right:1%}
+@media(max-width:480px){
+  .monster-story .cafe-guide-thonglor .origin-marker{--anchor:25%}
+  .monster-story .cafe-guide-thonglor .map-marker{max-width:24px;max-height:24px}
+}
+.monster-story .cafe-guide-miyako .map-callout-label:is([data-target="4"],[data-target="5"]){
+  left:auto!important;right:1%
+}
+.monster-story .cafe-guide-thonglor .map-aside{margin-top:0}
+.monster-story .cafe-guide-thonglor .aside-block ol a{white-space:normal}
+.monster-story .cafe-guide .shop{container:shop / inline-size}
+.monster-story .cafe-guide .bento-num{container-type:inline-size;padding:clamp(12px,2.4cqw,20px);min-width:0;height:auto;min-height:128px}
+.monster-story .cafe-guide .bento-num :is(.bn-val,strong){font-size:clamp(21px,29cqw,36px);white-space:nowrap}
+.monster-story .cafe-guide-thonglor .bento-num b{margin-bottom:8px}
+.monster-story .cafe-guide-thonglor :is(.bento-stars,.bento-topics){height:auto}
+@container shop (max-width:630px){
+  .monster-story .cafe-guide .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .monster-story .cafe-guide .bento-insight{grid-column:span 2}
+}
+@media(min-width:761px){
+  .monster-story .cafe-guide-thonglor .more-row{
+    grid-template-columns:40px minmax(0,1fr) 80px 100px 40px;row-gap:5px
+  }
+  .monster-story .cafe-guide-thonglor .more-row p{grid-column:2/-2;grid-row:2}
+  .monster-story .cafe-guide-thonglor .more-row i{grid-column:5;grid-row:1}
+}
+.monster-story .cafe-guide-miyako .collapsed-row .c-name{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:768px){
+  .monster-story .cafe-guide-miyako .collapsed-row{
+    grid-template-columns:32px minmax(0,1fr) auto auto auto 72px;row-gap:5px
+  }
+  .monster-story .cafe-guide-miyako .collapsed-row .c-line{grid-column:2/-2;grid-row:2;white-space:normal}
+  .monster-story .cafe-guide-miyako .collapsed-row .c-expand-btn{grid-row:1;grid-column:6}
 }
