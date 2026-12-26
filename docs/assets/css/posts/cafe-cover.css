@@ -1,0 +1,62 @@
+/* Coffee maps keep their full-width interactive canvas below the 16:9 article cover. */
+.cafe-guide .cafe-cover {
+  background: #fffaf4;
+  color: #38261b;
+  overflow: hidden;
+}
+body.cafe-guide-post .cafe-guide .cafe-cover .entry-thumb {
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  line-height: 0;
+}
+.cafe-guide .cafe-cover .entry-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+}
+.cafe-cover-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 50px);
+}
+.cafe-cover-caption small {
+  color: #904929;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.cafe-guide .cafe-cover-caption p {
+  margin: 4px 0 0;
+  font-weight: 600;
+  font-size: clamp(16px, 1.7vw, 20px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.cafe-guide .cafe-cover-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  background: #39291f;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cafe-guide .cafe-cover-caption a span { color: #ff926b; }
+.cafe-guide .cafe-cover-caption a:is(:hover, :focus-visible) { background: #853e2b; }
+.cafe-guide #map { scroll-margin-top: 85px; }
+
+.cafe-cover-caption small span { white-space: nowrap; }
+@media (max-width: 400px) {
+  .cafe-cover-caption small { font-size: 12px; letter-spacing: 0; }
+}

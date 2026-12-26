@@ -21,7 +21,8 @@ const ADDED_STATIC_POSTS = 8;
 // Each of the 19 tracking articles has two cover sizes.
 // 98 more programming covers, each with a full size and a thumbnail.
 // 22 additional Data Monster article covers, each with a full size and a thumbnail.
-const ADDED_STATIC_IMAGES = 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2;
+// 11 remaining Data Monster article covers, each with a full size and a thumbnail.
+const ADDED_STATIC_IMAGES = 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
