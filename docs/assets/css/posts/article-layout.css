@@ -13,7 +13,7 @@ body.single-post.monster-story{--column:min(88%,1360px);--ink:#171512;--paper:#f
 #story-hero .story-title{margin:0 0 0 -.025em;padding:0;color:inherit;border:0;text-align:inherit;letter-spacing:-.037em;text-transform:none;font:900 5.33cqw/1.2 MonsterTitle,system-ui,"PingFang TC",sans-serif;transform:skew(-6deg);text-wrap:balance;max-width:100%;overflow-wrap:anywhere;word-break:normal;-webkit-text-stroke:.011em;line-break:strict}
 #story-hero .deck{margin:1.22cqw 0 0;padding:0;font:650 1.67cqw/1.55 var(--type);text-align:inherit;color:inherit;letter-spacing:.012em;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
 #story-hero a.start-reading{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:white;min-height:max(42px,4cqw);border:0;padding:0 2.12cqw;gap:1.4cqw;margin:2.12cqw 0 0;border-radius:99px;font:700 max(14px,1.25cqw)/1.35 var(--type);text-decoration:none;letter-spacing:.025em;transition:none}
-#story-hero a.start-reading svg{color:#ff794b;width:1.3em;height:1.3em;transition:transform .18s}
+#story-hero a.start-reading svg{color:inherit;width:1.3em;height:1.3em;transition:transform .18s}
 #story-hero a.start-reading:hover{background:#482419}
 #story-hero a.start-reading:hover svg{transform:translateY(3px)}
 #story-hero a.start-reading:focus-visible{outline:3px solid #e95d35;outline-offset:4px}
@@ -240,7 +240,6 @@ body.monster-story.single-post #page .story-column #primary,body.monster-story.s
  body.monster-story #story-hero .story-copy{color:#fff6e7;top:57%;z-index:2}
  #story-hero a.start-reading{color:#171512;background:#ff8051}
  #story-hero a.start-reading:hover{background:#fff4e1}
- #story-hero .start-reading svg{color:inherit}
  body.monster-story.single-post #page #content{padding-top:10px!important}
 }
 @media(max-width:360px){#story-body .toc-jump svg{width:15px}}
@@ -286,6 +285,5 @@ body.monster-story.single-post #page .story-column #primary,body.monster-story.s
 #story-hero.plain-cover:after{display:none}
 #story-hero.plain-cover .cover-image{object-fit:contain}
 #story-hero.plain-cover a.start-reading{display:none}
-#story-hero .start-reading svg{color:inherit}
 #story-hero .view-print picture{display:block;width:100%;height:100%}
 .section-index .story-links a svg{width:16px;height:16px;flex:none;color:#948b80}
