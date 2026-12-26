@@ -1,0 +1,1112 @@
+{
+  "a-day-of-sql": {
+    "tag": "SQL 筆記",
+    "line": "一條查詢的一天",
+    "sub": "",
+    "focus": 25
+  },
+  "analytics-blog-dashboard": {
+    "tag": "數據分析",
+    "line": "用四張圖看懂部落格成效",
+    "sub": "",
+    "focus": 52
+  },
+  "async-io-design-patterns-python": {
+    "tag": "Python 併發",
+    "line": "協程鏈與佇列",
+    "sub": "",
+    "focus": 70
+  },
+  "async-python-crawler-snippets": {
+    "tag": "爬蟲實戰",
+    "line": "拆解非同步爬蟲",
+    "sub": "",
+    "focus": 45
+  },
+  "auto-fetch-meta-ads": {
+    "tag": "數據自動化",
+    "line": "每天撈取 Meta 廣告數據",
+    "sub": "用 Google 試算表自動彙整",
+    "focus": 98
+  },
+  "bigquery-ga4-ga3-schema": {
+    "tag": "BigQuery",
+    "line": "GA4 與 GA3 欄位比較",
+    "sub": "",
+    "focus": 63
+  },
+  "bigquery-python": {
+    "tag": "Python 教學",
+    "line": "連接與使用 BigQuery",
+    "sub": "",
+    "focus": 25
+  },
+  "bts-thong-lor-station-cafes": {
+    "tag": "曼谷 Thong Lor",
+    "line": "20 家咖啡廳地圖",
+    "sub": "親測與 4,731 則評價分析",
+    "focus": 19
+  },
+  "categories": {
+    "tag": "數據分析",
+    "line": "走在數據工程師的路上",
+    "sub": "",
+    "focus": 73
+  },
+  "chrome-85-referer-policy": {
+    "tag": "Chrome 85",
+    "line": "Referer-Policy 更新",
+    "sub": "",
+    "focus": 81
+  },
+  "chrome-extension-eth-gas-fee": {
+    "tag": "Chrome 擴充套件",
+    "line": "ETH Gas 費與釣魚網站檢測",
+    "sub": "",
+    "focus": 70
+  },
+  "chrome-extension-import": {
+    "tag": "Chrome 教學",
+    "line": "手動匯入擴充套件",
+    "sub": "ZIP 解壓縮、開發人員模式與手動安裝",
+    "focus": 70
+  },
+  "claude-shopline-mcp": {
+    "tag": "Claude 教學",
+    "line": "串接 SHOPLINE MCP",
+    "sub": "從權限設定到查詢訂單",
+    "focus": 72
+  },
+  "cohort_analysis": {
+    "tag": "數據分析",
+    "line": "電商指標入門",
+    "sub": "",
+    "focus": 47
+  },
+  "cohort_analysis_part2": {
+    "tag": "數據分析",
+    "line": "電商數據儀表板",
+    "sub": "",
+    "focus": 54
+  },
+  "concurrency-programming": {
+    "tag": "進階爬蟲",
+    "line": "併發與並行怎麼分？",
+    "sub": "",
+    "focus": 44
+  },
+  "confusion-matrix": {
+    "tag": "機器學習",
+    "line": "用混淆矩陣看模型表現",
+    "sub": "",
+    "focus": 65
+  },
+  "crawl_google_search": {
+    "tag": "Python 數據分析",
+    "line": "競品關鍵字與文案分析",
+    "sub": "",
+    "focus": 79
+  },
+  "crypto-how-to-setup-your-cold-wallet-trezor-model-t": {
+    "tag": "Trezor Model T",
+    "line": "Cold Wallet Setup",
+    "sub": "",
+    "focus": 81
+  },
+  "data-studio-class": {
+    "tag": "Data Studio 教學",
+    "line": "四個基礎概念",
+    "sub": "",
+    "focus": 27
+  },
+  "data-studio-union": {
+    "tag": "Data Studio 教學",
+    "line": "JOIN 和聯集",
+    "sub": "什麼時候該用 JOIN，什麼時候用 UNION？",
+    "focus": 51
+  },
+  "datastudio-case-statement": {
+    "tag": "Data Studio 教學",
+    "line": "CASE 條件分類",
+    "sub": "",
+    "focus": 101
+  },
+  "datastudio-linkedin": {
+    "tag": "Data Studio 教學",
+    "line": "LinkedIn 好友儀表板",
+    "sub": "",
+    "focus": 54
+  },
+  "datastudio-regular-expression": {
+    "tag": "Data Studio 教學",
+    "line": "正規表達式實戰",
+    "sub": "",
+    "focus": 57
+  },
+  "discord-bot": {
+    "tag": "Discord Bot",
+    "line": "自動發言機器人",
+    "sub": "",
+    "focus": 23
+  },
+  "discord-bot-with-gcp": {
+    "tag": "Discord Bot",
+    "line": "雲端抽獎機器人",
+    "sub": "",
+    "focus": 80
+  },
+  "django3_get_post": {
+    "tag": "Django 教學",
+    "line": "接收網頁資料並執行腳本",
+    "sub": "",
+    "focus": 30
+  },
+  "django_python": {
+    "tag": "Django 實作",
+    "line": "在網頁執行 Python 腳本",
+    "sub": "",
+    "focus": 63
+  },
+  "docker-flask": {
+    "tag": "Flask 實作",
+    "line": "用 Dockerfile 封裝服務",
+    "sub": "",
+    "focus": 74
+  },
+  "docker-nginx": {
+    "tag": "Flask 實作",
+    "line": "Docker、Nginx 與 SSL",
+    "sub": "",
+    "focus": 65
+  },
+  "en-app-script-copy-sheet": {
+    "tag": "Apps Script",
+    "line": "Copy a Google Sheet",
+    "sub": "",
+    "focus": 22
+  },
+  "en-build-up-blog-monitor-with-google-sheet": {
+    "tag": "Google Sheets",
+    "line": "Build a Blog Monitor",
+    "sub": "",
+    "focus": 14
+  },
+  "en-gather-town-track-user-traffic": {
+    "tag": "Gather Town",
+    "line": "Tracking User Traffic",
+    "sub": "",
+    "focus": 80
+  },
+  "en-how-to-find-sitemap": {
+    "tag": "Low-code",
+    "line": "Find a Website’s Sitemap",
+    "sub": "",
+    "focus": 64
+  },
+  "en-how-to-trade-crypto-nfts-with-sudoswap": {
+    "tag": "Sudoswap",
+    "line": "Trading Crypto & NFTs",
+    "sub": "",
+    "focus": 75
+  },
+  "en-how-to-use-tornado-cash-to-trade-crypto": {
+    "tag": "Tornado Cash",
+    "line": "Crypto Transfers",
+    "sub": "",
+    "focus": 11
+  },
+  "en-python-quick-start-with-mongodb": {
+    "tag": "Python",
+    "line": "MongoDB Quick Start",
+    "sub": "",
+    "focus": 69
+  },
+  "en-quickstart-python-cloudfunction-deploy-with-gcloud-sdk": {
+    "tag": "Cloud Functions",
+    "line": "Deploy Python with gcloud",
+    "sub": "",
+    "focus": 23
+  },
+  "en-send-request-by-app-script": {
+    "tag": "Apps Script",
+    "line": "HTTP GET & POST Requests",
+    "sub": "",
+    "focus": 93
+  },
+  "facebook-blueprint": {
+    "tag": "Facebook Blueprint",
+    "line": "2018 認證新手指南",
+    "sub": "",
+    "focus": 23
+  },
+  "fastapi-contributor": {
+    "tag": "FastAPI",
+    "line": "繁體中文翻譯計畫",
+    "sub": "",
+    "focus": 60
+  },
+  "flask-application-factories": {
+    "tag": "Flask 教學",
+    "line": "用工廠模式建立應用程式",
+    "sub": "",
+    "focus": 51
+  },
+  "flask-blueprint": {
+    "tag": "Flask 教學",
+    "line": "用 Blueprint 拆分模組",
+    "sub": "",
+    "focus": 78
+  },
+  "flask-cache": {
+    "tag": "Flask 快取",
+    "line": "Redis 與 Nginx 設定",
+    "sub": "",
+    "focus": 27
+  },
+  "flask-cicd-action": {
+    "tag": "Flask 實作",
+    "line": "GitHub Actions 與 CI/CD",
+    "sub": "",
+    "focus": 31
+  },
+  "flask-cookie": {
+    "tag": "Flask 教學",
+    "line": "設定與讀取 Cookie",
+    "sub": "",
+    "focus": 73
+  },
+  "flask-cors": {
+    "tag": "Flask 教學",
+    "line": "跨來源請求與 CORS",
+    "sub": "",
+    "focus": 70
+  },
+  "flask-csrf": {
+    "tag": "Flask 教學",
+    "line": "如何防範 CSRF",
+    "sub": "",
+    "focus": 73
+  },
+  "flask-docker-compose": {
+    "tag": "Flask 部署",
+    "line": "用 Docker Compose 整合服務",
+    "sub": "",
+    "focus": 36
+  },
+  "flask-get-post": {
+    "tag": "Flask 教學",
+    "line": "用 GET 和 POST 傳遞資料",
+    "sub": "",
+    "focus": 68
+  },
+  "flask-google-login": {
+    "tag": "Flask 登入",
+    "line": "串接 Google 登入",
+    "sub": "",
+    "focus": 46
+  },
+  "flask-google-login-check": {
+    "tag": "Flask 登入",
+    "line": "檢查使用者登入狀態",
+    "sub": "",
+    "focus": 28
+  },
+  "flask-helloworld": {
+    "tag": "Flask 教學",
+    "line": "第一個網頁應用程式",
+    "sub": "",
+    "focus": 81
+  },
+  "flask-i18n": {
+    "tag": "Flask 教學",
+    "line": "用 i18n 建立多語網站",
+    "sub": "",
+    "focus": 66
+  },
+  "flask-jwt-extended": {
+    "tag": "Flask 教學",
+    "line": "用 JWT 驗證身分",
+    "sub": "",
+    "focus": 57
+  },
+  "flask-line-bot-deploy-heroku": {
+    "tag": "LINE Bot",
+    "line": "用 Heroku 一鍵部署",
+    "sub": "",
+    "focus": 36
+  },
+  "flask-line-bot-docker-flask-nginx-gcp": {
+    "tag": "Flask 實作",
+    "line": "在 GCP 部署 LINE Bot",
+    "sub": "",
+    "focus": 43
+  },
+  "flask-line-bot-pre-set": {
+    "tag": "LINE Bot",
+    "line": "開發前的準備工作",
+    "sub": "",
+    "focus": 51
+  },
+  "flask-list": {
+    "tag": "Flask 教學",
+    "line": "從零開始的入門指南",
+    "sub": "",
+    "focus": 64
+  },
+  "flask-nginx": {
+    "tag": "Nginx",
+    "line": "反向代理與負載平衡",
+    "sub": "",
+    "focus": 38
+  },
+  "flask-nginx-uwsgi-on-gcp": {
+    "tag": "Flask 部署",
+    "line": "在 GCP 串接 Nginx 與 uWSGI",
+    "sub": "",
+    "focus": 67
+  },
+  "flask-serializing": {
+    "tag": "Flask 教學",
+    "line": "序列化與反序列化",
+    "sub": "",
+    "focus": 66
+  },
+  "flask-session": {
+    "tag": "Flask 教學",
+    "line": "Session 的用法",
+    "sub": "",
+    "focus": 61
+  },
+  "flask-session-base-login": {
+    "tag": "Flask 登入",
+    "line": "用 Session 驗證身分",
+    "sub": "",
+    "focus": 67
+  },
+  "flask-sqlalchemy": {
+    "tag": "SQLAlchemy",
+    "line": "用 ORM 操作資料庫",
+    "sub": "",
+    "focus": 57
+  },
+  "flask-sqlalchemy-orm": {
+    "tag": "SQLAlchemy",
+    "line": "ORM 一對多關聯",
+    "sub": "",
+    "focus": 29
+  },
+  "flask-sqlalchemy-orm2": {
+    "tag": "SQLAlchemy",
+    "line": "ORM 多對多關聯",
+    "sub": "",
+    "focus": 75
+  },
+  "flask-sqlalchemy-parameter": {
+    "tag": "Flask 教學",
+    "line": "SQLAlchemy 參數設定",
+    "sub": "",
+    "focus": 61
+  },
+  "flask-sqlalchemy-setting": {
+    "tag": "SQLAlchemy",
+    "line": "連線與基本設定",
+    "sub": "",
+    "focus": 50
+  },
+  "flask-unittest": {
+    "tag": "Flask 教學",
+    "line": "實作單元測試",
+    "sub": "",
+    "focus": 68
+  },
+  "flask-uwsgi": {
+    "tag": "uWSGI",
+    "line": "常用參數設定",
+    "sub": "",
+    "focus": 70
+  },
+  "flask-wsgi-nginx": {
+    "tag": "Flask 教學",
+    "line": "WSGI 與 Nginx 的分工",
+    "sub": "",
+    "focus": 51
+  },
+  "ga-shopping-stages": {
+    "tag": "數據分析",
+    "line": "看懂 GA 購物階段",
+    "sub": "",
+    "focus": 51
+  },
+  "ga4-cohort-analytics": {
+    "tag": "數據分析",
+    "line": "GA4 同類群組分析",
+    "sub": "",
+    "focus": 52
+  },
+  "ga4-realtime-dashboard": {
+    "tag": "數據分析",
+    "line": "30 分鐘打造 GA4 即時報表",
+    "sub": "",
+    "focus": 78
+  },
+  "ga_scroll_depth": {
+    "tag": "GTM 埋設",
+    "line": "GA 滾動深度追蹤",
+    "sub": "",
+    "focus": 59
+  },
+  "gcp_server_python": {
+    "tag": "Python 爬蟲",
+    "line": "在 GCP 架設爬蟲",
+    "sub": "",
+    "focus": 84
+  },
+  "gil-thread-safe-atomic": {
+    "tag": "Python 併發",
+    "line": "GIL 與執行緒安全",
+    "sub": "",
+    "focus": 79
+  },
+  "git-config": {
+    "tag": "Git 教學",
+    "line": "設定常用快捷指令",
+    "sub": "",
+    "focus": 76
+  },
+  "git-config-setting": {
+    "tag": "Git 教學",
+    "line": "git config 設定指南",
+    "sub": "",
+    "focus": 47
+  },
+  "git-merge-rebase": {
+    "tag": "Git 教學",
+    "line": "merge 與 rebase 的差異",
+    "sub": "",
+    "focus": 68
+  },
+  "git-reset-checkout": {
+    "tag": "Git 教學",
+    "line": "reset 與 checkout",
+    "sub": "",
+    "focus": 52
+  },
+  "git-tutorial": {
+    "tag": "Git 教學",
+    "line": "初學者入門速查",
+    "sub": "",
+    "focus": 70
+  },
+  "git-tutorial-roadmap": {
+    "tag": "Git 教學",
+    "line": "版本控制入門指南",
+    "sub": "",
+    "focus": 73
+  },
+  "git_tutorial": {
+    "tag": "Git 教學",
+    "line": "四步驟完成第一次提交",
+    "sub": "",
+    "focus": 50
+  },
+  "github-action-gcp-storage": {
+    "tag": "GitHub Actions",
+    "line": "自動上傳到雲端儲存空間",
+    "sub": "",
+    "focus": 24
+  },
+  "github-ssh-setting": {
+    "tag": "Git 教學",
+    "line": "設定 GitHub SSH 連線",
+    "sub": "",
+    "focus": 42
+  },
+  "google-adwords": {
+    "tag": "Google 購物廣告",
+    "line": "2019 考古題與心得",
+    "sub": "",
+    "focus": 76
+  },
+  "google-analytics": {
+    "tag": "GTM 埋設",
+    "line": "GA 加強型電子商務",
+    "sub": "",
+    "focus": 50
+  },
+  "google-analytics-book-review": {
+    "tag": "Google Analytics",
+    "line": "從報表理解到實作",
+    "sub": "",
+    "focus": 51
+  },
+  "google-analytics-book-review2": {
+    "tag": "Google Analytics",
+    "line": "疑難雜症大解惑筆記",
+    "sub": "",
+    "focus": 50
+  },
+  "google-apps-script-manipulate-with-your-google-spreadsheet": {
+    "tag": "Apps Script",
+    "line": "Automate Google Sheets",
+    "sub": "",
+    "focus": 50
+  },
+  "google-merchant-center-superuser": {
+    "tag": "Merchant Center",
+    "line": "授權超級使用者",
+    "sub": "",
+    "focus": 75
+  },
+  "google_business": {
+    "tag": "數據分析",
+    "line": "Google 商家分析與優化",
+    "sub": "",
+    "focus": 57
+  },
+  "gtm-custom-templates": {
+    "tag": "GTM 教學",
+    "line": "製作自訂範本",
+    "sub": "",
+    "focus": 47
+  },
+  "gtm-datalayer": {
+    "tag": "GTM 追蹤學",
+    "line": "什麼是 dataLayer？",
+    "sub": "",
+    "focus": 22
+  },
+  "gtm-environment-name": {
+    "tag": "GTM 教學",
+    "line": "測試站與正式站的環境變數",
+    "sub": "",
+    "focus": 76
+  },
+  "gtm-form-submit-autotrack": {
+    "tag": "GTM 追蹤學",
+    "line": "GA4 表單事件追蹤",
+    "sub": "",
+    "focus": 67
+  },
+  "gtm-ga4-all-click-tracking": {
+    "tag": "GTM 追蹤學",
+    "line": "GA4 全站點擊追蹤",
+    "sub": "",
+    "focus": 40
+  },
+  "gtm-ga4-cross-domain-tracking": {
+    "tag": "GTM 追蹤學",
+    "line": "GA4 跨網域追蹤",
+    "sub": "",
+    "focus": 50
+  },
+  "gtm-ga4-install": {
+    "tag": "GTM 追蹤學",
+    "line": "安裝 GA4 基礎代碼",
+    "sub": "",
+    "focus": 46
+  },
+  "gtm-javascript-error-event": {
+    "tag": "GTM 追蹤學",
+    "line": "JavaScript 錯誤追蹤",
+    "sub": "",
+    "focus": 79
+  },
+  "gtm-pageview-trigger": {
+    "tag": "GTM 追蹤學",
+    "line": "五種網頁觸發時機",
+    "sub": "",
+    "focus": 67
+  },
+  "gtm-scroll-event": {
+    "tag": "GTM 追蹤學",
+    "line": "GA4 滾動深度追蹤",
+    "sub": "",
+    "focus": 36
+  },
+  "gtm-step1-deploy": {
+    "tag": "GTM 追蹤學",
+    "line": "三步驟埋設 GTM",
+    "sub": "",
+    "focus": 58
+  },
+  "gtm-tutorial-roadmap": {
+    "tag": "GTM 追蹤學",
+    "line": "入門完全指南",
+    "sub": "",
+    "focus": 83
+  },
+  "gtm_button_event_tracking": {
+    "tag": "GTM 埋設",
+    "line": "追蹤按鈕點擊",
+    "sub": "",
+    "focus": 54
+  },
+  "gtm_random_number": {
+    "tag": "GTM 埋設",
+    "line": "訪客隨機抽樣",
+    "sub": "",
+    "focus": 73
+  },
+  "gtm_search_lp": {
+    "tag": "GTM 埋設",
+    "line": "站內搜尋與後續點擊",
+    "sub": "",
+    "focus": 31
+  },
+  "gtm_url_event_tracking": {
+    "tag": "GTM 埋設",
+    "line": "追蹤網址連結點擊",
+    "sub": "",
+    "focus": 68
+  },
+  "gtm_virtual_page": {
+    "tag": "GTM 埋設",
+    "line": "追蹤虛擬頁面",
+    "sub": "",
+    "focus": 27
+  },
+  "hdb-rental-price": {
+    "tag": "Data Analytics",
+    "line": "HDB Rents in Singapore",
+    "sub": "",
+    "focus": 47
+  },
+  "how-to-optimize-post-lastmodetime": {
+    "tag": "部落格經營",
+    "line": "哪些舊文章值得更新？",
+    "sub": "",
+    "focus": 51
+  },
+  "hreflang-seo-optimize": {
+    "tag": "多語系 SEO",
+    "line": "網址結構與 Hreflang",
+    "sub": "",
+    "focus": 24
+  },
+  "html_css": {
+    "tag": "網頁開發",
+    "line": "HTML 與 CSS 入門",
+    "sub": "",
+    "focus": 52
+  },
+  "huli-mentor": {
+    "tag": "Huli 引路人計畫",
+    "line": "下班後的學習日常",
+    "sub": "",
+    "focus": 50
+  },
+  "kobo-epub-vs-kepub": {
+    "tag": "Kobo 電子書",
+    "line": "EPUB 與 Kepub 的差異",
+    "sub": "版本差異與閱讀體驗",
+    "focus": 26
+  },
+  "landing-page": {
+    "tag": "數據分析",
+    "line": "如何優化到達頁",
+    "sub": "",
+    "focus": 46
+  },
+  "line-bot-sdk": {
+    "tag": "LINE Bot",
+    "line": "訊息驗證機制",
+    "sub": "",
+    "focus": 68
+  },
+  "looker-ai-traffic": {
+    "tag": "GA4 × Data Studio",
+    "line": "追蹤 AI 來源流量",
+    "sub": "",
+    "focus": 50
+  },
+  "looker-studio-gsc-data-source": {
+    "tag": "Search Console",
+    "line": "網站曝光與網址曝光",
+    "sub": "",
+    "focus": 63
+  },
+  "lookerstudio-vs-tableau-vs-powerbi": {
+    "tag": "數據視覺化",
+    "line": "三大 BI 工具怎麼選？",
+    "sub": "",
+    "focus": 50
+  },
+  "market-basket-analysis": {
+    "tag": "電商數據分析",
+    "line": "讀懂顧客的購買習慣",
+    "sub": "用兩張圖找出加購與回購的機會",
+    "focus": 53
+  },
+  "miyako-cafes": {
+    "tag": "宮古島",
+    "line": "15 家咖啡廳地圖",
+    "sub": "親測與 3,091 則評價分析",
+    "focus": 76
+  },
+  "ml-100days-2": {
+    "tag": "機器學習",
+    "line": "特徵工程入門",
+    "sub": "",
+    "focus": 60
+  },
+  "ml-gridsearchcv-randomizedsearchcv": {
+    "tag": "機器學習",
+    "line": "網格搜尋與隨機搜尋",
+    "sub": "",
+    "focus": 68
+  },
+  "ml_100days": {
+    "tag": "機器學習",
+    "line": "資料清理入門",
+    "sub": "",
+    "focus": 76
+  },
+  "multi-processing-pool": {
+    "tag": "Python 併發",
+    "line": "多行程工作池 Pool",
+    "sub": "",
+    "focus": 54
+  },
+  "n8n-deployment": {
+    "tag": "n8n 教學",
+    "line": "部署與安裝",
+    "sub": "",
+    "focus": 14
+  },
+  "n8n-password-reset": {
+    "tag": "n8n 教學",
+    "line": "重設帳號密碼",
+    "sub": "Zeabur 介面操作",
+    "focus": 91
+  },
+  "n8n-update-version": {
+    "tag": "n8n 教學",
+    "line": "更新版本",
+    "sub": "",
+    "focus": 70
+  },
+  "netsuite-language-settings": {
+    "tag": "NetSuite 教學 02",
+    "line": "切換介面語言",
+    "sub": "",
+    "focus": 22
+  },
+  "netsuite-report-permissions": {
+    "tag": "NetSuite 教學 01",
+    "line": "報表權限設定",
+    "sub": "搞懂「對象」與「存取」",
+    "focus": 75
+  },
+  "page-optimize": {
+    "tag": "電商小細節",
+    "line": "頁面優化經驗談",
+    "sub": "",
+    "focus": 27
+  },
+  "pip-install-python": {
+    "tag": "Python 教學",
+    "line": "pip 套件安裝與管理",
+    "sub": "",
+    "focus": 71
+  },
+  "postgresql-interview-questions": {
+    "tag": "PostgreSQL",
+    "line": "資料庫基礎與練習題",
+    "sub": "",
+    "focus": 71
+  },
+  "pycon-tw-web-squad": {
+    "tag": "PyCon TW",
+    "line": "Web Squad 後端入門",
+    "sub": "",
+    "focus": 74
+  },
+  "python": {
+    "tag": "Selenium 爬蟲",
+    "line": "商品庫存追蹤",
+    "sub": "",
+    "focus": 75
+  },
+  "python-class-static-abstract-method": {
+    "tag": "Python 教學",
+    "line": "類別、靜態與抽象方法",
+    "sub": "",
+    "focus": 54
+  },
+  "python-coroutine": {
+    "tag": "Python 併發",
+    "line": "什麼是 Coroutine？",
+    "sub": "",
+    "focus": 50
+  },
+  "python-dataclasses": {
+    "tag": "Python 教學",
+    "line": "認識 dataclass",
+    "sub": "",
+    "focus": 68
+  },
+  "python-decorator": {
+    "tag": "Python 教學",
+    "line": "decorator 裝飾詞",
+    "sub": "",
+    "focus": 73
+  },
+  "python-ecpay": {
+    "tag": "Flask 實作",
+    "line": "串接綠界信用卡金流",
+    "sub": "",
+    "focus": 31
+  },
+  "python-immutable-mutable-objects": {
+    "tag": "Python 基礎",
+    "line": "可變與不可變物件",
+    "sub": "",
+    "focus": 73
+  },
+  "python-logging": {
+    "tag": "Python 教學",
+    "line": "用 YAML 設定 logging",
+    "sub": "",
+    "focus": 23
+  },
+  "python-multi-thread-pool": {
+    "tag": "Python 併發",
+    "line": "如何使用執行緒池",
+    "sub": "",
+    "focus": 35
+  },
+  "python-object": {
+    "tag": "Python 基礎",
+    "line": "什麼是物件？",
+    "sub": "",
+    "focus": 78
+  },
+  "python-oop": {
+    "tag": "Python 物件導向",
+    "line": "封裝、繼承與多型",
+    "sub": "",
+    "focus": 66
+  },
+  "python-poetry": {
+    "tag": "Python 教學",
+    "line": "用 Poetry 管理虛擬環境",
+    "sub": "",
+    "focus": 79
+  },
+  "python-pprint": {
+    "tag": "Python 教學",
+    "line": "用 pprint 整理輸出",
+    "sub": "",
+    "focus": 73
+  },
+  "python-property": {
+    "tag": "Python 教學",
+    "line": "何時使用 @property？",
+    "sub": "",
+    "focus": 56
+  },
+  "python-pyenv": {
+    "tag": "Python 教學",
+    "line": "用 pyenv 切換版本",
+    "sub": "",
+    "focus": 76
+  },
+  "python-pyenv-virtualenv": {
+    "tag": "Python 教學",
+    "line": "pyenv 與 virtualenv",
+    "sub": "",
+    "focus": 65
+  },
+  "python-pypi-package": {
+    "tag": "Python 教學",
+    "line": "打包套件上傳 PyPI",
+    "sub": "",
+    "focus": 29
+  },
+  "python-selenium-driver-threading": {
+    "tag": "Selenium",
+    "line": "如何重用 WebDriver",
+    "sub": "",
+    "focus": 57
+  },
+  "python-selenium-error": {
+    "tag": "Selenium",
+    "line": "常見錯誤與排除方法",
+    "sub": "",
+    "focus": 52
+  },
+  "python-threading": {
+    "tag": "Python 併發",
+    "line": "多執行緒與多行程",
+    "sub": "",
+    "focus": 56
+  },
+  "python-tutorial": {
+    "tag": "Python 教學",
+    "line": "從零開始學 Python",
+    "sub": "",
+    "focus": 21
+  },
+  "python_apriori": {
+    "tag": "關聯分析",
+    "line": "Apriori 演算法入門",
+    "sub": "",
+    "focus": 63
+  },
+  "python_dataframe": {
+    "tag": "Python 入門",
+    "line": "DataFrame 基本操作",
+    "sub": "",
+    "focus": 22
+  },
+  "python_django": {
+    "tag": "Django 入門",
+    "line": "五分鐘做出第一個網頁",
+    "sub": "",
+    "focus": 76
+  },
+  "python_google_trend": {
+    "tag": "Google Trends",
+    "line": "如何挑選爆款商品",
+    "sub": "",
+    "focus": 41
+  },
+  "python_googlesheet_crud": {
+    "tag": "Python 實作",
+    "line": "讀寫 Google 試算表",
+    "sub": "",
+    "focus": 49
+  },
+  "python_mysql": {
+    "tag": "Python 教學",
+    "line": "安裝與使用 MySQL",
+    "sub": "",
+    "focus": 67
+  },
+  "python_nes_modle": {
+    "tag": "數據分析",
+    "line": "用 Python 計算 NES 模型",
+    "sub": "",
+    "focus": 69
+  },
+  "python_rfm_model": {
+    "tag": "數據分析",
+    "line": "用 Python 計算 RFM 模型",
+    "sub": "",
+    "focus": 42
+  },
+  "python_scrapy_ptt": {
+    "tag": "Scrapy 爬蟲",
+    "line": "擷取 PTT 文章資料",
+    "sub": "",
+    "focus": 71
+  },
+  "qsearch-trend": {
+    "tag": "數據分析",
+    "line": "雙 11 社群聲量分析",
+    "sub": "",
+    "focus": 37
+  },
+  "quick-start-data-studio-category": {
+    "tag": "Data Studio",
+    "line": "從入門到進階",
+    "sub": "",
+    "focus": 63
+  },
+  "selenium-chrome": {
+    "tag": "Selenium",
+    "line": "在 GCE 執行網頁爬蟲",
+    "sub": "",
+    "focus": 30
+  },
+  "seo-what-are-the-lighthouse-performance-metrics": {
+    "tag": "SEO",
+    "line": "Lighthouse Performance Metrics",
+    "sub": "",
+    "focus": 78
+  },
+  "seo_harris": {
+    "tag": "Harris 先生",
+    "line": "白帽 SEO 課程筆記",
+    "sub": "",
+    "focus": 24
+  },
+  "seo_python": {
+    "tag": "數據分析",
+    "line": "SEO 關鍵字排名自動報表",
+    "sub": "",
+    "focus": 50
+  },
+  "sequencematcher": {
+    "tag": "文字比對",
+    "line": "SequenceMatcher 模糊比對",
+    "sub": "",
+    "focus": 79
+  },
+  "shopee-crawler": {
+    "tag": "數據分析",
+    "line": "蝦皮賣家競品分析",
+    "sub": "",
+    "focus": 53
+  },
+  "sqlalchemy-sql": {
+    "tag": "SQLAlchemy",
+    "line": "常用 SQL 查詢指令",
+    "sub": "",
+    "focus": 63
+  },
+  "swift-class-experience": {
+    "tag": "Swift 學習心得",
+    "line": "彼得潘的 iOS 課程",
+    "sub": "",
+    "focus": 80
+  },
+  "swift-drink-app": {
+    "tag": "Swift 教學",
+    "line": "打造訂飲料 App",
+    "sub": "",
+    "focus": 65
+  },
+  "swift-firebase": {
+    "tag": "Swift 教學",
+    "line": "串接 Firebase 資料庫",
+    "sub": "",
+    "focus": 75
+  },
+  "swift-get-api": {
+    "tag": "Swift 教學",
+    "line": "iOS App 串接 API",
+    "sub": "",
+    "focus": 31
+  },
+  "swift-peter-hw01": {
+    "tag": "Swift 教學",
+    "line": "iOS 課程作業五連發",
+    "sub": "",
+    "focus": 67
+  },
+  "urad": {
+    "tag": "工作誌",
+    "line": "在 urAD 優愛德的日子",
+    "sub": "",
+    "focus": 24
+  },
+  "uuid": {
+    "tag": "資料庫筆記",
+    "line": "資料表中的 UUID",
+    "sub": "",
+    "focus": 84
+  },
+  "vscode-tip": {
+    "tag": "VS Code",
+    "line": "八個實用擴充與技巧",
+    "sub": "",
+    "focus": 69
+  },
+  "如何使用-ssh-遠端連線？": {
+    "tag": "SSH 教學",
+    "line": "如何使用 SSH 遠端連線？",
+    "sub": "",
+    "focus": 27
+  }
+}

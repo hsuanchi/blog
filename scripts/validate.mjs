@@ -22,7 +22,8 @@ const ADDED_STATIC_POSTS = 8;
 // 98 more programming covers, each with a full size and a thumbnail.
 // 22 additional Data Monster article covers, each with a full size and a thumbnail.
 // 11 remaining Data Monster article covers, each with a full size and a thumbnail.
-const ADDED_STATIC_IMAGES = 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
+// Each of the 185 articles has one optimized mobile illustration.
+const ADDED_STATIC_IMAGES = 185 + 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -136,6 +137,16 @@ for (const file of htmlFiles) {
   const relativeFile = path.relative(REPO_ROOT, file);
   checkExternalLinks($, relativeFile);
   if ($("body.single-post").length && $("main article").length) {
+    if (relativeFile !== "docs/post/author/index.html" && relativeFile.startsWith("docs/post/")) {
+      const slug = path.basename(path.dirname(file));
+      const script = $("#article-layout-js");
+      const portrait = $(".entry-thumb picture source[data-portrait]");
+      if (script.length !== 1 || script.attr("data-slug") !== slug ||
+          $("#article-layout-css, #article-frame-css").length !== 2 ||
+          (script.attr("data-cover") && !portrait.attr("srcset")?.includes("/mobile/"+encodeURIComponent(slug)+".webp?v="))) {
+        articleMetadataErrors.push(relativeFile);
+      }
+    }
     articleDateHeadersChecked += 1;
     const meta = $("main article").first().find(".entry-header .entry-meta");
     if (meta.find(".byline").length !== 1 ||

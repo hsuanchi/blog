@@ -1,3 +1,4 @@
+import { installArticleLayout } from "./article-layout.mjs";
 import { readdir, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -29,7 +30,7 @@ const COMPONENT_VERSIONS = Object.fromEntries(await Promise.all(
 ));
 const CANONICAL_ALIASES = new Map([["首頁/index.html", `${SITE_ORIGIN}/`]]);
 const OBSOLETE_COMMERCE_PATHS = ["cart", "checkout", "my-account", "shop"];
-const ARTICLE_AUTHOR_HTML = await readFile(path.join(REPO_ROOT, "components/article-author.html"), "utf8");
+const ARTICLE_AUTHOR_HTML = (await readFile(path.join(REPO_ROOT, "components/article-author.html"), "utf8")).trim();
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -636,7 +637,8 @@ for (const file of htmlFiles) {
       const script = $(element).html() ?? "";
       return script.includes("const newHtml =") && script.includes("關於作者") && script.includes(".navigation");
     });
-    const legacyAuthorCanMount = legacyAuthorScripts.length && $("main .navigation").length;
+    const useSharedAuthor = path.basename(path.dirname(file)) !== "author";
+    const legacyAuthorCanMount = !useSharedAuthor && legacyAuthorScripts.length && $("main .navigation").length;
     if ($("[data-maxlist-article-author]").length) {
       $("[data-maxlist-article-author]").replaceWith(ARTICLE_AUTHOR_HTML);
       legacyAuthorScripts.remove();
@@ -922,6 +924,9 @@ for (const file of htmlFiles) {
       url: new URL(canonical).pathname,
       content: plainText($(".entry-content").first().text()).slice(0, 4000)
     });
+  }
+  if (/^post\/[^/]+\/index\.html$/.test(relativeFile) && $("body.single-post").length) {
+    await installArticleLayout($, relativeFile.split("/")[1]);
   }
   relativizePageResources($, file);
   await writeFileEnsured(file, cleanGeneratedText($.html()));

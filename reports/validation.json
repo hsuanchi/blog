@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T08:13:09.412Z",
+  "generatedAt": "2026-12-26T12:28:30.039Z",
   "files": {
-    "total": 10813,
+    "total": 11006,
     "html": 855,
-    "assets": 9958
+    "assets": 10151
   },
   "componentCoverage": {
     "header": 855,
@@ -40,9 +40,9 @@
     "expectedPosts": 186,
     "actualPosts": 186,
     "migratedImages": 9418,
-    "addedStaticImages": 402,
-    "expectedImages": 9820,
-    "actualImages": 9820,
+    "addedStaticImages": 587,
+    "expectedImages": 10005,
+    "actualImages": 10005,
     "legacyDatedPostFiles": [],
     "legacyUploadImages": [],
     "staleLegacyReferences": [],
