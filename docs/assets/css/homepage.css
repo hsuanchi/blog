@@ -117,8 +117,7 @@ body.home #primary .entry-content {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 248, 242, 0.97);
-  backdrop-filter: blur(10px);
+  background: var(--mh-paper);
 }
 
 @font-face {
