@@ -19,6 +19,9 @@ const OFFLINE_RUNTIME_VERSION = "20260802-7";
 await syncArchiveCounts(REPO_ROOT);
 const homepagePosts = await collectHomepagePosts(DOCS_ROOT);
 const homepageData = { counts: homepageTopicCounts(homepagePosts) };
+const ARTICLE_WIDTH_VERSION = createHash("sha256")
+  .update(await readFile(path.join(DOCS_ROOT, "assets/css/posts/article-width.css")))
+  .digest("hex").slice(0, 12);
 const COMPONENT_VERSIONS = Object.fromEntries(await Promise.all(
   ["header", "sidebar", "footer"].map(async (name) => [name, createHash("sha256")
     .update(await readFile(path.join(DOCS_ROOT, "assets/js/components", `${name}.js`)))
@@ -818,6 +821,13 @@ for (const file of htmlFiles) {
   });
 
   const relativeFile = path.relative(DOCS_ROOT, file).split(path.sep).join("/");
+  if (relativeFile.startsWith("post/") && $("body.single-post").length) {
+    // The shared rule replaces the original five-page Swift fix.
+    const widthLink = $('link[href*="assets/css/posts/article-width.css"], link[href*="assets/css/posts/swift.css"]');
+    const href = relativeRootReference("/assets/css/posts/article-width.css?v=" + ARTICLE_WIDTH_VERSION, file);
+    if (widthLink.length) widthLink.attr("href", href);
+    else $('meta[name="maxlist-static-snapshot"]').before($("<link>").attr({ rel: "stylesheet", href }));
+  }
   if (relativeFile === "index.html" && !$("h1").length) {
     const heading = $(".elementor-heading-title").first().get(0);
     if (heading) {

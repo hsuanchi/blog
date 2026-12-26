@@ -1,0 +1,8 @@
+/* Allow a long URL, identifier or comment to wrap without widening the page.
+   Preserve the syntax highlighter's own horizontal scrolling and line numbers. */
+body.single-post main.post-wrap {
+  overflow-wrap: anywhere;
+}
+body.single-post main.post-wrap :is(pre, .urvanov-syntax-highlighter-main) {
+  overflow-wrap: normal;
+}

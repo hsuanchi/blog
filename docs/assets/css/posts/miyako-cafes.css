@@ -410,3 +410,32 @@ body.cafe-guide-post.single .entry-header h1.entry-title{font-size:28px;line-hei
 .cafe-guide-miyako .hero{min-height:520px}
 .cafe-guide-miyako .guide-display-title{font-size:42px}
 }
+
+/* Keep the place cards inside narrow maps, including the tablet split view. */
+.cafe-guide-miyako .map-osm-wrap { container-type: inline-size; }
+@container (max-width: 605px) {
+  .cafe-guide-miyako .map-callout-label:is([data-target="3"], [data-target="4"], [data-target="5"], [data-target="14"]) {
+    left: auto !important;
+    right: 1%;
+  }
+  .cafe-guide-miyako .map-callout-label[data-target="12"] {
+    left: 50% !important;
+    top: 1% !important;
+    transform: translateX(-50%);
+  }
+  .cafe-guide-miyako .map-callout-label:is([data-target="3"], [data-target="13"]) { top: 14% !important; }
+  .cafe-guide-miyako .map-callout-label:is([data-target="2"], [data-target="5"]) { top: 72% !important; }
+  .cafe-guide-miyako .map-callout-label:is([data-target="11"], [data-target="14"]) {
+    top: auto !important;
+    bottom: 3%;
+  }
+}
+@container (max-width: 540px) {
+  .cafe-guide-miyako .map-callout-label { padding: 3px 6px !important; }
+  .cafe-guide-miyako .map-callout-tag { display: none !important; }
+  .cafe-guide-miyako .map-callout-name { font-size: clamp(9px, 2.6cqw, 12px) !important; }
+  .cafe-guide-miyako .map-callout-info { font-size: clamp(7px, 1.9cqw, 9px) !important; }
+}
+@container (min-width: 606px) {
+  .cafe-guide-miyako .map-callout-label[data-target="12"] { left: 30% !important; }
+}

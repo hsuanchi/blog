@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-26T07:12:13.006Z",
+  "generatedAt": "2026-12-26T08:13:09.412Z",
   "files": {
-    "total": 10811,
+    "total": 10813,
     "html": 855,
-    "assets": 9956
+    "assets": 9958
   },
   "componentCoverage": {
     "header": 855,
