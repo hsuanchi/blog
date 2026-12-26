@@ -132,6 +132,33 @@ const indexableTitles = new Map();
 let gtmPages = 0;
 let canonicalPages = 0;
 
+const $homepage = load(await readFile(path.join(DOCS_ROOT, "index.html"), "utf8"), { decodeEntities: false });
+const homepageSections = {
+  navigationMismatches: [],
+  topicCountMismatches: [],
+  metadataMismatches: []
+};
+const homeUrl = "https://www.maxlist.xyz/";
+function navigationSignature($, page) {
+  const header = $("#maxlist-home-header.monster-header");
+  const urls = (selector, attr) => $(selector).toArray().map(el => new URL($(el).attr(attr), page).href);
+  if (header.length !== 1 || header.find("#monster-nav a").length !== 6 ||
+      header.find(".monster-tools button[aria-controls]").length !== 2 ||
+      header.find("#monster-search input[name=q]").length !== 1 ||
+      $("#maxlist-homepage-css, #maxlist-static-fixes").length !== 2 ||
+      header.find('script[src*="assets/js/homepage.js"]').length !== 1) {
+    homepageSections.navigationMismatches.push(page);
+  }
+  return JSON.stringify({
+    titles: header.find("a").toArray().map(el => plainText($(el).text())),
+    links: urls("#maxlist-home-header a", "href"),
+    search: urls("#monster-search", "action"),
+    script: urls("#maxlist-home-header script", "src"),
+    styles: urls("#maxlist-homepage-css, #maxlist-static-fixes", "href")
+  });
+}
+const homeNavigation = navigationSignature($homepage, homeUrl);
+
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const $ = load(html, { decodeEntities: false });
@@ -315,7 +342,18 @@ for (const file of htmlFiles) {
     });
   }
 
-  if ($('script[src*="assets/js/components/header.js"]').length) componentCoverage.header += 1;
+  const legacyHeader = $('script[src*="assets/js/components/header.js"]');
+  if ($("#article-layout-js").length) {
+    // The reader converts the Sydney header to a shadow DOM navigation.
+    if (legacyHeader.length === 1 && !$("#maxlist-home-header").length) componentCoverage.header += 1;
+  } else {
+    const route = path.relative(DOCS_ROOT, file).split(path.sep).join("/").replace(/index\.html$/, "");
+    if (legacyHeader.length || navigationSignature($, new URL(route, homeUrl)) !== homeNavigation) {
+      homepageSections.navigationMismatches.push(relativeFile);
+    } else {
+      componentCoverage.header += 1;
+    }
+  }
   if ($('link#maxlist-brand-css[rel="stylesheet"][href*="assets/css/brand.css?v="]').length === 1 &&
       (!$("#maxlist-home-header").length || $("#maxlist-home-header .mx-brand .mx-wordmark").length === 1)) {
     componentCoverage.brand += 1;
@@ -368,12 +406,6 @@ for (const component of ["sidebar", "footer"]) {
 }
 
 const homepageCounts = homepageTopicCounts(await collectHomepagePosts(DOCS_ROOT));
-const $homepage = load(await readFile(path.join(DOCS_ROOT, "index.html"), "utf8"), { decodeEntities: false });
-const homepageSections = {
-  topicCountMismatches: [],
-  metadataMismatches: []
-};
-const homeUrl = "https://www.maxlist.xyz/";
 const shareImage = new URL(HOMEPAGE_META.image, homeUrl).href;
 const expectedHomeTags = {
   "title": HOMEPAGE_META.title,
@@ -605,6 +637,7 @@ if (
   || archiveNavigation.yearMismatches.length > 0
   || archiveNavigation.missingArchives.length > 0
   || archiveNavigation.countMismatches.length > 0
+  || homepageSections.navigationMismatches.length > 0
   || homepageSections.topicCountMismatches.length > 0
   || homepageSections.metadataMismatches.length > 0
 ) {

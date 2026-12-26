@@ -21,6 +21,11 @@ body.postid-3987 #secondary {
   display: none !important;
 }
 
+/* The Sydney theme reserves 30px for a sidebar that this page hides. */
+body.postid-3987 #primary #main {
+  padding-right: 0;
+}
+
 body.postid-3987 .page-wrap {
   padding: 0 !important;
 }

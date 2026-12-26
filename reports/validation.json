@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:25:00.529Z",
+  "generatedAt": "2026-12-26T13:45:20.079Z",
   "files": {
     "total": 11012,
     "html": 855,
@@ -71,6 +71,7 @@
     "countMismatches": []
   },
   "homepageSections": {
+    "navigationMismatches": [],
     "topicCountMismatches": [],
     "metadataMismatches": []
   },

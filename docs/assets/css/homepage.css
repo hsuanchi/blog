@@ -1,6 +1,5 @@
-/* Homepage layout. The shared site header is swapped for #maxlist-home-header here only;
-   the shared footer stays as on every other page. */
-body.home {
+/* The homepage and author page share the masthead, not the rest of the layout. */
+body.home, .monster-header {
   --mh-column: min(88%, 1360px);
   --mh-ink: #171512;
   --mh-ink-2: #39352f;
@@ -118,132 +117,15 @@ body.home #primary .entry-content {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(250, 248, 242, 0.97);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--mh-line);
 }
 
-.mh-header-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
-  padding: 12px 0;
-}
-
-.mh-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.mh-logo-mark {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--mh-ink);
-  color: #ffffff;
-  font-family: var(--mh-serif);
-  font-size: 20px;
-  font-weight: 900;
-}
-
-.mh-logo-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.mh-logo-name {
-  font-family: var(--mh-serif);
-  font-size: 21px;
-  font-weight: 900;
-}
-
-.mh-logo-sub {
-  font-size: 12px;
-  color: var(--mh-muted);
-}
-
-.mh-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px;
-  flex: 1 1 auto;
-}
-
-#maxlist-home-header .mh-nav a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--mh-ink-2);
-}
-
-#maxlist-home-header .mh-nav a:hover {
-  background: #f2efe9;
-  color: var(--mh-ink);
-}
-
-.mh-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 0 1 240px;
-  margin: 0;
-  padding: 0 12px;
-  border: 1px solid var(--mh-line);
-  border-radius: 10px;
-  background: var(--mh-paper);
-}
-
-.mh-search:focus-within {
-  border-color: var(--mh-ink);
-  background: #ffffff;
-}
-
-.mh-search svg {
-  flex: none;
-}
-
-#maxlist-home-header .mh-search input {
-  flex: 1;
-  min-width: 0;
-  height: 40px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  box-shadow: none;
-  font: inherit;
-  font-size: 15px;
-  color: var(--mh-ink);
-}
-
-#maxlist-home-header .mh-about {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-/* The author page still uses the original .mh-header. Only the home page
-   has the illustrated masthead, panel controls and four chapter illustrations. */
 @font-face {
   font-family: "Monster Display";
   src: url("../fonts/noto-sans-tc/monster-900.woff2") format("woff2");
   font-weight: 900;
   font-display: swap;
-}
-
-body.home #maxlist-home-header {
-  background: rgba(250, 248, 242, 0.97);
-  border: 0;
 }
 
 .monster-bar,
@@ -349,7 +231,7 @@ body.home #maxlist-home-header {
   border-radius: 10px;
 }
 
-body.home :is(#maxlist-home-header, #maxlist-home) :focus-visible {
+:is(#maxlist-home-header, #maxlist-home) :focus-visible {
   outline: 3px solid #bc4014;
   outline-offset: 3px;
 }
@@ -543,7 +425,7 @@ body.home :is(#maxlist-home-header, #maxlist-home) :focus-visible {
   .monster-stamp { font-size: 1.6cqw; }
 }
 @media (max-width: 700px) {
-  body.home { --mh-column: calc(100% - 32px); }
+  body.home, .monster-header { --mh-column: calc(100% - 32px); }
   .monster-bar { min-height: 64px; }
   .monster-logo { gap: 5px; font-size: 21px; }
   .monster-logo svg { width: 40px; }
@@ -963,15 +845,10 @@ body.home :is(#maxlist-home-header, #maxlist-home) :focus-visible {
 }
 
 @media (max-width: 1024px) {
-  .mh-search {
-    flex-basis: 200px;
-  }
-
   .mh-split {
     gap: 32px;
   }
 
-  /* The header wraps to two rows here, so a pinned lead would slide under it. */
   .mh-split .mh-lead {
     position: static;
   }
@@ -1010,40 +887,6 @@ body.home :is(#maxlist-home-header, #maxlist-home) :focus-visible {
 @media (max-width: 767px) {
   .mh-wrap {
     width: calc(100% - 32px);
-  }
-
-  /* Search and categories make the header too tall to pin on a phone. */
-  #maxlist-home-header.mh-header {
-    position: static;
-  }
-
-  .mh-header-row {
-    gap: 8px 16px;
-    padding: 10px 0 6px;
-  }
-
-  .mh-logo {
-    margin-right: auto;
-  }
-
-  .mh-search {
-    order: 3;
-    flex: 1 1 100%;
-  }
-
-  .mh-nav {
-    order: 4;
-    flex: 1 1 100%;
-    flex-wrap: nowrap;
-    margin: 0 -16px;
-    padding: 0 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  #maxlist-home-header .mh-nav a {
-    flex: none;
-    padding: 0 10px;
   }
 
   .mh-stage {

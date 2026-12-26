@@ -29,6 +29,46 @@ const BRAND_CSS_VERSION = createHash("sha256")
 const headerTemplate = load(await readFile(path.join(REPO_ROOT, "components/header.html"), "utf8"));
 const brand = headerTemplate("#masthead a.mx-brand");
 if (brand.length !== 1) throw new Error("Expected one desktop logo in components/header.html");
+// The article reader has its own isolated header. All other routes render this
+// partial directly and don't need to inject the old Sydney menus at runtime.
+const homeHeader = await readFile(path.join(REPO_ROOT, "components/home-header.html"), "utf8");
+async function versionedAsset(file) {
+  const version = createHash("sha256").update(await readFile(path.join(DOCS_ROOT, file))).digest("hex").slice(0, 12);
+  return `/${file}?v=${version}`;
+}
+const homeStyle = await versionedAsset("assets/css/homepage.css");
+const homeScript = await versionedAsset("assets/js/homepage.js");
+const authorStyle = await versionedAsset("assets/css/author.css");
+
+const staticStyle = await versionedAsset("assets/css/static-fixes.css");
+const searchScript = await versionedAsset("assets/js/search-page.js");
+
+function installHomeHeader($, route) {
+  const header = $(homeHeader.trim());
+  header.find(".monster-logo").addClass("mx-brand")
+    .attr({ rel: "home", "aria-label": brand.attr("aria-label") }).html(brand.html());
+  header.find("script").attr("src", homeScript);
+  if (route !== "index.html") {
+    header.find('#monster-nav a[href^="#"]').each((_, link) => {
+      $(link).attr("href", "/" + $(link).attr("href"));
+    });
+  }
+  if (route === "post/author/index.html") {
+    header.find('.monster-tools a[href="/post/author/"]').attr("aria-current", "page");
+  }
+  // The old header script also loaded the shared fixes stylesheet.
+  for (const [id, href] of [["maxlist-homepage-css", homeStyle], ["maxlist-static-fixes", staticStyle]]) {
+    if (!$("#" + id).length) $("#maxlist-brand-css").before($("<link>").attr({ id, rel: "stylesheet" }));
+    $("#" + id).attr("href", href);
+  }
+  const legacy = $('script[src*="assets/js/components/header.js"]');
+  const current = $("#maxlist-home-header");
+  if (current.length) legacy.remove();
+  const mount = current.length ? current : legacy;
+  if (mount.length !== 1) throw new Error("Expected one navigation slot in " + route);
+  mount.replaceWith(header);
+}
+
 const COMPONENT_VERSIONS = Object.fromEntries(await Promise.all(
   ["header", "sidebar", "footer"].map(async (name) => [name, createHash("sha256")
     .update(await readFile(path.join(DOCS_ROOT, "assets/js/components", `${name}.js`)))
@@ -835,8 +875,9 @@ for (const file of htmlFiles) {
     id: "maxlist-brand-css", rel: "stylesheet",
     href: relativeRootReference("/assets/css/brand.css?v=" + BRAND_CSS_VERSION, file)
   }));
-  $("#maxlist-home-header a.monster-logo, #maxlist-home-header a.mh-logo")
-    .addClass("mx-brand").attr({ "aria-label": brand.attr("aria-label"), rel: "home" }).html(brand.html());
+  if (relativeFile === "post/author/index.html" || !$("body.single-post").length) {
+    installHomeHeader($, relativeFile);
+  }
   if (relativeFile.startsWith("post/") && $("body.single-post").length) {
     // The shared rule replaces the original five-page Swift fix.
     const widthLink = $('link[href*="assets/css/posts/article-width.css"], link[href*="assets/css/posts/swift.css"]');
@@ -854,6 +895,7 @@ for (const file of htmlFiles) {
   // The about-the-author page reuses the homepage learning-path steps, so its counts stay in sync too.
   if (relativeFile === "post/author/index.html") {
     enhanceHomepage($, homepageData);
+    $("#maxlist-author-css").attr("href", authorStyle);
     enhanceAuthorPage($, { posts: homepagePosts });
   }
   if (relativeFile === "index.html") {
@@ -954,7 +996,7 @@ await writeFileEnsured(
 );
 
 const $search = load(homepage, { decodeEntities: false });
-$search('link[href*="assets/css/homepage.css"], #maxlist-home-fonts-css, #maxlist-home-header').remove();
+installHomeHeader($search, "search/index.html");
 $search("body").removeClass("home blog").addClass("search-results-page");
 setHomepageHead($search, {
   title: "搜尋文章 — Max行銷誌",
@@ -981,12 +1023,16 @@ $search("#content").replaceWith(`<div id="content" class="page-wrap">
   </div>
 </div>`);
 $search("body").append('<script src="/assets/js/search-index.js"></script>');
-$search("body").append('<script src="/assets/js/search-page.js"></script>');
+$search("body").append($search("<script></script>").attr("src", searchScript));
 retargetPageResources($search, `${SITE_ORIGIN}/`, SEARCH_PAGE_OUTPUT);
 await writeFileEnsured(SEARCH_PAGE_OUTPUT, cleanGeneratedText($search.html()));
 
 const $404 = load(homepage, { decodeEntities: false });
-$404('link[href*="assets/css/homepage.css"], #maxlist-home-fonts-css, #maxlist-home-header').remove();
+installHomeHeader($404, "404.html");
+// Pages serves the same document at arbitrary missing paths. Base relative
+// assets at the site root on HTTP, but keep local file previews portable.
+$404('meta[charset]').after('<script>if (location.protocol !== "file:") { const base = document.createElement("base"); base.href = "/"; document.head.append(base); }</script>');
+relativizePageResources($404, path.join(DOCS_ROOT, "404.html"));
 $404("body")
   .removeClass("home blog")
   .addClass("error404");

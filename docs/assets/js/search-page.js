@@ -1,6 +1,6 @@
 (() => {
   const script = document.currentScript;
-  const form = document.querySelector("[data-static-search-form]");
+  const form = document.querySelector("main .search-page-form");
   const input = form?.querySelector('input[name="q"]');
   const status = document.querySelector("[data-search-status]");
   const results = document.querySelector("[data-search-results]");
