@@ -123,8 +123,6 @@ body.monster-story.single-post #page .story-column #primary,body.monster-story.s
   --rule:#e3dfd5;
   --copy:#272521;
   --soft-text:#726b61;
-  --rail:252px;
-  --space:clamp(46px,5.6vw,84px);
  }
  .monster-story .story-layout{margin-top:30px}
  .monster-story .story-layout>#secondary{padding:0;max-width:100%;float:none;background:none}
@@ -210,7 +208,8 @@ html:has(>body.monster-story){
   .monster-story #main .entry-content figure.is-resized img{max-width:100%;height:auto}
   #story-body .topic-name{display:inline-flex;align-items:center;margin-left:auto;gap:8px;text-decoration:none;color:var(--burn);font:650 14px/1.5 var(--type);text-wrap:balance;overflow-wrap:anywhere}
   #story-body .topic-name:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-  #story-body .topic-name:hover{text-decoration:underline;text-underline-offset:4px}
+  #story-body .topic-name:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+  #story-body .topic-name:focus-visible{outline:2px solid var(--burn);outline-offset:4px}
   .monster-story #main article .entry-content>p:not([class]){
     font:400 18px/1.92 var(--type);letter-spacing:.006em;color:#2a2723;margin:8px 0 20px
   }
