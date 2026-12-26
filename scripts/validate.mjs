@@ -15,7 +15,8 @@ const IMAGE_EXTENSIONS = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".sv
 // Two coffee guides, NetSuite tutorials 01–02, the Chrome extension guide, Data Studio, Claude × SHOPLINE MCP, and market basket analysis.
 const ADDED_STATIC_POSTS = 8;
 // Six coffee assets, nine NetSuite assets, one Chrome cover, five Data Studio assets, one SHOPLINE cover, and three market basket images.
-const ADDED_STATIC_IMAGES = 25;
+// Two responsive homepage illustrations and four learning path thumbnails.
+const ADDED_STATIC_IMAGES = 25 + 6;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
