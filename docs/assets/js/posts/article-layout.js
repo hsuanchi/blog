@@ -4,10 +4,6 @@
   const root = new URL("../../../", script.src).href;
   const bar = `<header class="monster-header" id="maxlist-home-header">
 <div class="monster-bar">
-  <a class="monster-logo" href="${root}" aria-label="Max行銷誌">
-    <i class="scope-mark" aria-hidden="true"><img src="${root}image/data-monster/tracking.webp" width="462" height="308" alt=""></i>
-    <span class="signature"><b>Max</b> <strong>行銷誌</strong></span>
-  </a>
   <nav id="monster-nav" aria-label="文章主題">
     <a href="${root}#data-analyst">數據分析</a>
     <a href="${root}#data-visualization">數據視覺化</a>
@@ -219,6 +215,19 @@
     <div class="baseLine"><small>© ${new Date().getFullYear()} Max行銷誌</small>
     <button class="to-top" type="button">回到頂部 ${svg("M12 20V4m-7 7 7-7 7 7")}</button></div></div></footer>`);
   const nav=top.shadowRoot.querySelector(".monster-bar");
+  // Reuse the shared home link before the legacy header is removed.
+  const brand = $("#masthead .site-title a") || document.createElement("a");
+  brand.classList.add("monster-logo");
+  brand.href = root;
+  if (!brand.textContent) brand.textContent = "Max行銷誌";
+  nav.prepend(brand);
+  const brandStyle = $("#maxlist-brand-css");
+  if (brandStyle) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = brandStyle.href;
+    top.shadowRoot.append(link);
+  }
   if (location.protocol==="file:"){
     nav.querySelectorAll("a").forEach(a=>a.href=pageLink(a.href));
     nav.querySelector("form").action=pageLink("/search/");

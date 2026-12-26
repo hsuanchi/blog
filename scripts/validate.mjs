@@ -23,7 +23,8 @@ const ADDED_STATIC_POSTS = 8;
 // 22 additional Data Monster article covers, each with a full size and a thumbnail.
 // 11 remaining Data Monster article covers, each with a full size and a thumbnail.
 // Each of the 185 articles has one optimized mobile illustration.
-const ADDED_STATIC_IMAGES = 185 + 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
+// One site-wide trend lens logo.
+const ADDED_STATIC_IMAGES = 1 + 185 + 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -93,7 +94,7 @@ const staleLegacyReferences = [];
 const malformedStructuredData = [];
 const missing = new Map();
 const dynamicReferences = [];
-const componentCoverage = { header: 0, sidebar: 0, footer: 0 };
+const componentCoverage = { header: 0, brand: 0, sidebar: 0, footer: 0 };
 const offlineCoverage = { runtime: 0, pagesWithoutPreloader: 0 };
 const internalLinksOpeningNewTabs = [];
 const missingArticleAuthorSections = [];
@@ -315,6 +316,10 @@ for (const file of htmlFiles) {
   }
 
   if ($('script[src*="assets/js/components/header.js"]').length) componentCoverage.header += 1;
+  if ($('link#maxlist-brand-css[rel="stylesheet"][href*="assets/css/brand.css?v="]').length === 1 &&
+      (!$("#maxlist-home-header").length || $("#maxlist-home-header .mx-brand .mx-wordmark").length === 1)) {
+    componentCoverage.brand += 1;
+  }
   if ($('script[src*="assets/js/components/sidebar.js"]').length) componentCoverage.sidebar += 1;
   if ($('script[src*="assets/js/components/footer.js"]').length) componentCoverage.footer += 1;
   if ($('script[data-maxlist-offline="true"][src*="assets/js/offline.js"]').length) {
@@ -471,6 +476,8 @@ for (const relative of ["cart", "checkout", "my-account", "shop"]) {
   if (await exists(path.join(DOCS_ROOT, relative))) obsoleteCommercePaths.push(relative);
 }
 const generatedFeatures = {
+  sharedBrand: headerComponentSource.includes("mx-wordmark") &&
+    (await exists(path.join(DOCS_ROOT, "image/data-monster/trend-lens.webp"))),
   staticFixesStylesheet:
     headerComponentSource.includes('../../css/static-fixes.css') &&
     (await exists(path.join(DOCS_ROOT, "assets", "css", "static-fixes.css"))),
@@ -576,10 +583,12 @@ if (
   offlineRootResourceReferences.length > 0 ||
   offlineRootCssReferences.length > 0 ||
   componentCoverage.header !== htmlFiles.length ||
+  componentCoverage.brand !== htmlFiles.length ||
   componentCoverage.footer !== htmlFiles.length ||
   gtmPages !== htmlFiles.length ||
   canonicalPages !== htmlFiles.length - 1 ||
   !generatedFeatures.staticFixesStylesheet ||
+  !generatedFeatures.sharedBrand ||
   generatedFeatures.searchIndexDocuments < 1 ||
   generatedFeatures.cname !== "www.maxlist.xyz" ||
   generatedFeatures.obsoleteCommercePaths.length > 0 ||

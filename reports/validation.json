@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-12-26T13:04:29.639Z",
+  "generatedAt": "2026-12-26T13:25:00.529Z",
   "files": {
-    "total": 11006,
+    "total": 11012,
     "html": 855,
-    "assets": 10151
+    "assets": 10157
   },
   "componentCoverage": {
     "header": 855,
+    "brand": 855,
     "sidebar": 186,
     "footer": 855
   },
@@ -29,6 +30,7 @@
     "brokenInternalFragments": []
   },
   "generatedFeatures": {
+    "sharedBrand": true,
     "staticFixesStylesheet": true,
     "searchIndexDocuments": 186,
     "cname": "www.maxlist.xyz",
@@ -40,9 +42,9 @@
     "expectedPosts": 186,
     "actualPosts": 186,
     "migratedImages": 9418,
-    "addedStaticImages": 587,
-    "expectedImages": 10005,
-    "actualImages": 10005,
+    "addedStaticImages": 588,
+    "expectedImages": 10006,
+    "actualImages": 10006,
     "legacyDatedPostFiles": [],
     "legacyUploadImages": [],
     "staleLegacyReferences": [],

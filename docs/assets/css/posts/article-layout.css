@@ -221,7 +221,6 @@ body.monster-story.single-post #page .story-column #primary,body.monster-story.s
 }
 
 
-@font-face{font-family:wm-chironheihk800;font-weight:800;src:url("../../fonts/chironheihk800.woff2") format("woff2");font-display:swap}
 .monster-story #page{overflow:visible}
 .monster-story :is(.sydney-hero-area,.go-top){display:none!important}
 /* The shadow host stays in flow and pins the entire bar, including its open menu. */

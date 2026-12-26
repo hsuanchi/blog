@@ -1,0 +1,108 @@
+/* Max行銷誌 43 / 24. This sheet is also linked inside the article header's shadow root. */
+@font-face {
+  font-family: MaxlistBree;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/breeserif400.woff2") format("woff2");
+}
+@font-face {
+  font-family: MaxlistSong;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../fonts/notoseriftc900.woff2") format("woff2");
+}
+
+a.mx-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  flex: none;
+  width: fit-content;
+  gap: 9px;
+  padding: 0;
+  vertical-align: middle;
+  font-size: 25px;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: none;
+  -webkit-font-smoothing: antialiased;
+}
+a.mx-brand::before {
+  content: "";
+  flex: none;
+  height: 2.13em;
+  aspect-ratio: 386 / 300;
+  background: url("../../image/data-monster/trend-lens.webp") center / contain no-repeat;
+  mix-blend-mode: multiply;
+  filter: brightness(1.016);
+}
+a.mx-brand .mx-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  gap: .075em;
+  transform: none;
+  font-synthesis: none;
+  text-align: center;
+  color: #191613;
+}
+.mx-brand .mx-wordmark b {
+  position: relative;
+  top: -.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .18em;
+  font: 400 1.05em/.87 MaxlistBree, Georgia, serif;
+  letter-spacing: .01em;
+}
+.mx-brand .mx-wordmark b::before,
+.mx-brand .mx-wordmark b::after {
+  content: "";
+  background: #f65a29;
+  height: .11em;
+  flex: 1;
+  transform: skew(-15deg);
+}
+.mx-brand .mx-wordmark strong {
+  display: block;
+  font: 900 .844em/1.06 MaxlistSong, "Songti TC", serif;
+  letter-spacing: .12em;
+  padding-left: .08em;
+}
+@media (max-width: 1150px) {
+  a.mx-brand { font-size: 22px; }
+}
+@media (max-width: 680px) {
+  a.mx-brand { font-size: 20px; gap: 6px; }
+}
+@media (max-width: 370px) {
+  a.mx-brand { font-size: 18px; gap: 4px; }
+  .mx-brand .mx-wordmark strong { font-size: .92em; }
+}
+@media (max-width: 360px) {
+  a.mx-brand { font-size: 17.5px; }
+  .mx-brand .mx-wordmark strong { font-size: 1.01em; }
+}
+
+/* The Sydney archives, search and 404 use a navy masthead and a separate mobile drawer. */
+:is(#masthead, #masthead-mobile, #sydney-mobile-menu) .site-description { display: none; }
+:is(#masthead, #masthead-mobile, #sydney-mobile-menu) .site-title { margin: 0; line-height: 1; }
+#masthead.main-header, #masthead-mobile.main-header, #sydney-mobile-menu.sydney-offcanvas-menu {
+  background: #faf8f2;
+  color: #191613;
+}
+:is(#masthead, #masthead-mobile, #sydney-mobile-menu) :is(.header-search, .menu-toggle, .mobile-menu-close) {
+  color: #191613;
+}
+:is(#masthead, #masthead-mobile, #sydney-mobile-menu) :is(.header-search, .menu-toggle, .mobile-menu-close) svg {
+  fill: #191613;
+}
+/* Some archives have an inline !important colour on the About item. */
+:is(#masthead, #sydney-mobile-menu) #mainnav ul.menu > li > a {
+  color: #191613 !important;
+}
+:is(#masthead, #sydney-mobile-menu) #mainnav ul.menu > li > a:is(:hover, :focus-visible, [aria-current=page]) {
+  color: #b63c19 !important;
+}

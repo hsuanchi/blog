@@ -23,6 +23,12 @@ const homepageData = { counts: homepageTopicCounts(homepagePosts) };
 const ARTICLE_WIDTH_VERSION = createHash("sha256")
   .update(await readFile(path.join(DOCS_ROOT, "assets/css/posts/article-width.css")))
   .digest("hex").slice(0, 12);
+const BRAND_CSS_VERSION = createHash("sha256")
+  .update(await readFile(path.join(DOCS_ROOT, "assets/css/brand.css")))
+  .digest("hex").slice(0, 12);
+const headerTemplate = load(await readFile(path.join(REPO_ROOT, "components/header.html"), "utf8"));
+const brand = headerTemplate("#masthead a.mx-brand");
+if (brand.length !== 1) throw new Error("Expected one desktop logo in components/header.html");
 const COMPONENT_VERSIONS = Object.fromEntries(await Promise.all(
   ["header", "sidebar", "footer"].map(async (name) => [name, createHash("sha256")
     .update(await readFile(path.join(DOCS_ROOT, "assets/js/components", `${name}.js`)))
@@ -823,6 +829,14 @@ for (const file of htmlFiles) {
   });
 
   const relativeFile = path.relative(DOCS_ROOT, file).split(path.sep).join("/");
+  // All pages need the font faces in the document, including shadow-root article headers.
+  $("#maxlist-brand-css").remove();
+  $("head").append($("<link>").attr({
+    id: "maxlist-brand-css", rel: "stylesheet",
+    href: relativeRootReference("/assets/css/brand.css?v=" + BRAND_CSS_VERSION, file)
+  }));
+  $("#maxlist-home-header a.monster-logo, #maxlist-home-header a.mh-logo")
+    .addClass("mx-brand").attr({ "aria-label": brand.attr("aria-label"), rel: "home" }).html(brand.html());
   if (relativeFile.startsWith("post/") && $("body.single-post").length) {
     // The shared rule replaces the original five-page Swift fix.
     const widthLink = $('link[href*="assets/css/posts/article-width.css"], link[href*="assets/css/posts/swift.css"]');
