@@ -59,7 +59,7 @@ footer h2{text-transform:uppercase;font-size:21px}
  .monster-bar{min-height:74px;display:flex;justify-content:space-between}
  #monster-nav{display:none}
  .monster-tools button[aria-controls=monster-nav],.monster-extra{display:flex}
- .monster-bar[data-show=monster-nav] #monster-nav{position:absolute;top:100%;left:0;right:0;background:var(--cream);color:var(--ink);box-shadow:0 12px 24px #19161318;padding:16px;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ .monster-bar[data-show=monster-nav] #monster-nav{position:absolute;max-height:calc(100dvh - var(--mx-bar-height,72px) - 12px);overflow-y:auto;overscroll-behavior:contain;top:100%;left:0;right:0;background:var(--cream);color:var(--ink);box-shadow:0 12px 24px #19161318;padding:16px;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
  #monster-nav a{padding:11px 10px;font-size:15px}
  .writer{gap:24px;padding:40px 0 54px}
  .columns{padding:50px 0}
@@ -102,12 +102,12 @@ footer h2{text-transform:uppercase;font-size:21px}
 }
 .frame{--size:min(88%,1360px)}
 .monster-header{border:0}
-.monster-bar{min-height:clamp(72px,5.7vw,80px)}
+.monster-bar{min-height:var(--mx-bar-height,clamp(72px,5.7vw,80px))}
 #monster-nav{gap:min(2.6vw,38px)}
 .writer{border-top:1px solid var(--line)}
 @media(max-width:1120px){#monster-nav{gap:1.75vw}}
 @media(max-width:1010px){.frame{--size:92%}}
-@media(max-width:700px){.frame{--size:calc(100% - 32px)}.monster-bar{min-height:64px}}
+@media(max-width:700px){.frame{--size:calc(100% - 32px)}.monster-bar{min-height:var(--mx-bar-height,64px)}}
 @media(max-width:360px){.frame{--size:calc(100% - 24px)}}
 
 /* The header uses the telescope part of the same 462 × 308 sprite as the homepage. */
