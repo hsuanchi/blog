@@ -21,24 +21,26 @@
 .wh-story .wh-reading { list-style:none; padding:0; margin:0; font-size:16px }
 .wh-reading li { padding:14px 0; border-bottom:1px solid #e8eef5 }
 
-/* One before/after pair per chapter. The reading column can be narrow even on desktop. */
+/* Leave space for full paragraphs on both sides of each comparison. */
 .wh-story .wh-compare {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 18rem),1fr));
-  gap:20px 28px; margin:22px 0 26px; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 328px),1fr));
+  gap:24px 32px; margin:26px 0 32px; padding:0;
   font-family:var(--type,system-ui,sans-serif); color:#2a2723;
 }
-.wh-story .wh-compare > div { min-width:0; padding-top:12px; border-top:2px solid #c7c4bd }
+.wh-story .wh-compare > div { min-width:0; padding-top:13px; border-top:2px solid #c7c4bd }
 .wh-story .wh-compare > div + div { border-color:#e8603c }
-.wh-story .wh-compare dt { margin:0 0 6px; padding:0; font-size:16px; font-weight:750; line-height:1.55; color:#605d57 }
+.wh-story .wh-compare dt { margin:0 0 12px; padding:0; font-size:18px; font-weight:750; line-height:1.45; color:#605d57 }
 .wh-story .wh-compare > div + div dt { color:#ad3e19 }
-.wh-story .wh-compare dd {
-  padding:0; margin:0; font-size:clamp(16px,1.25vw,18px); line-height:1.85;
-  text-wrap:pretty; letter-spacing:.006em; color:inherit;
+.wh-story .wh-compare dd { padding:0; margin:0 }
+.wh-story .wh-compare dd p {
+  margin:0; padding:0; color:inherit; font-size:clamp(16px,1.25vw,18px);
+  line-height:1.9; text-wrap:pretty; letter-spacing:.006em; orphans:2; widows:2;
 }
+.wh-story .wh-compare dd p + p { margin-top:1em }
 .wh-story .wh-compare strong { color:#14213d }
 .wh-story .wh-bundle { white-space:nowrap }
 @media(max-width:700px) {
-  .wh-story .wh-compare { grid-template-columns:1fr; gap:16px; margin:16px 0 22px }
+  .wh-story .wh-compare { grid-template-columns:1fr; margin:20px 0 26px }
 }
 
 .wh-story .wh-figure {

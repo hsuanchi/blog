@@ -17,7 +17,7 @@ const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
 const description = '濾紙只單賣了 1 包，倉庫為什麼要撿 4 包？分享我最近怎麼整理各通路的撿貨單、用出貨單做個人化溝通、統一寄件標籤格式，再從庫存和銷售報表看組合商品。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T10:08:26+08:00';
+const modified = '2026-12-30T10:22:09+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -47,7 +47,7 @@ for (const [key,value] of Object.entries({
   'article:section':'數據分析', 'og:title':title, 'og:description':description, 'og:url':canonical,
   'og:image':origin+cover,'og:image:alt':title, 'og:image:width':'1200','og:image:height':'675',
   'twitter:title':title,'twitter:description':description,'twitter:image':origin+cover,
-  'twitter:image:alt':title,'twitter:data2':'5 分鐘'
+  'twitter:image:alt':title,'twitter:data2':'8 分鐘'
 })) {
   const attr = /^(og|article):/.test(key) ? 'property' : 'name';
   const tag = $('meta['+attr+'="'+key+'"]');
