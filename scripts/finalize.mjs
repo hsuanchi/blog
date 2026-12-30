@@ -1022,7 +1022,7 @@ $search("#content").replaceWith(`<div id="content" class="page-wrap">
     </div>
   </div>
 </div>`);
-$search("body").append('<script src="/assets/js/search-index.js"></script>');
+$search("body").append($search("<script></script>").attr("src", await versionedAsset("assets/js/search-index.js")));
 $search("body").append($search("<script></script>").attr("src", searchScript));
 retargetPageResources($search, `${SITE_ORIGIN}/`, SEARCH_PAGE_OUTPUT);
 await writeFileEnsured(SEARCH_PAGE_OUTPUT, cleanGeneratedText($search.html()));
