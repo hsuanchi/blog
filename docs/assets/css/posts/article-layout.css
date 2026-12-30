@@ -3,20 +3,13 @@
 body.single-post.monster-story{--column:min(88%,1360px);--ink:#171512;--paper:#faf8f2;--signal:#f1603c;--reading:min(90%,860px);background:var(--paper);--type:system-ui,"PingFang TC","Noto Sans TC",sans-serif}
 .monster-story #page,.monster-story #page #content,.monster-story #page #content>.container,.monster-story #primary,.monster-story #main,.monster-story .content-inner,.monster-story #primary article.post{background:transparent}
 #story-hero,#story-hero *,#story-body,#story-body *{box-sizing:border-box}
-#story-hero{margin:0 auto;display:block;position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:var(--column);border-radius:clamp(18px,2vw,28px);aspect-ratio:1942/809;background:#faecdb;color:#100f0d;font-family:var(--type)}
-#story-hero img{display:block;max-width:none;margin:0;padding:0;box-shadow:none;border:0;border-radius:0}
-#story-hero .view-print{position:absolute;inset:0;display:block;cursor:zoom-in}
+/* Use the same complete, pre-titled cover on phones and desktop. */
+#story-hero{margin:0 auto;display:block;position:relative;overflow:hidden;width:var(--column);border-radius:21px;aspect-ratio:16/9;background:#995452}
+#story-hero .view-print,#story-hero .view-print picture{display:block;width:100%;height:100%}
+#story-hero .view-print{cursor:zoom-in}
 #story-hero .view-print:focus-visible{outline:4px solid #e75f34;outline-offset:-6px}
-#story-hero .story-copy{width:32%;position:absolute;left:5.65%;top:46%;transform:translateY(-50%);display:flex;align-items:flex-start;flex-direction:column;gap:0;text-align:left;color:#100f0d}
-#story-hero .stamp{display:block;position:relative;isolation:isolate;margin:0 0 1.55cqw .42em;transform:rotate(-4deg) skew(-9deg);font:900 1.36cqw/1.36 MonsterTitle,sans-serif;letter-spacing:.025em;color:#16120f;white-space:nowrap;text-transform:uppercase;-webkit-text-stroke:.024em}
-#story-hero .stamp:before{content:"";position:absolute;z-index:-1;inset:-.22em -.7em -.21em;background:var(--signal);clip-path:polygon(2% 4%,81% 0%,77% 3%,99% 2%,97% 13%,100% 17%,98% 41%,100% 38%,97% 76%,99% 79%,97% 96%,46% 100%,51% 97%,0% 100%,2% 87%,0 84%,3% 40%,0 42%)}
-#story-hero .story-title{margin:0 0 0 -.025em;padding:0;color:inherit;border:0;text-align:inherit;letter-spacing:-.037em;text-transform:none;font:900 5.33cqw/1.2 MonsterTitle,system-ui,"PingFang TC",sans-serif;transform:skew(-6deg);text-wrap:balance;max-width:100%;overflow-wrap:anywhere;word-break:normal;-webkit-text-stroke:.011em;line-break:strict}
-#story-hero .deck{margin:1.22cqw 0 0;padding:0;font:650 1.67cqw/1.55 var(--type);text-align:inherit;color:inherit;letter-spacing:.012em;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
-#story-hero a.start-reading{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:white;min-height:max(42px,4cqw);border:0;padding:0 2.12cqw;gap:1.4cqw;margin:2.12cqw 0 0;border-radius:99px;font:700 max(14px,1.25cqw)/1.35 var(--type);text-decoration:none;letter-spacing:.025em;transition:none}
-#story-hero a.start-reading svg{color:inherit;width:1.3em;height:1.3em;transition:transform .18s}
-#story-hero a.start-reading:hover{background:#482419}
-#story-hero a.start-reading:hover svg{transform:translateY(3px)}
-#story-hero a.start-reading:focus-visible{outline:3px solid #e95d35;outline-offset:4px}
+#story-hero .cover-image{display:block;width:100%;height:100%;object-fit:contain;max-width:none;margin:0;padding:0;box-shadow:none;border:0;border-radius:0}
+#story-hero .story-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0;pointer-events:none}
 /* One author line, then the article. */
 #story-body{display:flex;align-items:center;width:var(--reading);gap:22px;scroll-margin-top:12px;margin:34px auto 0;padding:0 0 22px;border-bottom:1px solid #dfd9cf;color:#645e55;line-height:1.55;font-family:var(--type);outline:none}
 #story-body .story-by,#story-body .toc-jump,#story-body .story-dates{display:inline-flex;gap:12px;align-items:center;justify-content:center}
@@ -38,12 +31,8 @@ body.monster-story:not(.cafe-guide-post) #page #primary,body.monster-story:not(.
 .monster-story #story-index{scroll-margin-top:25px}
 @media(max-width:767px){
  body.single-post.monster-story{--column:calc(100% - 32px);--reading:calc(100% - 38px)}
- body.monster-story #story-hero{aspect-ratio:1/1.16}
- body.monster-story #story-hero .story-copy{width:90%;left:5%;top:23%;align-items:center;text-align:center}
- #story-hero .stamp{font-size:3.76cqw;margin:0 0 3.2cqw}
- #story-hero .story-title{font-size:13cqw}
- #story-hero .deck{font-size:4.35cqw;line-height:1.44;margin-top:2.5cqw}
- #story-hero a.start-reading{min-height:clamp(36px,11cqw,52px);font-size:clamp(14px,4.1cqw,19px);gap:3cqw;padding:0 5.8cqw;margin-top:4.4cqw}
+ #story-hero{border-radius:18px}
+ body.monster-story.single-post #page #content{padding-top:10px!important}
  #story-body{gap:14px;margin-top:22px;padding-bottom:18px}
  #story-body .story-by,#story-body .toc-jump{font-size:14px;gap:5px}
  #story-body .story-by img{width:38px;height:38px}
@@ -57,11 +46,8 @@ body.monster-story:not(.cafe-guide-post) #page #primary,body.monster-story:not(.
  #story-body .story-by img{width:32px;height:32px}
  #story-body .story-dates{font-size:11px}
 }
-#story-hero .start-reading{transition:none!important}
-/* Keep the portrait artwork compact on small tablets. */
 @media(min-width:701px) and (max-width:767px){
  body.single-post.monster-story{--column:92%}
- body.monster-story #story-hero{aspect-ratio:1/1.05}
 }
 .monster-story .story-layout{width:var(--column);margin:34px auto 0;display:grid;grid-template-columns:minmax(0,1fr) clamp(255px,26%,355px);gap:clamp(46px,6.5vw,104px);align-items:start}
 .monster-story .story-column{min-width:0;width:100%;color:var(--ink)}
@@ -162,31 +148,9 @@ html:has(>body.monster-story){
 }
 #mxHead{position:sticky;top:0;z-index:990;background:var(--paper)}
 #mxEnd{clear:both}
-#story-hero .stamp a{color:inherit;text-decoration:none}
-#story-hero .stamp a:hover{text-decoration:underline}
-#story-hero .cover-image{width:100%;height:100%;object-fit:contain}
-@media(min-width:768px){
- #story-hero{aspect-ratio:16/9;background:#995452;border-radius:21px}
- #story-hero .story-copy{clip-path:inset(50%);pointer-events:none}
- #story-hero .story-copy a{visibility:hidden}
-}
-@media(max-width:767px){
- #story-hero .cover-image{object-fit:cover;object-position:var(--focus,50%) center}
- #story-hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 74% 59% at 50% 56%,#14110fea 0%,#14110fb9 46%,transparent 81%)}
- body.monster-story #story-hero .story-copy{color:#fff6e7;top:57%;z-index:2}
- #story-hero a.start-reading{color:#171512;background:#ff8051}
- #story-hero a.start-reading:hover{background:#fff4e1}
- body.monster-story.single-post #page #content{padding-top:10px!important}
-}
 @media(max-width:360px){#story-body .toc-jump svg{width:15px}}
 .monster-story .story-layout>#secondary{display:none!important}
 @media(min-width:768px) and (max-width:1120px){body.monster-story.single-post{--column:92%}}
-#story-hero.plain-cover{aspect-ratio:16/9}
-#story-hero.plain-cover .story-copy{clip-path:inset(50%);pointer-events:none}
-#story-hero.plain-cover:after{display:none}
-#story-hero.plain-cover .cover-image{object-fit:contain}
-#story-hero.plain-cover a.start-reading{display:none}
-#story-hero .view-print picture{display:block;width:100%;height:100%}
 .section-index .story-links a svg{width:16px;height:16px;flex:none;color:#948b80}
 
 /* The desktop notes layout uses the existing in-article index on small screens. */

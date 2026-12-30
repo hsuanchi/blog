@@ -169,10 +169,14 @@ for (const file of htmlFiles) {
     if (relativeFile !== "docs/post/author/index.html" && relativeFile.startsWith("docs/post/")) {
       const slug = path.basename(path.dirname(file));
       const script = $("#article-layout-js");
-      const portrait = $(".entry-thumb picture source[data-portrait]");
+      const cover = $("main article .entry-thumb img");
+      const coverSrc = cover.attr("src");
+      const shareImage = $('meta[property="og:image"]').attr("content");
       if (script.length !== 1 || script.attr("data-slug") !== slug ||
           $("#article-layout-css, #article-frame-css").length !== 2 ||
-          (script.attr("data-cover") && !portrait.attr("srcset")?.includes("/mobile/"+encodeURIComponent(slug)+".webp?v="))) {
+          script.is("[data-cover]") || $("main article .entry-thumb source[data-portrait]").length ||
+          cover.length !== 1 || !coverSrc || cover.attr("width") !== "1200" || cover.attr("height") !== "675" ||
+          new URL(coverSrc, new URL("post/" + encodeURIComponent(slug) + "/", homeUrl)).href !== shareImage) {
         articleMetadataErrors.push(relativeFile);
       }
     }

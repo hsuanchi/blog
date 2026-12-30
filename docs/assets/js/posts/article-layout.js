@@ -82,7 +82,6 @@
   const photo = "image/Max-Su-400x400-1.png";
   const slug = script.dataset.slug;
   const english = slug.startsWith("en-");
-  const mobile = matchMedia("(max-width:767px)");
   const author = $("[data-maxlist-article-author]");
   const groups = ["nav_menu-8","nav_menu-19","nav_menu-17","categories-2","nav_menu-20"];
   const sections = ["文章分類","歷年文章","熱門文章","文章標籤","關於作者"];
@@ -143,28 +142,24 @@
   const tag = topic || (category && {path:path(category), name:text(category)});
   const index = `<details class="section-index"><summary>文章索引</summary><nav class="story-links" aria-label="文章索引"><section class="categories">${title(0)+list(0)}</section>${[1,2,3,4].map(i=>'<details class="extra-list"><summary>'+sections[i]+"</summary>"+list(i)+"</details>").join("")}</nav></details>`;
 
-  // Reuse the full title, original image and publication dates. Only the narrow cover has a short display title.
+  // The original banner already contains its title. Keep the full heading
+  // available to readers using heading navigation at every viewport size.
   const heading = head.querySelector("h1");
-  const fullTitle = text(heading);
+  heading.className = "story-title";
+  heading.textContent = text(heading);
   const cover = thumb.querySelector("img");
-  const series = article.querySelector(".netsuite-series a");
-  const details = JSON.parse(script.dataset.cover || "null");
-  const stamp = details ? esc(details.tag) : "";
+  cover.className = "cover-image";
   const banner = document.createElement("header");
   banner.id = "story-hero";
-  banner.innerHTML = `<a class="view-print" target="_blank" rel="noopener noreferrer" aria-label="在新分頁查看原版文章封面"></a>
-    <div class="story-copy"><div class="stamp">${series ? link(path(series),stamp) : stamp}</div>
-    ${details?.sub?'<p class="deck">'+esc(details.sub)+'</p>':""}
-    <a class="start-reading" href="#story-body">${english?"Read article":"開始閱讀"}${down}</a></div>`;
-  const print = banner.querySelector(".view-print");
-  print.href=cover.src;
-  cover.className="cover-image";
+  const print = document.createElement("a");
+  print.className = "view-print";
+  print.href = cover.src;
+  print.target = "_blank";
+  print.rel = "noopener noreferrer";
+  print.setAttribute("aria-label", english ? "Open the full cover in a new tab" : "在新分頁查看原版文章封面");
   print.append(cover.closest("picture") || cover);
-  heading.className="story-title";
-  heading.setAttribute("aria-label",fullTitle);
-  banner.querySelector(".stamp").after(heading);
-  banner.style.setProperty("--focus",(details?.focus??50)+"%");
-  if (!details) banner.classList.add("plain-cover");
+  banner.append(heading, print);
+
   const toc = article.querySelector('details.netsuite-toc,.entry-content #toc_container,.entry-content .ez-toc-container,.entry-content #ez-toc-container,.entry-content .table-of-contents,.entry-content details[class*="toc"]');
   if (toc && !toc.id) toc.id="story-index";
   const dates = [...head.querySelectorAll(".maxlist-article-dates time")].map((time,i)=>{
@@ -570,7 +565,7 @@ SOFTWARE.
   const wide = matchMedia("(min-width:992px)");
   installReadingTools();
 
-  for (const a of document.querySelectorAll(".start-reading,.toc-jump")) {
+  for (const a of document.querySelectorAll(".toc-jump")) {
     a.addEventListener("click",e=>{
       const target=document.getElementById(a.hash.slice(1));
       if(!target)return;
@@ -582,37 +577,10 @@ SOFTWARE.
     });
   }
 
-  function fit(){
-    heading.textContent=mobile.matches && details ? details.line : fullTitle;
-    if (!mobile.matches || !details) return;
-    const copy=banner.querySelector(".story-copy");
-    const tag=copy.querySelector(".stamp");
-    const w=copy.clientWidth;
-    if (!w) return;
-    const width=el=>{const range=new Range();range.selectNodeContents(el);return range.getBoundingClientRect().width};
-    tag.style.fontSize="";
-    const tagWidth=width(tag);
-    if(tagWidth>w*.88)tag.style.fontSize=parseFloat(getComputedStyle(tag).fontSize)*w*.88/tagWidth+"px";
-    const max=banner.clientWidth*.135;
-    heading.style.fontSize=max+"px";
-    heading.style.whiteSpace="nowrap";
-    const ideal=max*w/Math.max(width(heading),1);
-    heading.style.whiteSpace="";
-    let size=ideal>max*.57?Math.min(max,ideal*.98):Math.min(max*.81,ideal*1.78);
-    heading.style.fontSize=size+"px";
-    const limit=banner.clientHeight*.65;
-    while(size>=18 && (copy.offsetHeight>limit || heading.scrollWidth>w+1)){
-      size*=.954;
-      heading.style.fontSize=size+"px";
-    }
-  }
   // The old TOC plugin counts all headings in the document. Its fallback can
   // duplicate a real section anchor in the new sidebar or the mobile directory.
   window.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("#secondary .ez-toc-section,.mobile-reader .ez-toc-section,.section-index .ez-toc-section,#story-hero .ez-toc-section")
       .forEach(anchor => anchor.remove());
   }, {once:true});
-  fit();
-  new ResizeObserver(fit).observe(banner);
-  document.fonts.ready.then(fit);
 })();
