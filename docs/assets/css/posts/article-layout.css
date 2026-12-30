@@ -27,6 +27,16 @@ body.monster-story:not(.cafe-guide-post) #page #content>.container>.row{margin:0
 body.monster-story:not(.cafe-guide-post) #page #primary,body.monster-story:not(.cafe-guide-post) #page #main{padding:0;float:none;width:100%;max-width:none;min-width:0;margin:0 auto}
 @media(max-width:767px){.monster-story .entry-content>.netsuite-series:first-child{display:none}}
 .monster-story #main article .entry-content>p:not([class]){color:#322e29;line-height:1.95}
+/* Match the related-reading links in article copy, including visited links.
+   Keep navigation and interactive artwork on their own color schemes. */
+#main .entry-content a:any-link:not(:where(
+  nav *, .mobile-reader *, .reading-tools *, .inline-article-index *,
+  .ez-toc-container *, #ez-toc-container *, #toc_container *, details[class*="toc"] *,
+  .wp-block-button *, [role="button"], .cafe-cover-caption *, .map-canvas *,
+  .leaflet-container *, .mb-duo *
+)){color:#d65050}
+/* Imported WordPress highlights declare their own !important text color. */
+#main .entry-content a:any-link mark{color:inherit!important}
 .monster-story .entry-content>p:first-child,.monster-story .entry-content>.netsuite-series+p{margin-top:9px}
 .monster-story #story-index{scroll-margin-top:25px}
 @media(max-width:767px){
