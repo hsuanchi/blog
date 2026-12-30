@@ -48,7 +48,7 @@
   line-height: var(--lh);
   text-align: justify;
   word-break: break-all;
-  color: rgba(120, 18, 0, .5);
+  color: rgba(120, 18, 0, .22);
   mix-blend-mode: multiply;
 }
 #maxlist-home .mh-sea-titles a {
