@@ -180,7 +180,8 @@
     return '<section><h2>'+["About","Archives","Explore"][i]+'</h2><div class="list">'+links+"</div></section>";
   }).join("");
   const bio=author.querySelector("p:last-of-type").textContent.trim();
-  const end=frame("mxEnd",`<section class="writer wrap" aria-label="作者介紹">
+  const end=frame("mxEnd",`<h2 class="writer-heading">作者</h2>
+    <section class="writer wrap" aria-label="作者介紹">
     <img class="portrait" alt="Max Su" width="108" height="108" loading="lazy" src="${root+photo}">
     <p>${esc(bio)}</p>${link("/post/author/","關於 Max "+right,' class="about"')}</section>
     <slot name="article-categories"></slot>

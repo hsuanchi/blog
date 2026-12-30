@@ -26,7 +26,7 @@ svg{flex:none}
 @media(min-width:992px){.writer p{text-wrap:pretty}}
 .portrait{width:88px;height:auto;border-radius:50%;object-fit:cover}
 .about{width:fit-content}
-.writer h2{font-size:30px;letter-spacing:-1.3px;line-height:1.25;font-weight:750}
+.writer-heading{display:none}
 .writer small,.folio small{font-size:13px;letter-spacing:.08em;font-weight:650;color:#ac3e1b}
 footer{background:var(--ink);color:var(--cream)}
 footer h2{color:var(--orange);font-size:19px;line-height:1.4;font-weight:700;margin-bottom:18px}
@@ -92,6 +92,11 @@ footer h2{text-transform:uppercase;font-size:21px}
 .writer{border-top:1px solid var(--line)}
 /* The author and the slotted category cards share the reading width on mobile. */
 @media not all and (min-width:992px){
+ .writer-heading{
+   display:flex;align-items:baseline;gap:10px;width:var(--reading);margin:0 auto 14px;
+   color:#1b1916;font:780 20px/1.45 var(--type);letter-spacing:-.02em
+ }
+ .writer-heading::before{content:"";width:5px;height:17px;transform:skew(-10deg);background:#e75830}
  .writer{
    --icon-slot:65px;grid-template-columns:var(--icon-slot) minmax(0,1fr);gap:0;
    width:var(--reading);margin:0 auto 28px;padding:16px clamp(15px,5vw,23px) 18px;
