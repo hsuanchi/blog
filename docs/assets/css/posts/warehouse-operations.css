@@ -71,32 +71,7 @@
 .wh-figure .wh-switch button[aria-pressed=true] { color:var(--blue); background:#eaf2ff; font-weight:600; border-color:#bed5fb }
 .wh-figure .wh-switch button:hover { border-color:#8bb2f2 }
 
-/* Incoming lines and physical items, with a drawing of each product. */
-.wh-pick { display:grid; grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr); align-items:center; gap:18px; padding:24px }
-.wh-orders > div, .wh-take > div { display:flex; gap:12px; align-items:center }
-.wh-orders > div { padding:12px 0 }
-.wh-orders > div + div { border-top:1px solid #e8eef5 }
-.wh-orders span { background:#eaf2ff; color:var(--blue); border-radius:5px; font-size:13px; padding:2px 6px }
-.wh-orders b, .wh-take b { font-weight:500 }
-.wh-pick strong { margin-left:auto; white-space:nowrap }
-.wh-arrow,.wh-convert span { color:#547095; line-height:1; font-size:24px; font-weight:400 }
-.wh-take > div { padding:13px 16px; background:var(--faint); border-radius:9px }
-.wh-take > div + div { margin-top:10px }
-.wh-take svg { width:46px; height:44px; flex:none }
-.wh-take strong { font-size:21px; font-weight:650 }
-.wh-take .wh-mark small { color:var(--red) }
-
-/* One packing slip, three versions of the space below the item list. */
-.wh-slip { background:var(--faint); padding:20px 24px 24px }
-.wh-slip .wh-switch { justify-content:center; margin-bottom:16px; gap:8px }
-.wh-slip .wh-switch button { background:white; border-color:var(--line) }
-.wh-paper { background:white; width:100%; max-width:396px; margin:auto; padding:20px 24px; border:1px solid #d9e0ea; border-radius:3px; box-shadow:0 5px 12px #14213d0b }
-.wh-paper-head, .wh-orderline { display:flex; justify-content:space-between; align-items:center; font-size:14px }
-.wh-paper-head { padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid #cad3df; font-size:17px; letter-spacing:.08em }
-.wh-paper-head small { font-size:12px; letter-spacing:0 }
-.wh-message { border-radius:6px; margin-top:20px; padding:14px 16px; text-align:center; display:grid; gap:3px; align-content:center }
-.wh-message b { font-size:16px }
-.wh-message span { font-size:13px }
+.wh-convert span { color:#547095; line-height:1; font-size:24px; font-weight:400 }
 
 /* Labels are purely illustrative, with decorative unscannable stripes. */
 .wh-print { display:flex; align-items:center; justify-content:space-evenly; text-align:center; gap:12px; padding:20px; background:var(--faint) }
@@ -129,16 +104,10 @@
 .wh-figure td.wh-mark { font-weight:650 }
 .wh-note { margin-top:12px }
 @container example (max-width:595px) {
-  .wh-pick { grid-template-columns:1fr; gap:8px; padding:16px }
-  .wh-orders > div { padding:9px 4px }
-  .wh-arrow, .wh-convert span { justify-self:center; transform:rotate(90deg) }
-  .wh-take > div { padding:10px 14px }
+  .wh-convert span { justify-self:center; transform:rotate(90deg) }
   .wh-figure .wh-bar { padding:12px; gap:9px; font-size:13px }
   .wh-bar:before { width:6px; height:6px; margin-right:20px; box-shadow:10px 0 #b3bece,20px 0 #b3bece }
-  .wh-slip,.wh-pad { padding:16px }
-  .wh-paper { padding:16px }
-  .wh-slip .wh-switch { gap:4px }
-  .wh-slip .wh-switch button { padding:9px 6px; font-size:13px; flex:auto }
+  .wh-pad { padding:16px }
   .wh-figure table { font-size:13px }
   .wh-figure :is(th,td) { padding:12px 3px }
   .wh-print { padding:18px 12px; gap:8px }
@@ -151,16 +120,12 @@
   .wh-a4,.wh-printer { margin:0 auto; transform:scale(.83); transform-origin:center }
   .wh-printer { margin-left:calc(50% - 74px); margin-right:calc(50% - 74px) }
   .wh-print small { font-size:12px; text-wrap:balance; margin-inline:auto; max-width:8em }
-  .wh-message { padding:14px 10px; min-height:101px; text-wrap:pretty }
-  .wh-message b { font-size:15px }
 }
 @container example (max-width:335px) {
-  .wh-slip,.wh-pad { padding:12px 10px }
+  .wh-pad { padding:12px 10px }
   .wh-figure .wh-bar { padding:12px 9px; gap:6px; font-size:12px }
   .wh-figure .wh-bar small { font-size:11px }
   .wh-figure .wh-switch button { padding:9px 6px; font-size:13px }
-  .wh-slip .wh-switch button { padding:9px 4px; font-size:12px }
-  .wh-orders > div { gap:8px; font-size:14px }
   .wh-figure :is(th,td) { font-size:12px; padding:12px 2px }
   .wh-print { padding:16px 8px; gap:0 }
   .wh-print small { margin-inline:auto; max-width:8em }
@@ -215,13 +180,65 @@
 .wh-notepad em { color:var(--red); position:relative; font-weight:600; font-style:normal }
 .wh-notepad em::after { content:""; position:absolute; inset:-3px -6px; border:2px solid var(--coral); transform:rotate(19deg); border-radius:50% }
 
-/* The blank area is annotated, not printed on the packing slip. */
-.wh-blank {
-  display:grid; align-items:center; justify-items:center; margin-top:20px; min-height:155px;
-  border:1px dashed #de827c; border-radius:6px;
-  background:repeating-linear-gradient(-45deg,#fff 0 6px,#fff7f5 6px 8px);
+/* Same printed slip and line items, with room below the total for one message. */
+.wh-slip { padding:clamp(10px,4cqi,20px); background:#e8edf3 }
+.wh-paper {
+  width:100%; max-width:362px; margin:auto; padding:clamp(11px,4cqi,19px);
+  color:#222931; background:white; border:1px solid #cdd3da; box-shadow:0 2px 3px #23314a14,0 6px 13px #23314a0c;
+  font-size:clamp(12px,3.85cqi,14px); line-height:1.45;
 }
-.wh-blank span { padding:4px 10px; color:var(--red); font-size:13px; border-radius:4px; background:var(--rose) }
+.wh-paper-head, .wh-print-foot { display:flex; justify-content:space-between; align-items:center }
+.wh-paper-head { border-bottom:2px solid; padding-bottom:9px }
+.wh-paper-head b { display:block; font-weight:800; font-size:clamp(20px,6cqi,24px); letter-spacing:.21em }
+.wh-paper-head span { display:block; letter-spacing:.09em; font-size:10px; font-weight:600 }
+.wh-bars { width:42%; text-align:center; font:11px/1.25 ui-monospace,monospace; letter-spacing:.08em }
+.wh-bars::before {
+  content:""; display:block; height:26px; margin-bottom:3px;
+  background:repeating-linear-gradient(90deg,#161b22 0 1px,transparent 1px 3px,#161b22 3px 6px,transparent 6px 8px,#161b22 8px 10px,transparent 10px 11px,#161b22 11px 12px,transparent 12px 16px,#161b22 16px 18px,transparent 18px 19px);
+}
+.wh-print-meta { display:grid; grid-template-columns:auto 1fr auto auto; gap:4px 7px; padding:10px 0; white-space:nowrap }
+.wh-print-meta span,.wh-orderline span { color:#505660 }
+.wh-paper :is(.wh-print-meta,.wh-orderline) b { font-weight:600 }
+.wh-orderline { display:grid; grid-template-columns:auto 1fr auto; gap:7px; padding:8px 0; border-top:1px dashed #989fa9 }
+.wh-figure table.wh-packing-list { margin:0; border:0; border-block:1px solid #444b55; border-radius:0; border-collapse:collapse; font-size:inherit }
+.wh-figure .wh-packing-list :is(td,th) { color:inherit; font:inherit; text-align:left; border:0; padding:5px; white-space:nowrap }
+.wh-figure .wh-packing-list th { background:#eceef0; font-weight:650; border-bottom:1px solid #858a92 }
+.wh-figure .wh-packing-list tr + tr td { border-top:1px dotted #979fa9 }
+.wh-figure .wh-packing-list tr > :first-child { width:20%; text-align:center }
+.wh-figure .wh-packing-list tr > :last-child { width:22%; text-align:right }
+.wh-print-total { font-weight:650; text-align:right; padding-top:6px }
+.wh-insert { display:grid; align-items:center; min-height:clamp(118px,37cqi,148px) }
+.wh-print-foot { font-size:clamp(11px,3.5cqi,13px); color:#535862; border-top:1px dashed #939ba4; padding-top:7px }
+.wh-message {
+  display:grid; grid-template-columns:clamp(49px,16cqi,66px) minmax(0,1fr); align-items:center;
+  gap:clamp(7px,3cqi,14px); padding:10px clamp(7px,3cqi,14px);
+}
+.wh-message b,.wh-message span { display:block; text-wrap:pretty }
+.wh-message b { font-size:clamp(14px,4.5cqi,17px); margin-bottom:3px }
+.wh-message span { font-size:clamp(13px,3.9cqi,14px) }
+.wh-message svg { display:none; width:100% }
+.wh-message .wh-invite { background:white }
+.wh-message[data-kind=invite] .wh-invite, .wh-message[data-kind=event] .wh-event, .wh-message[data-kind=member] .wh-member { display:block }
+.wh-slip .wh-switch { display:grid; grid-template-columns:1.15fr 1fr 1fr; max-width:362px; margin:13px auto 0 }
+.wh-slip .wh-switch button { background:white; min-height:44px; font-size:13px; padding:7px 2px; white-space:nowrap }
+
+/* Show the bundle code where the orders come in and branch it into two pick totals. */
+.wh-notepad > .wh-manual-split { display:block; text-align:center; white-space:nowrap; font-weight:600; color:#315a8d }
+.wh-notepad > div { white-space:nowrap }
+.wh-figure .wh-sku { font:700 18px/1.3 ui-monospace,monospace; color:var(--blue) }
+.wh-pick { padding:clamp(10px,4.3cqi,22px) }
+.wh-kit { display:flex; align-items:center; justify-content:space-between; color:var(--blue); background:#eaf2ff; border:1px solid #bed5fb; padding:10px 14px; border-radius:7px; font-weight:500; font-size:clamp(14px,4.4cqi,16px) }
+.wh-fork { position:relative; width:calc(50% + 5px); height:15px; margin:12px auto 0; border:2px solid #9db7d9; border-bottom:0; border-radius:6px 6px 0 0 }
+.wh-fork::before { position:absolute; content:""; height:12px; width:2px; bottom:100%; left:calc(50% - 1px); background:#9db7d9 }
+.wh-take { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.wh-take > div { padding:12px clamp(7px,3cqi,16px); background:var(--faint); box-shadow:inset 0 0 0 1px var(--line); border-radius:8px; text-align:center }
+.wh-take svg { display:block; width:57px; margin:auto }
+.wh-take > div > b { display:block; font-size:17px; margin:1px 0 9px }
+.wh-take > div > div, .wh-story .wh-take strong { display:flex; justify-content:space-between; align-items:baseline; font-size:clamp(12px,4cqi,15px); white-space:nowrap; line-height:1.85; color:inherit }
+.wh-story .wh-take strong { border-top:1px dashed #bdcbe0; padding-top:5px; margin-top:8px; font-size:15px; line-height:1.5 }
+.wh-story .wh-take .wh-mark strong { border-color:var(--edge) }
+.wh-take strong span { font-size:22px }
+.wh-story #sales { margin:1.6em 0 .65em; font:750 clamp(19px,2vw,23px)/1.5 var(--type); letter-spacing:-.01em; text-wrap:balance; scroll-margin-top:14px }
 
 /* Four labels on the cutting mat. The stripes are purely decorative. */
 .wh-cut .wh-print {
@@ -331,21 +348,10 @@
   .wh-story .wh-figure .wh-switch button {
     min-height:44px; padding:7px 3px; font-size:14px; touch-action:manipulation;
   }
-  .wh-story .wh-slip .wh-switch { grid-template-columns:1.13fr 1fr 1fr; margin-bottom:12px }
-  .wh-story .wh-slip { padding:12px }
-  .wh-story .wh-blank { min-height:105px }
-  .wh-story .wh-paper { padding:14px }
-  .wh-story .wh-figure .wh-paper-head { margin-bottom:9px; padding-bottom:8px }
-  .wh-story .wh-message, .wh-story .wh-blank { margin-top:14px }
-  .wh-story .wh-message { padding:10px 7px; min-height:96px }
-  .wh-story .wh-message span { font-size:14px }
   .wh-story .wh-pad { padding:12px }
   .wh-story .wh-pad table { margin-top:12px }
   .wh-story .wh-pad :is(td,th) { font-size:clamp(13px,3.75vw,15px); padding:12px 1px; white-space:nowrap }
   .wh-story .wh-note { font-size:14px; color:#526177; margin-top:10px }
-  .wh-story .wh-pick { padding:10px 14px 14px; gap:5px }
-  .wh-story .wh-orders > div { padding:7px 2px }
-  .wh-story .wh-take > div { padding:9px 12px }
   .wh-story .wh-figure .wh-zoom { min-height:44px; font-size:14px; padding:6px 4px }
   .wh-story .wh-monthly-view:not(:modal) { background:transparent }
   .wh-story .wh-monthly .wh-label { margin:0; letter-spacing:0 }
@@ -376,7 +382,7 @@
 }
 @media (max-width:365px) {
   .wh-story .wh-figure .wh-switch button { font-size:13px; padding-inline:1px }
-  .wh-story .wh-figure .wh-slip, .wh-story .wh-pad { padding-inline:9px }
+  .wh-story .wh-pad { padding-inline:9px }
   .wh-story .wh-window .wh-bar { padding:10px 9px }
   .wh-story .wh-compare dt { gap:8px }
   .wh-story .wh-stage { padding-inline:7px }

@@ -4,7 +4,7 @@
   const select = selector => story.querySelector(selector);
   const state = {customer:'invite', stock:'item'};
   const messages = {
-    invite:['加入我們的 LINE 好友', '第一次手沖？加好友，看看濾紙怎麼摺。'],
+    invite:['加入 LINE 好友', '第一次手沖？掃碼看看濾紙怎麼摺。'],
     event:['週末來試喝新豆', '這週六的手沖試喝會，歡迎帶著你的濾杯來玩。'],
     member:['你已升等為金卡會員', '下次買咖啡豆，記得先登入查看金卡優惠。']
   };
@@ -17,6 +17,7 @@
       group.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
       if (key==='customer') {
         const [title,copy] = messages[state.customer];
+        select('.wh-message').dataset.kind = state.customer;
         select('.wh-message b').textContent = title;
         select('.wh-message span').textContent = copy;
       } else if (key==='stock') {

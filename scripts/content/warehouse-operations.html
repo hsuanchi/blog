@@ -8,8 +8,7 @@
     <li><a href="#labels">標籤單，印出來就能貼</a></li>
     <li><a href="#slip">出貨單，用一張紙做個人化溝通</a></li>
     <li><a href="#picking">撿貨單，今天要拿幾包濾紙？</a></li>
-    <li><a href="#stock">全通路庫存統計，出完這批還剩多少？</a></li>
-    <li><a href="#sales">全通路 Dashboard，濾紙到底賣得好不好？</a></li>
+    <li><a href="#stock">全通路庫存與銷售，濾紙賣了幾包、還剩幾包？</a></li>
   </ol>
 </details>
 
@@ -94,20 +93,35 @@
       <figure class="wh-figure wh-before wh-unused">
         <div class="wh-label">HTML 介面示意 · 原本的出貨單</div>
         <div class="wh-window">
-          <div class="wh-bar">包裹裡的那張紙<small>示意資料</small></div>
+          <div class="wh-bar">出貨單列印預覽<small>示意資料</small></div>
           <div class="wh-slip">
-            <div class="wh-paper">
-              <div class="wh-paper-head"><b>出貨單</b><small>商品明細</small></div>
-              <div class="wh-orderline">手沖組<span>1 組</span></div>
-              <small>濾杯 × 1、濾紙 × 1</small>
-              <div class="wh-blank"><span>原本留白的地方</span></div>
+            <div class="wh-paper" role="group" aria-label="隨箱出貨單範例">
+              <div class="wh-paper-head">
+                <div><b>出貨單</b><span lang="en">PACKING LIST</span></div>
+                <div class="wh-bars" aria-hidden="true">PK-1126-037</div>
+              </div>
+              <div class="wh-print-meta">
+                <span>訂單編號</span><b>EX-1126-037</b><span>收件人</span><b>林○○</b>
+                <span>出貨日期</span><b>2032/11/26</b><span>配送</span><b>宅配</b>
+              </div>
+              <div class="wh-orderline"><span>訂購商品</span><b>手沖組</b><b>1 組</b></div>
+              <table class="wh-packing-list" aria-label="手沖組隨箱明細">
+                <thead><tr><th scope="col">品號</th><th scope="col">商品名稱</th><th scope="col">數量</th></tr></thead>
+                <tbody>
+                  <tr><td>A</td><td>陶瓷濾杯</td><td>1 個</td></tr>
+                  <tr><td>B</td><td>原色手沖濾紙</td><td>1 包</td></tr>
+                </tbody>
+              </table>
+              <div class="wh-print-total">共 2 項，合計 2 件</div>
+              <div class="wh-insert"></div>
+              <div class="wh-print-foot"><span>請依明細核對商品與數量</span><span>第 1 / 1 頁</span></div>
             </div>
           </div>
         </div>
-        <figcaption>同樣買一組，第一次下單的客人和已經加 LINE 的老客人，收到的出貨單長得一樣。</figcaption>
+        <figcaption>同樣買一組，第一次下單的客人和已經加 LINE 的老客人，收到的出貨單長得一樣。明細下方就這樣空著。</figcaption>
       </figure>
       <div class="wh-copy">
-        <p>假設你只買了一套手沖組。打開包裹，出貨單上印著品名跟數量，往下看，嗯，沒了。這麼大一張紙，商品明細只用掉上面一小塊。</p>
+        <p>假設你只買了一套手沖組。打開包裹，出貨單上列著一個濾杯、一包濾紙。再往下看，嗯，沒了。這麼大一張紙，印完訂單資料跟商品明細，下面還空了一大塊。</p>
         <p>我一直覺得下面那塊空白滿可惜的。很直覺的做法，就是在那裡放一個加入 LINE 好友的 QR Code。每個包裹都會附出貨單，剛好每個人都有機會看到。</p>
         <p>但再想一下，假如你早上才收到我們的 LINE 活動訊息，點進去買了一套手沖組。過幾天拆開包裹，我又拿一張紙問你，要不要加我 LINE？</p>
       </div>
@@ -116,28 +130,54 @@
   <div>
     <dt tabindex="-1"><span class="wh-stage">優化後</span><span class="wh-case">用同一張紙做個人化溝通</span></dt>
     <dd>
-      <figure class="wh-figure">
-        <div class="wh-label">HTML 介面示意 · 出貨單</div>
+      <figure class="wh-figure wh-personal">
+        <div class="wh-label">HTML 介面示意 · 個人化出貨單</div>
         <div class="wh-window">
-          <div class="wh-bar">出貨單上的空白版位<small>示意資料</small></div>
+          <div class="wh-bar">出貨單列印預覽<small>示意資料</small></div>
           <div class="wh-slip">
+            <div class="wh-paper" role="group" aria-label="隨箱出貨單範例">
+              <div class="wh-paper-head">
+                <div><b>出貨單</b><span lang="en">PACKING LIST</span></div>
+                <div class="wh-bars" aria-hidden="true">PK-1126-037</div>
+              </div>
+              <div class="wh-print-meta">
+                <span>訂單編號</span><b>EX-1126-037</b><span>收件人</span><b>林○○</b>
+                <span>出貨日期</span><b>2032/11/26</b><span>配送</span><b>宅配</b>
+              </div>
+              <div class="wh-orderline"><span>訂購商品</span><b>手沖組</b><b>1 組</b></div>
+              <table class="wh-packing-list" aria-label="手沖組隨箱明細">
+                <thead><tr><th scope="col">品號</th><th scope="col">商品名稱</th><th scope="col">數量</th></tr></thead>
+                <tbody>
+                  <tr><td>A</td><td>陶瓷濾杯</td><td>1 個</td></tr>
+                  <tr><td>B</td><td>原色手沖濾紙</td><td>1 包</td></tr>
+                </tbody>
+              </table>
+              <div class="wh-print-total">共 2 項，合計 2 件</div>
+              <div class="wh-insert">
+                <div class="wh-message wh-mark" data-kind="invite" aria-live="polite" aria-atomic="true">
+                  <svg class="wh-invite" viewBox="0 0 23 23" fill="#202932" shape-rendering="crispEdges" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M1 1h7v7H1zM2 2h5v5H2zM3 3h3v3H3z M15 1h7v7h-7zM16 2h5v5h-5zM17 3h3v3h-3z M1 15h7v7H1zM2 16h5v5H2zM3 17h3v3H3z"/>
+                    <path d="M10 1h3v1h-3zM9 3h2v3H9zM12 4h2v3h-1V5h-1zM10 7h1v3H9V9h1zM1 9h3v2H1zM5 9h1v1H5zM7 10h2v2H7zM1 12h1v2H1zM3 12h3v1H4v1H3zM7 13h3v2H9v-1H7zM11 11h2v3h-2zM12 8h1v1h-1zM14 9h4v2h-2v-1h-2zM19 10h1v3h-1zM21 9h1v2h-1zM14 12h3v2h-1v1h-2zM18 14h2v2h-2zM21 13h1v3h-1zM9 16h3v2h-1v-1H9zM12 15h1v1h-1zM14 17h2v2h-2zM9 19h2v2h2v1H9zM12 19h1v1h-1zM15 20h3v2h-2v-1h-1zM17 17h2v2h-2zM20 17h2v1h-2zM20 19h1v3h-2v-1h1z"/>
+                  </svg>
+                  <svg class="wh-event" viewBox="0 0 48 48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                    <path d="M6 20h29v6a13 13 0 0 1-13 13h-3A13 13 0 0 1 6 26ZM35 22h3a5 5 0 0 1 0 10h-4M4 42h37M13 14c-5-5 4-5 0-10m8 10c-5-5 4-5 0-10m8 10c-5-5 4-5 0-10"/>
+                  </svg>
+                  <svg class="wh-member" viewBox="0 0 48 48" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" aria-hidden="true">
+                    <rect x="3" y="9" width="42" height="30" rx="4"/><path d="m16 16 2.5 5.3 5.5.7-4 4 .9 5.6-4.9-2.7-5 2.7 1-5.6-4-4 5.5-.7ZM28 21h11M28 26h8"/>
+                  </svg>
+                  <div><b>加入 LINE 好友</b><span>第一次手沖？掃碼看看濾紙怎麼摺。</span></div>
+                </div>
+              </div>
+              <div class="wh-print-foot"><span>請依明細核對商品與數量</span><span>第 1 / 1 頁</span></div>
+            </div>
             <div class="wh-switch" role="group" aria-label="切換出貨單的顧客情境" data-group="customer">
               <button type="button" data-value="invite" aria-pressed="true">還沒加 LINE</button>
               <button type="button" data-value="event" aria-pressed="false">已加好友</button>
               <button type="button" data-value="member" aria-pressed="false">會員升等</button>
             </div>
-            <div class="wh-paper">
-              <div class="wh-paper-head"><b>出貨單</b><small>商品明細</small></div>
-              <div class="wh-orderline">手沖組<span>1 組</span></div>
-              <small>濾杯 × 1、濾紙 × 1</small>
-              <div class="wh-message wh-mark" aria-live="polite" aria-atomic="true">
-                <b>加入我們的 LINE 好友</b>
-                <span>第一次手沖？加好友，看看濾紙怎麼摺。</span>
-              </div>
-            </div>
           </div>
         </div>
-        <figcaption>切換上方的顧客情境，商品明細都一樣，只有原本留白的地方換了內容。</figcaption>
+        <figcaption>切換顧客情境，看看同一張出貨單下方會印什麼。圖中的條碼與 QR Code 僅供示意，無法掃描。</figcaption>
       </figure>
       <div class="wh-copy">
         <p>平常發 LINE 訊息，我們會先想這則訊息要發給誰。我想把同樣的做法用在出貨單上，讓這張紙也能做<strong>個人化溝通</strong>。</p>
@@ -150,7 +190,7 @@
 
 <h2 id="picking">三、撿貨單，今天要拿幾包濾紙？</h2>
 <p>剛剛那張出貨單上寫著「手沖組 1 組」，顧客一看就知道自己買了什麼。換成倉庫同事拿著撿貨單站在貨架前，他想知道的是，濾杯要拿幾個？濾紙要拿幾包？</p>
-<p>假設我在通路甲賣手沖組<span class="wh-bundle">（A＋B）</span>，裡面有一個濾杯（A）、一包濾紙（B）。通路乙的濾杯跟濾紙則是分開賣。</p>
+<p>假設我在通路甲賣手沖組<span class="wh-bundle">（A+B）</span>，裡面有一個濾杯（A）、一包濾紙（B）。通路乙的濾杯跟濾紙則是分開賣。</p>
 <dl class="wh-compare" aria-labelledby="picking">
   <div>
     <dt tabindex="-1"><span class="wh-stage">優化前</span><span class="wh-case">每天手算組合裡的單品</span></dt>
@@ -162,13 +202,14 @@
           <div class="wh-desk">
             <div class="wh-tickets">
               <div>
-                <b>通路甲</b>
-                <span>手沖組 <b>3 組</b></span>
+                <b>通路甲・組合</b>
+                <span>手沖組</span>
+                <span><b class="wh-sku">A+B</b> × 3 組</span>
               </div>
               <div>
-                <b>通路乙</b>
-                <span>濾杯 <b>2 個</b></span>
-                <span>濾紙 <b>1 包</b></span>
+                <b>通路乙・單買</b>
+                <span><b>A 濾杯</b>2 個</span>
+                <span><b>B 濾紙</b>1 包</span>
               </div>
             </div>
             <div class="wh-pencil">
@@ -176,15 +217,16 @@
                 <path d="M4 15 16 3q1.5-1.5 3 0l2 2q1.5 1.5 0 3L9 20l-6 1Z" fill="#d9eaff"/>
                 <path d="m4 15 5 5M14 5l5 5M7 17l10-10M12 21h10"/>
               </svg>
-              每天撿貨前，先手算
+              手動拆開 A+B，再加上單買的數量
             </div>
             <div class="wh-notepad">
-              <div>濾杯 <span>3 ＋ 2</span>＝<b>5 個</b></div>
-              <div>濾紙 <span><em>3</em> ＋ 1</span>＝<b>4 包</b></div>
+              <div class="wh-manual-split">(A+B) × 3 → A × 3 ＋ B × 3</div>
+              <div>A 濾杯 <span>3 ＋ 2</span>＝<b>5 個</b></div>
+              <div>B 濾紙 <span><em>3</em> ＋ 1</span>＝<b>4 包</b></div>
             </div>
           </div>
         </div>
-        <figcaption>每組放 1 包濾紙，賣 3 組就得多拿 3 包。要是換成每組送 2 包，紅圈裡就得改填 6。</figcaption>
+        <figcaption>A+B 每組有 1 包濾紙。如果改賣 A+2B，同樣是 3 組，紅圈裡的 3 就要改成 6。</figcaption>
       </figure>
       <div class="wh-copy">
         <p>在賣場後台，我幫手沖組開一個商品編號（SKU），訂好價格就可以賣了。等到要出貨，倉庫的同事拿到訂單，上面寫著「手沖組 3 組」。問題來了，貨架上哪一格放手沖組？</p>
@@ -201,12 +243,11 @@
         <div class="wh-window">
           <div class="wh-bar">今日撿貨彙總<small>示意資料</small></div>
           <div class="wh-pick">
-            <div class="wh-orders">
-              <div><span>通路甲</span><b>濾杯＋濾紙</b><strong>3 組</strong></div>
-              <div><span>通路乙</span><b>濾杯</b><strong>2 個</strong></div>
-              <div><span>通路乙</span><b>濾紙</b><strong>1 包</strong></div>
+            <div class="wh-kit">
+              <span>通路甲・手沖組</span>
+              <b><span class="wh-sku">A+B</span> × 3 組</b>
             </div>
-            <span class="wh-arrow" aria-hidden="true">→</span>
+            <div class="wh-fork" aria-hidden="true"></div>
             <div class="wh-take">
               <div>
                 <svg viewBox="0 0 60 56" aria-hidden="true">
@@ -218,7 +259,10 @@
                     <rect x="9" y="40" width="36" height="5" rx="2.5" fill="#aac8ed"/>
                   </g>
                 </svg>
-                <div><b>濾杯 A</b><small>3 ＋ 2</small></div><strong>5 個</strong>
+                <b>A 濾杯</b>
+                <div>組合拆出 <b>3 個</b></div>
+                <div>通路乙單買 <b>＋2 個</b></div>
+                <strong>應撿 <span>5 個</span></strong>
               </div>
               <div class="wh-mark">
                 <svg viewBox="0 0 60 56" aria-hidden="true">
@@ -228,12 +272,15 @@
                     <path d="m19 26 10 11" fill="none" stroke-dasharray="2 2"/>
                   </g>
                 </svg>
-                <div><b>濾紙 B</b><small>3 ＋ 1</small></div><strong>4 包</strong>
+                <b>B 濾紙</b>
+                <div>組合拆出 <b>3 包</b></div>
+                <div>通路乙單買 <b>＋1 包</b></div>
+                <strong>應撿 <span>4 包</span></strong>
               </div>
             </div>
           </div>
         </div>
-        <figcaption>通路甲每賣一組，倉庫就得多拿一包濾紙。只看「濾紙」那一列，會少拿 3 包。</figcaption>
+        <figcaption>通路甲的 3 組 A+B 自動拆回 3 個 A、3 包 B。加上通路乙單買的 2 個 A、1 包 B，撿貨單上就只剩兩個品項。</figcaption>
       </figure>
       <div class="wh-copy">
         <p>後來我想，最清楚一組裡面有什麼的人，應該是開這個組合的我啊！怎麼會變成我只要設定一次售價，倉庫的同事卻得每天幫我算一次？</p>
@@ -244,8 +291,8 @@
   </div>
 </dl>
 
-<h2 id="stock">四、全通路庫存統計，出完這批還剩多少？</h2>
-<p>撿貨單算出了今天要拿幾包濾紙。換成我要排下一檔活動，問法就不一樣了。假設下星期還想再賣 6 組手沖組，手邊的貨夠嗎？</p>
+<h2 id="stock">四、全通路庫存與銷售，濾紙賣了幾包、還剩幾包？</h2>
+<p>撿貨單上的 4 包濾紙，讓我想弄清楚兩件事。第一，出完這批貨，下星期還能再賣 6 組手沖組嗎？第二，這一檔濾紙到底有沒有比上一檔賣得好？</p>
 <dl class="wh-compare" aria-labelledby="stock">
   <div>
     <dt tabindex="-1"><span class="wh-stage">優化前</span><span class="wh-case">只看單買，以為還有 8 包</span></dt>
@@ -324,10 +371,10 @@
     </dd>
   </div>
 </dl>
-<p>這裡有個小地方我自己很在意。上面算的 5 包，是假設這批訂單還沒扣帳、期間也沒有其他進出貨。各通路更新的時間不一定一樣，我要決定活動能開幾組，還會先確認庫存更新到哪一筆，免得把已經扣過的 4 包又扣一次。</p>
+<p>這裡有個小地方我自己很在意。上面算的 5 包，是假設這批訂單還沒扣帳、期間也沒有其他進出貨。各通路更新的時間不一定一樣，我要決定活動能開幾組，還會先確認庫存更新到哪一筆，免得把已經扣過的 4 包又扣一次。今天還能接幾筆訂單，我會再查最新的庫存。</p>
 
-<h2 id="sales">五、全通路 Dashboard，濾紙到底賣得好不好？</h2>
-<p>剛剛那 4 包濾紙，只有 1 包是單買的，另外 3 包跟著手沖組一起出貨。那如果我想知道這個月濾紙賣得好不好，該看哪個數字？</p>
+<h3 id="sales">回到全通路 Dashboard，濾紙賣得好嗎？</h3>
+<p>剛才算出的 <strong>5 包是預計剩下的庫存</strong>。要回答第二個問題，我會回頭看這次顧客帶走的 <strong>4 包</strong>。這裡面有 1 包是單買的，另外 3 包是跟著手沖組賣出去的。</p>
 <figure class="wh-figure wh-monthly">
   <dialog class="wh-monthly-view" open aria-label="全通路商品銷售月表（示意資料）">
     <div class="wh-monthly-top">
@@ -342,7 +389,6 @@
 <p data-monthly-detail>我會先看「總數量」，把手沖組拆回單品。10 月，通路乙單賣了 2 包濾紙，通路甲的手沖組帶走 1 包。11 月，單買的少了 1 包，跟著手沖組賣掉的卻從 1 包變成 3 包。兩邊一加，濾紙從 <strong>3 包變成 4 包</strong>。</p>
 <p data-monthly-detail>有趣的是，兩檔顧客帶走的濾杯都剛好是 5 個。變的是買法，單買濾杯從 4 個變成 2 個，跟濾紙一起買的從 1 組變成 3 組。</p>
 <p data-monthly-detail>再看「總金額」。手沖組多賣了 870 元，單買濾杯少了 730 元，單買濾紙少了 95 元。三筆合起來，這兩檔的業績從 2,085 元變成 2,130 元，<strong>差了 45 元</strong>。</p>
-<p><strong>同一批訂單，銷售表上是 4 包，庫存試算裡是 5 包。</strong>前者是這一檔賣掉的濾紙，後者是出完這批貨還剩的濾紙。今天還能接幾筆訂單，我會回去查最新的庫存。</p>
 <p>再切回「總金額」，搜尋「體驗版」，你會發現 10 月和 11 月的單品金額合計只有 1,650 元和 825 元。手沖組的錢跑去哪裡了？</p>
 <p>賣一組收了 435 元，倉庫確實要拿一個濾杯跟一包濾紙，但顧客只付了一次錢。所以看件數時，我把它拆開。看業績時，這 435 元就留在組合，算一次。把兩檔各自的組合金額加回來，才是上面的 2,085 元跟 2,130 元。</p>
 <p>下次要不要繼續推手沖組？如果當初是想讓買濾杯的人順便帶一包濾紙，我會想再試一檔，看看濾杯賣得差不多時，濾紙是不是也能多賣。如果是想多賺一點，我還會把多出來那包濾紙的成本跟活動費用算進去。多收了 45 元，最後能留下多少？</p>
