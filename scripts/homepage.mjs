@@ -7,10 +7,10 @@ export const HOMEPAGE_META = {
   title: "Max行銷誌｜行銷、數據與自動化",
   description: "寫給行銷人的數據筆記，從埋第一段追蹤碼，到讓程式替你工作。",
   site: "Max行銷誌",
-  modified: "2026-12-30T17:27:13+08:00",
+  modified: "2026-12-31T00:33:29+08:00",
   // Chat apps crop link previews to the centre square, so everything that matters sits in the middle 630px.
-  image: "/image/home/share-08531532614a.jpg",
-  alt: "橘色底鋪滿文章標題，上面是米白色大字「Max行銷誌」",
+  image: "/image/home/share-6fd6ead2ca6b.jpg",
+  alt: "奶油黃底，正中央是黑色大字「Max行銷誌」，外面圍著一圈圈由橘到深紅的圓點",
   width: 1200,
   height: 630
 };
@@ -100,24 +100,9 @@ export function homepageCountText(count) {
   return `${count} 篇`;
 }
 
-// The hero is papered with every article title, newest first. The newest ones run once more at the end
-// so that the text reaches the bottom edge in every layout; what doesn't fit is cut off by the hero.
-const HERO_TITLE_REPEATS = 24;
-
-function fillHeroTitles($, posts) {
-  const wall = $("[data-article-titles]").empty();
-  const articles = posts.filter((post) => post.slug !== "author")
-    .sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
-  for (const [index, post] of [...articles, ...articles.slice(0, HERO_TITLE_REPEATS)].entries()) {
-    if (index) wall.append("／");
-    wall.append($("<a>").attr({ tabindex: "-1", href: `/post/${encodeURI(post.slug)}/` }).text(post.title.replace(/\s+/g, " ")));
-  }
-}
-
 // Every element tagged data-topic-count (learning-path steps, "看全部" buttons) shows its topic's count.
-export function enhanceHomepage($, { counts, posts }) {
+export function enhanceHomepage($, { counts }) {
   for (const topic of HOMEPAGE_TOPICS) {
     $(`[data-topic-count="${topic.anchor}"]`).text(homepageCountText(counts[topic.anchor]));
   }
-  if ($("[data-article-titles]").length) fillHeroTitles($, posts);
 }

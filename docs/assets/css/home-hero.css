@@ -1,193 +1,187 @@
-/* Homepage hero: every article title is the texture, and the blog's name shows through it.
-   On phones the letters stay solid, because the titles inside them are too small to read there.
-   `npm run finalize` fills .mh-sea-titles (scripts/homepage.mjs), so new articles join on their own.
-   Vertical positions are whole lines of titles (--lh), so the solid patches behind the label and the
-   tagline never cut a line in half. */
+/* Homepage hero: the blog's name beside one day in a made-up shop. assets/js/home-hero.js draws the day on the
+   canvas; everything to read, select or press is real HTML on top of it.
+   There are three fixed drawings that scale with the column: desktop 1268 x 528, tablet 760 x 624, phone 358 x 642.
+   --u is one unit of the drawing. The media queries are the same as in home-hero.js, so change them together.
+   The colours of the first paint are set here, so the hero already looks right before the script runs. */
 #maxlist-home .mh-hero {
-  --hero-orange: #ea5b34;
-  --hero-cream: #fff4de;
-  --hero-ink: #1b120d;
+  --field: #f9e4bb;
+  --paper: #fffdf8;
+  --name: #171512;
+  --soft: #604a30;
+  --accent: #e8603c;
+  --column: 100cqw;
   position: relative;
   container-type: inline-size;
   width: var(--mh-column);
+  aspect-ratio: 1268 / 528;
   margin: 0 auto;
-  border-radius: clamp(18px, 2vw, 34px);
-  overflow: hidden;
-  isolation: isolate;
+  border-radius: 1.8927% / 4.5455%;
+  background: linear-gradient(90deg, var(--field) 50.473%, var(--paper) 0);
+  font-family: "Inter Tight", var(--mh-text);
+  -webkit-font-smoothing: antialiased;
 }
-#maxlist-home .mh-sea {
-  --fs: .82cqw;
-  --lh: calc(var(--fs) * 1.374);
-  --rows: 37;
-  --tag-rows: 3;
-  --tag-up: 2;
-  position: relative;
-  height: calc(var(--lh) * var(--rows));
-  overflow: hidden;
-  background: var(--hero-orange);
-  font-family: var(--mh-text);
-}
-#maxlist-home .mh-sea h1 {
-  position: absolute;
-  left: -1.32cqw;
-  top: 5.45cqw;
-  width: 100.15cqw;
-  display: flex;
-  justify-content: center;
-  font: 900 20.22cqw/1.47 var(--mh-display);
-  letter-spacing: -.045em;
-  white-space: nowrap;
-  color: var(--hero-cream);
-}
-#maxlist-home .mh-sea h1 span:first-child { letter-spacing: -.06em; }
-#maxlist-home .mh-sea-titles {
+#maxlist-home .mh-hero > * { --u: calc(var(--column) / 1268); }
+#maxlist-home .mh-hero canvas {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  font-size: var(--fs);
-  font-weight: 500;
-  line-height: var(--lh);
-  text-align: justify;
-  word-break: break-all;
-  color: rgba(120, 18, 0, .22);
-  mix-blend-mode: multiply;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-#maxlist-home .mh-sea-titles a {
+#maxlist-home .mh-hero-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(520 * var(--u));
+  height: 100%;
+  color: var(--name);
+}
+#maxlist-home .mh-hero h1 {
+  position: absolute;
+  left: calc(38 * var(--u));
+  top: calc(46 * var(--u));
+  margin: 0;
+  padding: 0;
+  font: 800 calc(158 * var(--u))/.9 "Inter Tight", var(--mh-text);
+  letter-spacing: -.04em;
+  white-space: nowrap;
   color: inherit;
-  transition: none;
 }
-#maxlist-home .mh-sea-titles a:hover {
-  color: #fff;
-  background: var(--hero-ink);
-  box-shadow: 0 0 0 2px var(--hero-ink);
+#maxlist-home .mh-hero h1 b {
+  display: block;
+  font: 900 .915em/1.02 "Noto Sans TC", var(--mh-text);
+  letter-spacing: -.02em;
 }
-#maxlist-home .mh-sea-label,
-#maxlist-home .mh-sea-tagline {
+#maxlist-home .mh-hero p {
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans TC", var(--mh-text);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--soft);
+}
+#maxlist-home .mh-hero-tagline {
   position: absolute;
-  z-index: 3;
-  left: 3.24cqw;
-  display: flex;
-  align-items: center;
-  background: var(--hero-orange);
-  white-space: nowrap;
-}
-#maxlist-home .mh-sea-label {
-  top: calc(var(--lh) * 2);
-  height: calc(var(--lh) * 2);
-  padding-right: .9em;
-  color: var(--hero-ink);
-  font: 700 clamp(11px, 1.1cqw, 15px)/1 "JetBrains Mono", ui-monospace, Menlo, monospace;
-  letter-spacing: .1em;
-}
-/* Cream on orange needs large, bold type to stay readable, hence the 19px floor. */
-#maxlist-home .mh-sea-tagline {
-  bottom: calc(var(--lh) * var(--tag-up));
-  height: calc(var(--lh) * var(--tag-rows));
-  padding-right: .65em;
-  color: var(--hero-cream);
-  font-size: clamp(19px, 1.985cqw, 27px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: .01em;
-}
-#maxlist-home .mh-sea-cta {
-  position: absolute;
-  z-index: 3;
-  right: 3.24cqw;
-  bottom: calc(var(--lh) * (var(--tag-up) + var(--tag-rows) / 2));
-  transform: translateY(50%);
-  display: flex;
-  align-items: center;
-  gap: .6em;
-  min-height: max(44px, calc(var(--lh) * 3));
-  padding: 0 1em;
-  background: var(--hero-ink);
-  color: var(--hero-cream);
-  font-size: clamp(16px, 1.47cqw, 20px);
-  font-weight: 700;
+  left: calc(46 * var(--u));
+  top: calc(363 * var(--u));
+  font-size: max(14px, calc(20 * var(--u)));
   line-height: 1;
   white-space: nowrap;
-  transition: background .15s, color .15s;
 }
-#maxlist-home .mh-sea-cta svg {
+#maxlist-home .mh-hero-cta {
+  position: absolute;
+  left: calc(44 * var(--u));
+  top: calc(410 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  gap: .56em;
+  height: max(44px, calc(48 * var(--u)));
+  padding: 0 1.375em;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #171512;
+  font: 700 max(14px, calc(16 * var(--u)))/1 "Noto Sans TC", var(--mh-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter .15s;
+}
+#maxlist-home .mh-hero-cta svg { flex: none; width: .95em; height: .95em; }
+#maxlist-home .mh-hero-cta:hover { color: #171512; filter: brightness(1.07); }
+#maxlist-home .mh-hero-cta:focus-visible { outline: 3px solid var(--name); outline-offset: 3px; }
+/* what the picture shows, and a button that stops it */
+#maxlist-home .mh-hero-note {
+  position: absolute;
+  left: calc(46 * var(--u));
+  bottom: calc(14 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  height: max(20px, calc(22 * var(--u)));
+}
+#maxlist-home .mh-hero-note p { font-size: max(11px, calc(13.5 * var(--u))); line-height: 1; white-space: nowrap; }
+#maxlist-home .mh-hero-note br { display: none; }
+#maxlist-home .mh-hero-note i { font-style: normal; }
+#maxlist-home .mh-hero-pause {
+  position: relative;
   flex: none;
-  width: 1.05em;
-  height: 1.05em;
+  width: max(20px, calc(22 * var(--u)));
+  height: max(20px, calc(22 * var(--u)));
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  color: var(--soft);
+  cursor: pointer;
 }
-#maxlist-home .mh-sea-cta:hover { background: var(--hero-cream); color: var(--hero-ink); }
-#maxlist-home .mh-sea-cta:focus-visible { outline: 3px solid var(--hero-cream); outline-offset: 3px; }
+/* keeps its place until the script shows it, so that the note doesn't jump */
+#maxlist-home .mh-hero-pause[hidden] { display: block; visibility: hidden; }
+/* a finger needs more room than the small circle shows */
+#maxlist-home .mh-hero-pause::before { content: ""; position: absolute; inset: -12px; }
+#maxlist-home .mh-hero-pause svg { display: block; width: 100%; height: 100%; }
+#maxlist-home .mh-hero-pause[data-state="paused"] .stop,
+#maxlist-home .mh-hero-pause[data-state="playing"] .go { display: none; }
+#maxlist-home .mh-hero-pause:hover { background: none; color: var(--name); }
+#maxlist-home .mh-hero-pause:focus-visible { outline: 3px solid var(--name); outline-offset: 2px; }
 
-/* The titles are a texture on touch screens: too small to tap, and a swipe must scroll the page. */
-@media (hover: none) {
-  #maxlist-home .mh-sea-titles { pointer-events: none; }
-}
-@media (min-width: 1100px) {
-  #maxlist-home .mh-hero { border-radius: min(2vw, 28px); }
-}
-@media (max-width: 1279px) {
-  #maxlist-home .mh-sea { --fs: 1cqw; --rows: 30; }
-}
+/* Small desktop windows: the button keeps its size, so everything moves up a little to make room for it. */
 @media (max-width: 1100px) {
-  #maxlist-home .mh-sea { --fs: 1.22cqw; --rows: 25; }
+  #maxlist-home .mh-hero h1 { top: calc(36 * var(--u)); }
+  #maxlist-home .mh-hero-tagline { top: calc(347 * var(--u)); }
+  #maxlist-home .mh-hero-cta { top: calc(388 * var(--u)); }
 }
-@media (max-width: 880px) {
-  #maxlist-home .mh-sea { --fs: 1.62cqw; --rows: 20; --tag-rows: 2; }
+
+/* Tablet: the same picture with the cards in a row below it. */
+@media (max-width: 960px), (max-width: 1100px) and (orientation: portrait) {
+  #maxlist-home .mh-hero {
+    aspect-ratio: 760 / 624;
+    border-radius: 3.1579% / 3.8462%;
+    background: linear-gradient(90deg, var(--field) 66.184%, var(--paper) 0);
+  }
+  #maxlist-home .mh-hero > * { --u: calc(var(--column) / 760); }
+  #maxlist-home .mh-hero-name { width: calc(400 * var(--u)); }
+  #maxlist-home .mh-hero h1 { left: calc(33 * var(--u)); top: calc(34 * var(--u)); font-size: calc(119 * var(--u)); }
+  #maxlist-home .mh-hero-tagline { left: calc(38 * var(--u)); top: calc(272 * var(--u)); font-size: max(14px, calc(17.5 * var(--u))); }
+  #maxlist-home .mh-hero-cta { left: calc(36 * var(--u)); top: calc(308 * var(--u)); }
+  #maxlist-home .mh-hero-note { left: calc(38 * var(--u)); top: calc(374 * var(--u)); bottom: auto; }
+  #maxlist-home .mh-hero-note p { font-size: max(11px, calc(13 * var(--u))); }
 }
+
+/* Phone: a stack of cards. The name has a navy card of its own. */
 @media (max-width: 700px) {
-  #maxlist-home .mh-sea { --fs: 1.8cqw; --rows: 61; --tag-rows: 5; --tag-up: 10; --cta-up: 4; }
-  #maxlist-home .mh-sea h1 {
-    left: 0;
-    top: 25.7cqw;
-    width: auto;
-    display: block;
-    font-size: 32.4cqw;
-    line-height: 1.16;
-    letter-spacing: -.05em;
-    z-index: 1;
-    pointer-events: none;
+  #maxlist-home .mh-hero {
+    --field: #1e3d5e;
+    --name: #fff6e8;
+    --soft: #d7dee6;
+    aspect-ratio: 358 / 642;
+    border-radius: 0;
+    background: none;
   }
-  /* The same tone as on wide screens, but opaque and behind the name. A hovered title comes in front. */
-  #maxlist-home .mh-sea-titles { color: #cf4829; mix-blend-mode: normal; }
-  #maxlist-home .mh-sea-titles a:hover { position: relative; z-index: 2; color: var(--hero-cream); }
-  #maxlist-home .mh-sea h1 span { display: block; margin-left: 2.8cqw; }
-  #maxlist-home .mh-sea h1 span:first-child {
-    margin-left: 3.9cqw;
-    font-size: 45.8cqw;
-    line-height: .92;
-    letter-spacing: -.07em;
+  #maxlist-home .mh-hero > * { --u: calc(var(--column) / 358); }
+  /* the empty cards, until the script has drawn the first picture */
+  #maxlist-home .mh-hero:not([data-drawn]) canvas { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358 642' preserveAspectRatio='none'><g fill='%23fffdf8' stroke='%23e4e1da'><rect x='.5' y='200.5' width='357' height='261' rx='19'/><rect x='184.5' y='562.5' width='173' height='79' rx='19'/></g><rect y='472' width='358' height='80' rx='19' fill='%23e8603c'/><rect y='562' width='174' height='80' rx='19' fill='%23dde7ef'/></svg>") 0 0 / 100% 100%; }
+  #maxlist-home .mh-hero-name {
+    width: 100%;
+    height: calc(190 * var(--u));
+    border-radius: calc(19 * var(--u));
+    background: var(--field);
   }
-  #maxlist-home .mh-sea-label,
-  #maxlist-home .mh-sea-tagline,
-  #maxlist-home .mh-sea-cta { left: 5.03cqw; right: auto; }
-  #maxlist-home .mh-sea-label {
-    height: calc(var(--lh) * 3);
-    font-size: clamp(10.5px, 3.21cqw, 17px);
-    letter-spacing: .07em;
-  }
-  #maxlist-home .mh-sea-tagline { font-size: max(19px, 5.3cqw); }
-  #maxlist-home .mh-sea-cta {
-    bottom: calc(var(--lh) * var(--cta-up));
-    transform: none;
-    min-height: max(46px, 12.9cqw);
-    font-size: max(16px, 4.75cqw);
-  }
+  #maxlist-home .mh-hero h1 { left: calc(22 * var(--u)); top: calc(20 * var(--u)); font-size: calc(66.6 * var(--u)); line-height: 1; }
+  #maxlist-home .mh-hero h1 b { display: inline; margin-left: .02em; line-height: 1; }
+  #maxlist-home .mh-hero-tagline { left: calc(23 * var(--u)); top: auto; bottom: calc(76 * var(--u)); font-size: max(13.5px, calc(15.5 * var(--u))); }
+  #maxlist-home .mh-hero-cta { left: calc(20 * var(--u)); top: auto; bottom: calc(17 * var(--u)); height: max(44px, calc(46 * var(--u))); font-size: max(14px, calc(16 * var(--u))); }
+  #maxlist-home .mh-hero-note { left: max(170px, calc(200 * var(--u))); top: auto; bottom: calc(17 * var(--u)); gap: calc(9 * var(--u)); height: max(44px, calc(46 * var(--u))); }
+  #maxlist-home .mh-hero-note p { font-size: max(10.5px, calc(12 * var(--u))); line-height: 1.55; }
+  #maxlist-home .mh-hero-note br { display: inline; }
+  #maxlist-home .mh-hero-note i { display: none; }
+  #maxlist-home .mh-hero-pause { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
 }
-@media (max-width: 560px) {
-  #maxlist-home .mh-sea { --fs: 2.25cqw; --rows: 49; --tag-rows: 4; --tag-up: 8; --cta-up: 3; }
-  #maxlist-home .mh-sea-label { height: calc(var(--lh) * 2); }
-}
-@media (max-width: 430px) {
-  #maxlist-home .mh-sea {
-    --fs: 2.6816cqw;
-    --lh: calc(var(--fs) * 1.3646);
-    --rows: 41;
-    --tag-rows: 3;
-    --tag-up: 7;
-    --cta-up: 2.4;
-  }
-}
-/* On the narrowest phones the tagline takes two lines instead of running off the edge. */
-@media (max-width: 359px) {
-  #maxlist-home .mh-sea { --tag-rows: 5; }
-  #maxlist-home .mh-sea-tagline { width: 9.9em; line-height: 1.25; white-space: normal; }
+
+/* Browsers from before 2022 have no container units: --mh-column written out for them. */
+@supports not (width: 1cqw) {
+  #maxlist-home .mh-hero { --column: min(88vw, 1360px); }
+  @media (max-width: 700px) { #maxlist-home .mh-hero { --column: calc(100vw - 32px); } }
 }

@@ -38,6 +38,7 @@ async function versionedAsset(file) {
 }
 const homeStyle = await versionedAsset("assets/css/homepage.css");
 const homeHeroStyle = await versionedAsset("assets/css/home-hero.css");
+const homeHeroScript = await versionedAsset("assets/js/home-hero.js");
 const homeScript = await versionedAsset("assets/js/homepage.js");
 const authorStyle = await versionedAsset("assets/css/author.css");
 
@@ -903,6 +904,7 @@ for (const file of htmlFiles) {
     $("#coffee-guides, #netsuite-guides, #maxlist-coffee-home-style").remove();
     $('link[href*="assets/css/posts/netsuite.css"]').remove();
     $("#maxlist-home-hero-css").attr("href", homeHeroStyle);
+    $("#maxlist-home-hero-js").attr("src", homeHeroScript);
     enhanceHomepage($, homepageData);
   }
   if (relativeFile === "index.html" || relativeFile === "首頁/index.html") {
@@ -998,7 +1000,7 @@ await writeFileEnsured(
 );
 
 // The search and 404 pages start as copies of the homepage, but they don't show its hero.
-const HOME_HERO_ASSETS = "#maxlist-home-hero-css, #maxlist-home-hero-font";
+const HOME_HERO_ASSETS = "#maxlist-home-hero-css, #maxlist-home-hero-js, #maxlist-home-hero-noscript";
 const $search = load(homepage, { decodeEntities: false });
 $search(HOME_HERO_ASSETS).remove();
 installHomeHeader($search, "search/index.html");
