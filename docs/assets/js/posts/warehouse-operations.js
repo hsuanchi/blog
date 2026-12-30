@@ -112,6 +112,36 @@
   layout();
 })();
 
+/* Both views use the same orders. Changing the batch clears the pick marks. */
+(() => {
+  const picking = document.querySelector('.wh-picking');
+  if (!picking) return;
+  const all = selector => picking.querySelectorAll(selector);
+  const kits = all('.wh-pick-bundle');
+  const buttons = all('button[data-step]');
+  const quantity = picking.querySelector('output');
+  let count = all('.wh-pick-bundle:not([hidden])').length;
+
+  function update() {
+    kits.forEach((kit, i) => { kit.hidden = i >= count; });
+    buttons.forEach(button => {
+      const next = count + Number(button.dataset.step);
+      button.disabled = next < 1 || next > kits.length;
+    });
+    quantity.value = count + ' 組';
+    all('[data-kits]').forEach(el => { el.textContent = count; });
+    all('[data-pick-cups]').forEach(el => { el.textContent = count + 2; });
+    all('[data-pick-papers]').forEach(el => { el.textContent = count + 1; });
+    all('input[type="checkbox"]').forEach(el => { el.checked = false; });
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    count += Number(button.dataset.step);
+    update();
+  }));
+  update();
+})();
+
 /* Keep both halves in the article. The phone reader jumps within the current chapter. */
 (() => {
   const story = document.querySelector('.wh-story');
@@ -119,7 +149,7 @@
   const menu = tools?.querySelector('.m-menu');
   if (!story || !menu) return;
   const phone = matchMedia('(max-width:767px)');
-  const pairs = Array.from(story.querySelectorAll('.wh-compare'), pair => ({
+  const pairs = Array.from(story.querySelectorAll('.wh-compare, .wh-pick-comparisons'), pair => ({
     title: document.getElementById(pair.getAttribute('aria-labelledby')),
     blocks: Array.from(pair.children)
   }));

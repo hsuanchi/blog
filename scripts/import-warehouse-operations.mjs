@@ -17,7 +17,7 @@ const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
 const description = '同一批訂單的商品都撿齊了，包貨時為什麼還要調整出貨順序？分享怎麼把同類商品排在一起包、善用出貨單的空白版位、統一標籤格式、自動加總撿貨數量，以及怎麼看全通路銷售與即時庫存。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T12:45:02+08:00';
+const modified = '2026-12-30T13:00:50+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -88,7 +88,7 @@ article.find('.entry-content').attr('class','entry-content wh-story').html(await
 const order = ['sorting','slip','labels','picking','stock'];
 assert.deepEqual($('.wh-toc a').map((_,a)=>$(a).attr('href')).get(),order.map(id=>'#'+id));
 assert.deepEqual($('.wh-story > h2').map((_,h)=>h.attribs.id).get(),order);
-assert.deepEqual($('.wh-compare').map((_,dl)=>$(dl).attr('aria-labelledby')).get(),order.slice(0,-1));
+assert.deepEqual($('.wh-compare, .wh-pick-comparisons').map((_,dl)=>$(dl).attr('aria-labelledby')).get(),order.slice(0,-1));
 order.forEach((id,i) => {
   const name = $('.wh-toc a[href="#'+id+'"]').text();
   assert.equal($('#'+id).text(),'一二三四五'[i]+'、'+name);
@@ -108,7 +108,14 @@ assert.equal($('#stock + figure.wh-monthly#sales').length,1);
 assert.deepEqual($('#stock').nextUntil('.wh-ending').map((_,el)=>el.name).get(),['figure','p','p']);
 assert.equal($('.wh-packing-list').length,2);
 assert.equal($('.wh-packing-list').first().html(),$('.wh-packing-list').last().html());
-assert.equal($('.wh-sku').filter((_,el)=>$(el).text()==='A+B').length,2);
+const picking = $('#picking + p + .wh-picking');
+assert.equal(picking.find('.wh-sku').text(),'A+B');
+assert.deepEqual(picking.find('dt .wh-stage').map((_, el) => $(el).text()).get(),['優化前','優化後']);
+assert.equal(picking.find('.wh-pick-bundle:not([hidden])').length,3);
+assert.equal(picking.find('.wh-pick-take input[type="checkbox"]').length,2);
+for (const [field,count] of [['data-pick-cups','5'], ['data-pick-papers','4']]) {
+  assert.deepEqual(picking.find('['+field+']').map((_,el)=>$(el).text()).get(),[count,count]);
+}
 $('.wh-compare').each((_, pair) => {
   assert.deepEqual($(pair).find('dt .wh-stage').map((_, el) => $(el).text()).get(),['優化前','優化後']);
   assert.equal($(pair).find('dd > .wh-figure:first-child + .wh-copy').length,2);
