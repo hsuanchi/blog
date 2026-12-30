@@ -5,9 +5,9 @@ import { load } from "cheerio";
 // The site, the homepage and the older /首頁/ alias share one public identity.
 export const HOMEPAGE_META = {
   title: "Max行銷誌｜行銷、數據與自動化",
-  description: "跟著 Max 從真實電商案例學數據分析。用 GTM 和 GA4 追蹤點擊與表單，用 Data Studio 製作儀表板，再用 Python 自動整理資料、分析競品。",
+  description: "寫給行銷人的數據筆記，從埋第一段追蹤碼，到讓程式替你工作。",
   site: "Max行銷誌",
-  modified: "2026-12-30T14:43:19+08:00",
+  modified: "2026-12-30T14:48:30+08:00",
   // Chat apps crop link previews to the centre square, so everything that matters sits in the middle 630px.
   image: "/image/home/share-5fe1a5222d87.jpg",
   alt: "橘色底鋪滿文章標題，上面是米白色大字「Max行銷誌」",
