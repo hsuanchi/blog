@@ -8,7 +8,7 @@
     <li><a href="#labels">標籤單，印出來就能貼</a></li>
     <li><a href="#slip">出貨單，用一張紙做個人化溝通</a></li>
     <li><a href="#picking">撿貨單，今天要拿幾包濾紙？</a></li>
-    <li><a href="#stock">全通路庫存與銷售，濾紙賣了幾包、還剩幾包？</a></li>
+    <li><a href="#stock">全通路 Dashboard，濾紙到底賣得好不好？</a></li>
   </ol>
 </details>
 
@@ -291,91 +291,8 @@
   </div>
 </dl>
 
-<h2 id="stock">四、全通路庫存與銷售，濾紙賣了幾包、還剩幾包？</h2>
-<p>撿貨單上的 4 包濾紙，讓我想弄清楚兩件事。第一，出完這批貨，下星期還能再賣 6 組手沖組嗎？第二，這一檔濾紙到底有沒有比上一檔賣得好？</p>
-<dl class="wh-compare" aria-labelledby="stock">
-  <div>
-    <dt tabindex="-1"><span class="wh-stage">優化前</span><span class="wh-case">只看單買，以為還有 8 包</span></dt>
-    <dd>
-      <figure class="wh-figure wh-before wh-overcount">
-        <div class="wh-label">HTML 介面示意 · 只扣掉單買的濾紙</div>
-        <div class="wh-window">
-          <div class="wh-bar">濾紙還有 8 包嗎？<small>示意資料</small></div>
-          <div class="wh-pad">
-            <div class="wh-subtract">
-              <div><small>出貨前</small>9 包</div>－
-              <div><small>單買</small>1 包</div>＝
-              <div class="wh-mark"><small>看似剩下</small>8 包</div>
-            </div>
-            <div class="wh-shelf">
-              <div>
-                <span class="wh-packs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-                <span>出完貨會剩 5 包</span>
-              </div>
-              <div>
-                <span class="wh-packs" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>手沖組要用 3 包</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <figcaption>這 8 包裡，有 3 包得跟著手沖組出貨。只查品名「濾紙」，就會把這 3 包也算成還有貨。</figcaption>
-      </figure>
-      <div class="wh-copy">
-        <p>沿用前面的例子。假設出貨前有 12 個濾杯、9 包濾紙，這批訂單還沒扣庫存。通路乙單賣了 2 個濾杯、1 包濾紙。這樣看起來，濾杯還有 10 個、濾紙還有 8 包，再賣 6 組應該綽綽有餘。</p>
-        <p>可是通路甲那 3 組手沖組，也得從這一批貨裡拿。就算我把兩個通路的報表放在一起，找「濾紙」兩個字，看到的還是單賣的那 1 包。</p>
-        <p>所以每次想知道濾紙還剩多少，我都得再回去找哪些組合用到它。前面倉庫為了撿貨算過一次，現在輪到我為了排活動再算一次。</p>
-      </div>
-    </dd>
-  </div>
-  <div>
-    <dt tabindex="-1"><span class="wh-stage">優化後</span><span class="wh-case">算進手沖組，只剩 5 包</span></dt>
-    <dd>
-      <figure class="wh-figure">
-        <div class="wh-label">HTML 介面示意 · 全通路庫存試算</div>
-        <div class="wh-window">
-          <div class="wh-bar">這批訂單要用掉多少貨？<small>示意資料</small></div>
-          <div class="wh-pad">
-            <div class="wh-switch" data-group="stock" role="group" aria-label="切換庫存試算的角度">
-              <button type="button" data-value="item" aria-pressed="true">看單品</button>
-              <button type="button" data-value="set" aria-pressed="false">回看組合</button>
-            </div>
-            <div aria-live="polite" aria-atomic="true">
-              <div data-view="item">
-                <table aria-label="出貨前後的單品庫存試算">
-                  <thead><tr><th scope="col">單品</th><th scope="col">出貨前</th><th scope="col">這批用量</th><th scope="col">預計剩下</th></tr></thead>
-                  <tbody><tr><th scope="row">濾杯</th><td>12 個</td><td>5 個</td><td>7 個</td></tr>
-                  <tr><th scope="row">濾紙</th><td>9 包</td><td>4 包</td><td class="wh-mark">5 包</td></tr></tbody>
-                </table>
-                <div class="wh-note">假設這批尚未扣庫存，且沒有其他進出貨。</div>
-              </div>
-              <div data-view="set" hidden>
-                <table aria-label="這批訂單的組合和單買明細">
-                  <thead><tr><th scope="col">品項</th><th scope="col">訂購量</th><th scope="col">用掉濾杯</th><th scope="col">用掉濾紙</th></tr></thead>
-                  <tbody><tr><th scope="row">A＋B</th><td>3 組</td><td>3 個</td><td class="wh-mark">3 包</td></tr>
-                  <tr><th scope="row">單買 A</th><td>2 個</td><td>2 個</td><td>0 包</td></tr>
-                  <tr><th scope="row">單買 B</th><td>1 包</td><td>0 個</td><td>1 包</td></tr></tbody>
-                </table>
-                <div class="wh-note">濾紙共用掉 4 包，其中 3 包是跟著手沖組一起出的。</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <figcaption>點「回看組合」，可以追到這 4 包濾紙分別用在哪裡。</figcaption>
-      </figure>
-      <div class="wh-copy">
-        <p>現在各通路的資料一更新，我就能從單品看這批訂單合計會用掉多少貨。12 個濾杯拿走 5 個，剩 7 個。9 包濾紙拿走 4 包，<strong>只剩 5 包</strong>。</p>
-        <p>如果我納悶，明明濾紙只單賣了 1 包，怎麼會用掉 4 包？切回組合看，就能找到另外 3 包是跟著通路甲的手沖組一起出的。</p>
-        <p>那下星期的 6 組呢？濾杯夠，濾紙少 1 包。而且我還得留一些給通路乙單買的客人。假如想留 2 包，手邊這批貨就只能湊 3 組。要照原計畫賣 6 組，我得先確認另外 3 包濾紙什麼時候會到。</p>
-      </div>
-    </dd>
-  </div>
-</dl>
-<p>這裡有個小地方我自己很在意。上面算的 5 包，是假設這批訂單還沒扣帳、期間也沒有其他進出貨。各通路更新的時間不一定一樣，我要決定活動能開幾組，還會先確認庫存更新到哪一筆，免得把已經扣過的 4 包又扣一次。今天還能接幾筆訂單，我會再查最新的庫存。</p>
-
-<h3 id="sales">回到全通路 Dashboard，濾紙賣得好嗎？</h3>
-<p>剛才算出的 <strong>5 包是預計剩下的庫存</strong>。要回答第二個問題，我會回頭看這次顧客帶走的 <strong>4 包</strong>。這裡面有 1 包是單買的，另外 3 包是跟著手沖組賣出去的。</p>
-<figure class="wh-figure wh-monthly">
+<h2 id="stock">四、全通路 Dashboard，濾紙到底賣得好不好？</h2>
+<figure class="wh-figure wh-monthly" id="sales" aria-labelledby="stock">
   <dialog class="wh-monthly-view" open aria-label="全通路商品銷售月表（示意資料）">
     <div class="wh-monthly-top">
       <div class="wh-label">HTML 介面示意 · 全通路 Dashboard</div>
@@ -383,15 +300,10 @@
     </div>
     <div class="wh-frame-wrap"></div>
   </dialog>
-  <figcaption>示意資料。月表預設顯示「總金額」。切到「總數量」和「商品版本」，搜尋「體驗版」，就能對照例子裡的兩檔訂單（10 月、11 月）。<span class="wh-pan">左右滑動表格可看其他月份。</span></figcaption>
+  <figcaption>示意資料。切到「總數量」和「商品版本」，搜尋「體驗版」，可對照 10、11 月的銷量。<span class="wh-pan">也可以直接點「看 10、11 月數量」。</span></figcaption>
 </figure>
-<p data-monthly-detail>我把各通路的銷售數量和金額放在同一張 Dashboard。假設 10 月和 11 月各做了一檔活動，11 月就是前面那批訂單。兩檔的售價都一樣，濾杯一個 365 元、濾紙一包 95 元、手沖組一組 435 元。</p>
-<p data-monthly-detail>我會先看「總數量」，把手沖組拆回單品。10 月，通路乙單賣了 2 包濾紙，通路甲的手沖組帶走 1 包。11 月，單買的少了 1 包，跟著手沖組賣掉的卻從 1 包變成 3 包。兩邊一加，濾紙從 <strong>3 包變成 4 包</strong>。</p>
-<p data-monthly-detail>有趣的是，兩檔顧客帶走的濾杯都剛好是 5 個。變的是買法，單買濾杯從 4 個變成 2 個，跟濾紙一起買的從 1 組變成 3 組。</p>
-<p data-monthly-detail>再看「總金額」。手沖組多賣了 870 元，單買濾杯少了 730 元，單買濾紙少了 95 元。三筆合起來，這兩檔的業績從 2,085 元變成 2,130 元，<strong>差了 45 元</strong>。</p>
-<p>再切回「總金額」，搜尋「體驗版」，你會發現 10 月和 11 月的單品金額合計只有 1,650 元和 825 元。手沖組的錢跑去哪裡了？</p>
-<p>賣一組收了 435 元，倉庫確實要拿一個濾杯跟一包濾紙，但顧客只付了一次錢。所以看件數時，我把它拆開。看業績時，這 435 元就留在組合，算一次。把兩檔各自的組合金額加回來，才是上面的 2,085 元跟 2,130 元。</p>
-<p>下次要不要繼續推手沖組？如果當初是想讓買濾杯的人順便帶一包濾紙，我會想再試一檔，看看濾杯賣得差不多時，濾紙是不是也能多賣。如果是想多賺一點，我還會把多出來那包濾紙的成本跟活動費用算進去。多收了 45 元，最後能留下多少？</p>
+<p>活動跑到一半，我就想知道哪個通路賣得好。現在不用一個個開後台，打開這張 Dashboard，就能看到<strong>各通路的銷售量和金額</strong>，資料更新得滿即時的。至於還能接幾張單，我會另外查庫存。</p>
+<p>活動結束後，我會把手沖組拆回單品來分析。光看單買的濾紙，10 月賣了 2 包，11 月只賣了 1 包。看起來賣差了吧？把組合裡的濾紙也算進來，兩個月同樣賣了 5 個濾杯，<strong>濾紙反而從 3 包增加到 4 包</strong>。</p>
 
 <div class="wh-ending">
   <p>寫到這裡，回頭看這三張紙，我自己覺得最有意思的是撿貨單。</p>

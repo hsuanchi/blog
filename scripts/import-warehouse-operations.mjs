@@ -15,9 +15,9 @@ const canonical = origin+route;
 const headline = '倉庫優化經驗談';
 const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
-const description = '從標籤單、出貨單到撿貨單，分享我怎麼省下裁標籤的動作、用出貨單做個人化溝通、彙整各通路的撿貨量，再從庫存和銷售報表看組合商品。';
+const description = '從標籤單、出貨單到撿貨單，分享我怎麼省下裁標籤的動作、用出貨單做個人化溝通、彙整各通路的撿貨量，再用全通路 Dashboard 掌握銷售狀況，分析組合商品有沒有帶動單品銷量。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T11:17:02+08:00';
+const modified = '2026-12-30T11:28:51+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -47,7 +47,7 @@ for (const [key,value] of Object.entries({
   'article:section':'數據分析', 'og:title':title, 'og:description':description, 'og:url':canonical,
   'og:image':origin+cover,'og:image:alt':title, 'og:image:width':'1200','og:image:height':'675',
   'twitter:title':title,'twitter:description':description,'twitter:image':origin+cover,
-  'twitter:image:alt':title,'twitter:data2':'8 分鐘'
+  'twitter:image:alt':title,'twitter:data2':'6 分鐘'
 })) {
   const attr = /^(og|article):/.test(key) ? 'property' : 'name';
   const tag = $('meta['+attr+'="'+key+'"]');
@@ -57,7 +57,7 @@ const author = JSON.parse($('script.yoast-schema-graph').text())['@graph'].find(
 const graph = [
   {'@type':'Article','@id':canonical+'#article',mainEntityOfPage:{'@id':canonical},headline:title,description,
     author:{'@id':author['@id']},datePublished:date,dateModified:modified,inLanguage:'zh-TW',
-    articleSection:['數據分析'],keywords:['電商倉庫','個人化溝通','撿貨單','庫存統計','組合商品'],
+    articleSection:['數據分析'],keywords:['電商倉庫','個人化溝通','撿貨單','全通路銷售分析','組合商品'],
     image:{'@type':'ImageObject',url:origin+cover,width:1200,height:675}},
   {'@type':'WebPage','@id':canonical,url:canonical,name:title+' - Max行銷誌',description,datePublished:date,dateModified:modified,inLanguage:'zh-TW'},
   author
@@ -88,13 +88,12 @@ article.find('.entry-content').attr('class','entry-content wh-story').html(await
 const order = ['labels','slip','picking','stock'];
 assert.deepEqual($('.wh-toc a').map((_,a)=>$(a).attr('href')).get(),order.map(id=>'#'+id));
 assert.deepEqual($('.wh-story > h2').map((_,h)=>h.attribs.id).get(),order);
-assert.deepEqual($('.wh-compare').map((_,dl)=>$(dl).attr('aria-labelledby')).get(),order);
-assert.equal($('#stock').nextUntil('.wh-ending').filter('h3#sales').length,1);
-assert.equal($('#sales + p + .wh-monthly').length,1);
+assert.deepEqual($('.wh-compare').map((_,dl)=>$(dl).attr('aria-labelledby')).get(),order.slice(0,3));
+assert.equal($('#stock + figure.wh-monthly#sales').length,1);
+assert.deepEqual($('#stock').nextUntil('.wh-ending').map((_,el)=>el.name).get(),['figure','p','p']);
 assert.equal($('.wh-packing-list').length,2);
 assert.equal($('.wh-packing-list').first().html(),$('.wh-packing-list').last().html());
 assert.equal($('.wh-sku').filter((_,el)=>$(el).text()==='A+B').length,2);
-assert.equal($('.wh-monthly').nextUntil('.wh-ending').filter('[data-monthly-detail]').length,4);
 $('.wh-compare').each((_, pair) => {
   assert.deepEqual($(pair).find('dt .wh-stage').map((_, el) => $(el).text()).get(),['優化前','優化後']);
   assert.equal($(pair).find('dd > .wh-figure:first-child + .wh-copy').length,2);

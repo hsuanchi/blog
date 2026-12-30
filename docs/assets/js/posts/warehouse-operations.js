@@ -2,45 +2,25 @@
   const story = document.querySelector('.wh-story');
   if (!story) return;
   const select = selector => story.querySelector(selector);
-  const state = {customer:'invite', stock:'item'};
   const messages = {
     invite:['加入 LINE 好友', '第一次手沖？掃碼看看濾紙怎麼摺。'],
     event:['週末來試喝新豆', '這週六的手沖試喝會，歡迎帶著你的濾杯來玩。'],
     member:['你已升等為金卡會員', '下次買咖啡豆，記得先登入查看金卡優惠。']
   };
-  story.querySelectorAll('.wh-switch').forEach(group => {
-    const key = group.dataset.group;
-    group.addEventListener('click',event => {
-      const button = event.target.closest('button');
-      if (!button || state[key] === button.dataset.value) return;
-      state[key] = button.dataset.value;
-      group.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-      if (key==='customer') {
-        const [title,copy] = messages[state.customer];
-        select('.wh-message').dataset.kind = state.customer;
-        select('.wh-message b').textContent = title;
-        select('.wh-message span').textContent = copy;
-      } else if (key==='stock') {
-        story.querySelectorAll('[data-view]').forEach(el=>{el.hidden = el.dataset.view !== state.stock});
-      }
-    });
+  const group = select('[data-group="customer"]');
+  group.addEventListener('click',event => {
+    const button = event.target.closest('button');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    const kind = button.dataset.value;
+    const [title,copy] = messages[kind];
+    group.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+    select('.wh-message').dataset.kind = kind;
+    select('.wh-message b').textContent = title;
+    select('.wh-message span').textContent = copy;
   });
-
 })();
 (() => {
   const dialog=document.querySelector('.wh-monthly-view');
-  // Keep the long mobile table after the walkthrough. Move only the paragraphs
-  // when crossing the breakpoint so the live iframe keeps its filters and focus.
-  const figure = dialog.closest('figure');
-  const detail = document.querySelectorAll('.wh-story > [data-monthly-detail]');
-  const phone = matchMedia('(max-width:767px)');
-  const placeDetail = () => {
-    if (phone.matches) figure.before(...detail);
-    else figure.after(...detail);
-  };
-  if (phone.matches) placeDetail();
-  phone.addEventListener('change',placeDetail);
-
   const wrap=dialog.querySelector('.wh-frame-wrap');
   const toggle=dialog.querySelector('.wh-zoom');
   const frame=document.createElement('iframe');
@@ -143,7 +123,7 @@
     title: document.getElementById(pair.getAttribute('aria-labelledby')),
     blocks: Array.from(pair.children)
   }));
-  const sales = story.querySelector('#sales');
+  const dashboard = story.querySelector('#stock');
   const bar = document.createElement('nav');
   bar.className = 'wh-jump';
   bar.setAttribute('aria-label','本章前後對照');
@@ -174,7 +154,7 @@
     const next = pairs.filter(p => p.title.getBoundingClientRect().top <= edge).at(-1);
     const end = story.querySelector('.wh-ending').getBoundingClientRect().top;
     const reading = !!next && end > edge;
-    current = reading && sales.getBoundingClientRect().top > edge ? next : null;
+    current = reading && dashboard.getBoundingClientRect().top > edge ? next : null;
     bar.hidden = !current;
     tools.classList.toggle('wh-docked',reading);
     if (!current) return;

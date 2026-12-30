@@ -49,7 +49,7 @@
   font-variant-numeric:tabular-nums; container:example / inline-size;
 }
 .wh-figure * { box-sizing:border-box }
-.wh-figure small, .wh-figure figcaption, .wh-note { color:var(--mid); font-size:13px; line-height:1.65 }
+.wh-figure small, .wh-figure figcaption { color:var(--mid); font-size:13px; line-height:1.65 }
 .wh-figure figcaption { margin:12px auto 0; text-align:left; font-style:normal }
 .wh-figure small { display:block; font-weight:400 }
 .wh-label { display:flex; align-items:center; gap:8px; margin:0 0 10px; color:var(--mid); font-size:12px; font-weight:600; letter-spacing:.035em }
@@ -58,10 +58,8 @@
 .wh-bar { padding:14px 18px; display:flex; align-items:center; gap:14px; background:#eef2f7; border-bottom:1px solid var(--line); font-weight:600; font-size:14px }
 .wh-bar:before { content:""; flex:none; width:8px; height:8px; border-radius:100%; background:#b3bece; margin-right:26px; box-shadow:13px 0 #b3bece,26px 0 #b3bece }
 .wh-bar small { margin-left:auto; flex:none; font-size:12px }
-.wh-pad { padding:20px }
 .wh-figure .wh-mark { background:var(--rose); color:var(--red); box-shadow:inset 0 0 0 1px var(--edge) }
 .wh-switch { display:flex; gap:4px; align-items:center; flex-wrap:wrap }
-.wh-switch > b { font-size:13px; color:#526378; margin-right:4px }
 .wh-figure .wh-switch button {
   display:inline-flex; align-items:center; justify-content:center; width:auto; min-height:38px;
   padding:7px 12px; margin:0; font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;
@@ -101,13 +99,10 @@
 .wh-figure thead th { background:#eef2f7; color:#475973; font-weight:600 }
 .wh-figure tbody :is(th,td) { border-top:1px solid #e8eef5 }
 .wh-figure tr > * + * { border-left:1px solid #e8eef5 }
-.wh-figure td.wh-mark { font-weight:650 }
-.wh-note { margin-top:12px }
 @container example (max-width:595px) {
   .wh-convert span { justify-self:center; transform:rotate(90deg) }
   .wh-figure .wh-bar { padding:12px; gap:9px; font-size:13px }
   .wh-bar:before { width:6px; height:6px; margin-right:20px; box-shadow:10px 0 #b3bece,20px 0 #b3bece }
-  .wh-pad { padding:16px }
   .wh-figure table { font-size:13px }
   .wh-figure :is(th,td) { padding:12px 3px }
   .wh-print { padding:18px 12px; gap:8px }
@@ -122,7 +117,6 @@
   .wh-print small { font-size:12px; text-wrap:balance; margin-inline:auto; max-width:8em }
 }
 @container example (max-width:335px) {
-  .wh-pad { padding:12px 10px }
   .wh-figure .wh-bar { padding:12px 9px; gap:6px; font-size:12px }
   .wh-figure .wh-bar small { font-size:11px }
   .wh-figure .wh-switch button { padding:9px 6px; font-size:13px }
@@ -138,7 +132,7 @@
   .wh-story .wh-reading { font-size:15px }
 }
 
-.wh-figure figcaption, .wh-note, .wh-story > p, .wh-ending p { text-wrap:pretty }
+.wh-figure figcaption, .wh-story > p, .wh-ending p { text-wrap:pretty }
 @media(max-width:362px) {
   .entry-header.maxlist-article-header.wh-head .entry-title { font-size:clamp(22px,7.35vw,26px) }
 }
@@ -238,7 +232,6 @@
 .wh-story .wh-take strong { border-top:1px dashed #bdcbe0; padding-top:5px; margin-top:8px; font-size:15px; line-height:1.5 }
 .wh-story .wh-take .wh-mark strong { border-color:var(--edge) }
 .wh-take strong span { font-size:22px }
-.wh-story #sales { margin:1.6em 0 .65em; font:750 clamp(19px,2vw,23px)/1.5 var(--type); letter-spacing:-.01em; text-wrap:balance; scroll-margin-top:14px }
 
 /* Four labels on the cutting mat. The stripes are purely decorative. */
 .wh-cut .wh-print {
@@ -254,21 +247,6 @@
 .wh-cut .wh-a4 i { font-size:13px; font-weight:600; background:white }
 .wh-cut .wh-a4 i:nth-child(4) { transform:translate(4px,4px) rotate(-2deg); box-shadow:0 3px 6px #14213d12 }
 
-/* Eight packs look available. Three of them belong to the bundle orders. */
-.wh-subtract { display:flex; align-items:center; justify-content:space-between; gap:4px; color:var(--mid) }
-.wh-subtract > div { flex:auto; text-align:center; font-size:18px; color:var(--ink); padding:8px 3px; font-weight:650; border-radius:6px }
-.wh-subtract .wh-mark small { color:inherit }
-.wh-shelf { margin-top:16px; display:grid; grid-template-columns:5fr 3.5fr; gap:10px; text-align:center; font-size:13px }
-.wh-shelf > div { display:grid; align-content:start; color:var(--blue); text-wrap:balance }
-.wh-shelf > div + div { color:var(--red) }
-.wh-packs { display:flex; align-items:center; justify-content:center; gap:4px; padding:10px 3px; margin-bottom:10px; background:#f2f7ff; border-bottom:3px solid #afc7e7 }
-.wh-shelf > div + div .wh-packs { background:var(--rose); border-color:var(--edge) }
-.wh-packs i {
-  position:relative; width:clamp(21px,6.6cqi,33px); aspect-ratio:3/4; border:1px solid currentColor;
-  border-radius:2px; background:linear-gradient(white 0 9%,currentColor 9% 12%,white 12% 88%,currentColor 88% 91%,white 91%);
-}
-.wh-packs i::before { content:""; position:absolute; inset:26% 11% 24%; background:currentColor; clip-path:polygon(0 23%,25% 5%,50% 0,75% 5%,100% 23%,60% 100%,40% 100%) }
-
 @container example (max-width:335px) {
   .wh-desk { padding:12px }
   .wh-tickets > div { padding:10px }
@@ -276,6 +254,7 @@
   .wh-notepad > div { font-size:14px }
 }
 
+.wh-story #sales { scroll-margin-top:14px }
 /* The dashboard itself uses the source application's CSS inside the frame. */
 .wh-story .wh-monthly-view {
   display:block; position:relative; inset:auto; width:100%; max-width:none; height:auto;
@@ -348,10 +327,6 @@
   .wh-story .wh-figure .wh-switch button {
     min-height:44px; padding:7px 3px; font-size:14px; touch-action:manipulation;
   }
-  .wh-story .wh-pad { padding:12px }
-  .wh-story .wh-pad table { margin-top:12px }
-  .wh-story .wh-pad :is(td,th) { font-size:clamp(13px,3.75vw,15px); padding:12px 1px; white-space:nowrap }
-  .wh-story .wh-note { font-size:14px; color:#526177; margin-top:10px }
   .wh-story .wh-figure .wh-zoom { min-height:44px; font-size:14px; padding:6px 4px }
   .wh-story .wh-monthly-view:not(:modal) { background:transparent }
   .wh-story .wh-monthly .wh-label { margin:0; letter-spacing:0 }
@@ -382,7 +357,6 @@
 }
 @media (max-width:365px) {
   .wh-story .wh-figure .wh-switch button { font-size:13px; padding-inline:1px }
-  .wh-story .wh-pad { padding-inline:9px }
   .wh-story .wh-window .wh-bar { padding:10px 9px }
   .wh-story .wh-compare dt { gap:8px }
   .wh-story .wh-stage { padding-inline:7px }
