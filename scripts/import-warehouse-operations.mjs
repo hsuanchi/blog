@@ -15,9 +15,9 @@ const canonical = origin+route;
 const headline = '倉庫優化經驗談';
 const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
-const description = '從標籤單、出貨單到撿貨單，分享我怎麼省下裁標籤的動作、用出貨單做個人化溝通、彙整各通路的撿貨量，再用全通路 Dashboard 掌握銷售狀況，分析組合商品有沒有帶動單品銷量。';
+const description = '從標籤單、出貨單到撿貨單，分享我怎麼省下裁標籤的動作、用出貨單做個人化溝通、彙整各通路的撿貨量，再看全通路銷售與即時庫存，決定下一檔活動要先補什麼貨。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T11:28:51+08:00';
+const modified = '2026-12-30T11:42:24+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -57,7 +57,7 @@ const author = JSON.parse($('script.yoast-schema-graph').text())['@graph'].find(
 const graph = [
   {'@type':'Article','@id':canonical+'#article',mainEntityOfPage:{'@id':canonical},headline:title,description,
     author:{'@id':author['@id']},datePublished:date,dateModified:modified,inLanguage:'zh-TW',
-    articleSection:['數據分析'],keywords:['電商倉庫','個人化溝通','撿貨單','全通路銷售分析','組合商品'],
+    articleSection:['數據分析'],keywords:['電商倉庫','個人化溝通','撿貨單','全通路銷售分析','即時庫存','組合商品'],
     image:{'@type':'ImageObject',url:origin+cover,width:1200,height:675}},
   {'@type':'WebPage','@id':canonical,url:canonical,name:title+' - Max行銷誌',description,datePublished:date,dateModified:modified,inLanguage:'zh-TW'},
   author
@@ -89,6 +89,7 @@ const order = ['labels','slip','picking','stock'];
 assert.deepEqual($('.wh-toc a').map((_,a)=>$(a).attr('href')).get(),order.map(id=>'#'+id));
 assert.deepEqual($('.wh-story > h2').map((_,h)=>h.attribs.id).get(),order);
 assert.deepEqual($('.wh-compare').map((_,dl)=>$(dl).attr('aria-labelledby')).get(),order.slice(0,3));
+assert.equal($('.wh-toc a[href="#stock"]').text(),$('#stock').text().replace(/^四、/,''));
 assert.equal($('#stock + figure.wh-monthly#sales').length,1);
 assert.deepEqual($('#stock').nextUntil('.wh-ending').map((_,el)=>el.name).get(),['figure','p','p']);
 assert.equal($('.wh-packing-list').length,2);

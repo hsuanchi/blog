@@ -254,6 +254,9 @@
   .wh-notepad > div { font-size:14px }
 }
 
+body.postid-11013 #stock, body.postid-11013 .guide-link[href="#stock"] span {
+  word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance;
+}
 .wh-story #sales { scroll-margin-top:14px }
 /* The dashboard itself uses the source application's CSS inside the frame. */
 .wh-story .wh-monthly-view {
