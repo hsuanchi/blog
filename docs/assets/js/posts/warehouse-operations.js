@@ -110,6 +110,7 @@
   .preview .tag-caption { font-size:13px }
   .preview .tag-options { width:100%; padding:2px; flex:1 }
   .preview .tag-options label { flex:1 0 auto }
+  .preview #amountGrouping .tag-options label { flex-basis:0 }
   .preview .tag-options span { min-height:44px; font-size:14px; padding-inline:4px }
   .preview #platformTabs .tag-options span { padding-inline:1px }
   .preview #sourceFilter:not([hidden]) { grid-row:auto }
