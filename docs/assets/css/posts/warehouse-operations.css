@@ -23,13 +23,27 @@
 .wh-toc summary { font-weight:600; cursor:pointer }
 .wh-toc ol { margin:10px 0 0; padding-left:1.5em }
 .wh-toc li+li { margin-top:4px }
-.wh-story .wh-toc a, .wh-story .wh-reading a { color:#254e84; text-decoration:none }
+.wh-story .wh-toc a { color:#254e84; text-decoration:none }
 .wh-story .wh-toc a:hover, .wh-story .wh-reading a:hover { text-decoration:underline; text-underline-offset:4px }
 .wh-story :is(button,summary,a):focus-visible { outline:2px solid #2466d2; outline-offset:3px }
 .wh-ending p:last-child span { white-space:nowrap }
 .wh-ending { border-top:1px solid var(--line); padding-top:1.6em; margin-top:2em }
-.wh-story .wh-reading { list-style:none; padding:0; margin:0; font-size:16px }
-.wh-reading li { padding:14px 0; border-bottom:1px solid #e8eef5 }
+/* Match the reading list in the page optimization article. */
+.wh-story #reading {
+  display:flex; align-items:center; gap:.66em; margin:2em 0 1.1em;
+  font:400 18px/1.92 var(--type); color:#2a2722;
+}
+.wh-story #reading::before { content:""; width:.39em; height:1em; background:currentColor }
+.wh-story .wh-reading {
+  list-style:disc outside; margin:0; padding-inline-start:2em;
+  font:400 20px/1.68 var(--type); color:#1b1915;
+}
+.wh-story .wh-reading a { color:var(--coral); text-decoration:none }
+@media (max-width:767px) {
+  .wh-story #reading { font-size:17px; margin:1.65em 0 .7em }
+  .wh-story .wh-reading { padding-inline-start:1.35em; font-size:clamp(14px,4.4vw,17px); line-height:1.6 }
+  .wh-story .wh-reading a { display:inline-block; max-width:100%; padding-block:7px; text-wrap:pretty }
+}
 
 /* Leave space for full paragraphs on both sides of each comparison. */
 .wh-story .wh-compare {
@@ -138,7 +152,6 @@
   .wh-story .wh-toc { font-size:15px; padding:16px }
   .wh-story h2 { font-size:22px; margin-top:1.7em; line-height:1.5; text-wrap:balance }
   .wh-story .wh-figure { margin:22px 0 26px }
-  .wh-story .wh-reading { font-size:15px }
 }
 
 .wh-figure figcaption, .wh-story > p, .wh-ending p { text-wrap:pretty }
