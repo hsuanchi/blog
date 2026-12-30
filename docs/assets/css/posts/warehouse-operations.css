@@ -307,13 +307,11 @@ body.postid-11013 :is(#stock,#sorting), body.postid-11013 .guide-link:is([href="
 .wh-monthly .wh-label { margin:0 }
 .wh-monthly .wh-zoom { font:500 13px/1.4 -apple-system,"PingFang TC",sans-serif; letter-spacing:0; padding:5px 0; border:0; border-radius:0; background:transparent; color:#245382; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
 .wh-frame-wrap { overflow:hidden; width:100%; position:relative }
-.wh-story .wh-frame-wrap iframe { max-width:none; display:block; margin:0; padding:0; border:none; transform-origin:top left; background:#f6f7f4 }
+.wh-story .wh-frame-wrap iframe { max-width:none; display:block; margin:0; padding:0; border:none; background:#f6f7f4 }
 .wh-monthly .wh-monthly-view:modal { position:fixed; inset:0; margin:auto; width:min(100%,1645px); height:96vh; height:96dvh; display:flex; flex-direction:column; padding:12px; overflow:hidden; border-radius:8px }
 .wh-monthly .wh-monthly-view:modal::backdrop { background:#101e32aa }
 .wh-monthly-view:modal .wh-frame-wrap { flex:1; min-height:0 }
-.wh-pan { display:none }
 @media(max-width:767px) {
-  .wh-pan { display:inline }
   .wh-monthly .wh-monthly-view:modal { height:100vh; height:100dvh; border-radius:0; padding:8px }
   .wh-monthly .wh-zoom { min-height:38px }
 }
@@ -405,7 +403,16 @@ body.postid-11013 :is(#stock,#sorting), body.postid-11013 .guide-link:is([href="
   .wh-story .wh-monthly .wh-label { font-size:11.5px; gap:5px }
   body.postid-11013.monster-story .wh-docked .m-menu svg { display:none }
 }
-.wh-story .wh-example { display:none }
+@media (min-width:768px) {
+  .wh-story .wh-monthly-top { gap:8px }
+  .wh-story .wh-monthly .wh-label { margin-right:auto }
+  .wh-story .wh-monthly-top button {
+    border:1px solid #cbd7e7; color:#204d88; background:white; cursor:pointer; margin:0;
+    min-height:40px; padding:6px 12px; border-radius:8px; font:600 14px/1.4 var(--type); text-decoration:none;
+  }
+  .wh-story .wh-monthly-top .wh-example { background:#eaf2ff; border-color:#c6d8f3; color:#174da5 }
+  .wh-story .wh-monthly-top button:hover { border-color:#7197c3 }
+}
 @media(max-width:767px) {
   .wh-story .wh-monthly-top { justify-content:stretch; gap:4px 8px; padding:5px 0; margin:0 }
   .wh-story .wh-monthly-view:not(:modal) .wh-monthly-top {
