@@ -104,17 +104,20 @@
 .preview .matrix-caption { display:flex; align-items:center; justify-content:space-between; color:#4d626b; font-size:13px; margin-top:7px }
 .preview .matrix-caption [hidden] { display:none }
 @media(max-width:579px) {
+  .product-toolbar .tag-options { padding:2px }
+  .product-toolbar .tag-options span { min-height:32px }
+  .product-toolbar .search-field input { height:36px }
   .preview #itemMatrix { padding:10px }
   .preview .product-toolbar { grid-template-columns:minmax(0,1fr); gap:6px; margin-bottom:10px }
   .preview .tag-group { gap:6px }
   .preview .tag-caption { font-size:13px }
-  .preview .tag-options { width:100%; padding:2px; flex:1 }
+  .preview .tag-options { width:100%; flex:1 }
   .preview .tag-options label { flex:1 0 auto }
   .preview #amountGrouping .tag-options label { flex-basis:0 }
-  .preview .tag-options span { min-height:44px; font-size:14px; padding-inline:4px }
+  .preview .tag-options span { font-size:13px; padding-inline:4px }
   .preview #platformTabs .tag-options span { padding-inline:1px }
   .preview #sourceFilter:not([hidden]) { grid-row:auto }
-  .preview .search-field input { height:44px }
+  .preview .search-field input::placeholder { font-size:13px }
   .preview .heat-legend { justify-content:space-between; gap:3px; font-size:12px }
   .preview .heat-legend span { gap:3px }
   .preview .heat-legend i, .preview .heat-legend .ramp { width:14px; height:12px }
@@ -131,7 +134,6 @@
 }
 @media(max-width:330px) {
   .preview #itemMatrix { padding:9px 5px }
-  .preview .tag-options span { font-size:13px }
   .preview .matrix-table td:first-child { font-size:13px; padding-inline:5px }
   .preview .matrix-table .matrix-qty { font-size:15px }
   .preview .matrix-table th { font-size:13px }
