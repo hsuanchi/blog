@@ -83,19 +83,17 @@
   const slug = script.dataset.slug;
   const english = slug.startsWith("en-");
   const author = $("[data-maxlist-article-author]");
-  const groups = ["nav_menu-8","nav_menu-19","nav_menu-17","categories-2","nav_menu-20"];
-  const sections = ["文章分類","歷年文章","熱門文章","文章標籤","關於作者"];
-  const lists = groups.map(id => [...document.querySelectorAll("#secondary #"+id+" a")]);
+  const years = [...document.querySelectorAll("#secondary #nav_menu-19 a")];
+  const categories = [...document.querySelectorAll("#secondary #categories-2 a")];
   const columns = [...document.querySelectorAll("#sidebar-footer .sidebar-column")];
   // Leave the original article intact if shared components are unavailable.
   if (!head || !thumb || !author || !sidebar || !$("#masthead") ||
-      lists.some(links => !links.length) || columns.length !== 3) return;
+      !years.length || !categories.length || columns.length !== 3) return;
 
   const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;")
     .replaceAll(">","&gt;").replaceAll('"',"&quot;");
   const svg = (d,key="") => `<svg class="ico i-${key}" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   const down = svg("M12 3v17m-7-7 7 7 7-7","down");
-  const arrow = svg("M5 19 19 5M5 5h14v14","arrow");
   const right = svg("M4 12h16M13 5l7 7-7 7","right");
   const path = a => a.getAttribute("href");
   const text = a => a.textContent.trim();
@@ -106,23 +104,9 @@
   };
   const link = (url,label,attrs="") => `<a href="${esc(pageLink(url))}"${attrs}>${label}</a>`;
   const compact = a => esc(text(a).replace(/^All posts/,"所有文章").replace(/(\d+)\s+篇\)/,"$1篇)"));
-  const years = lists[1];
   const rows = Math.ceil((years.length-1)/2);
-  const keys = ["topics","years","popular","tags","author"];
   const cats = JSON.parse(article.dataset.categoryNames || "[]");
-  const active = [/Python (基礎|資料庫|機器學習|Django|數據分析)/,/Git 教學/,/Python Flask/,
-    /Python 爬蟲/,/數據分析/,/Data Studio/,/Google Tag Manager/,/咖啡地圖/,/NetSuite/]
-    .findIndex(re => cats.some(c=>re.test(c)));
-  const title = i => `<h2>${sections[i]}<small lang="en">${["CATEGORY","ARCHIVES","POPULAR","TAGS","ABOUT"][i]}</small></h2>`;
-  const list = i => {
-    const links = lists[i].map((a,j) => {
-      let label = "<span>"+(i===1?compact(a):esc(text(a)))+"</span>";
-      if (i===0) label += j===active ? right : arrow;
-      const attr = i===0 && j===active ? ' class="related-category"' : "";
-      return "<li>"+link(path(a),label,attr)+"</li>";
-    }).join("");
-    return `<ul class="rail-list ${keys[i]}"${i===1?' style="--archive-rows:'+rows+'"':""}>${links}</ul>`;
-  };
+  const yearLinks = years.map(a=>"<li>"+link(path(a),"<span>"+compact(a)+"</span>")+"</li>").join("");
   const outward = '<i class="outward" aria-hidden="true"></i>';
   const clusters = topics.map(t => {
     const art = `<img src="${root}image/data-monster/${t.asset}" alt="" width="64" height="43">`;
@@ -135,12 +119,11 @@
   }).join("");
   const archive = '<i class="ink telescope" aria-hidden="true"></i><span>歷年文章</span>'+outward;
   const rail = `<nav aria-label="文章索引"><section><h2>文章分類</h2>${clusters}
-    <section class="cluster archive"><h3>${link(path(years[0]),archive)}</h3>${list(1)}</section></section></nav>`;
-  const category = lists[3].find(a=>cats.includes(text(a)));
+    <section class="cluster archive"><h3>${link(path(years[0]),archive)}</h3><ul class="rail-list years" style="--archive-rows:${rows}">${yearLinks}</ul></section></section></nav>`;
+  const category = categories.find(a=>cats.includes(text(a)));
   const topic = cats.includes("Python 數據分析") || cats.includes("數據分析") ? topics[0] :
     cats.includes("Data Studio 教學") ? topics[1] : null;
   const tag = topic || (category && {path:path(category), name:text(category)});
-  const index = `<details class="section-index"><summary>文章索引</summary><nav class="story-links" aria-label="文章索引"><section class="categories">${title(0)+list(0)}</section>${[1,2,3,4].map(i=>'<details class="extra-list"><summary>'+sections[i]+"</summary>"+list(i)+"</details>").join("")}</nav></details>`;
 
   // The original banner already contains its title. Keep the full heading
   // available to readers using heading navigation at every viewport size.
@@ -174,7 +157,7 @@
     <div class="story-dates">${dates}</div>
     ${tag?link(tag.path,esc(tag.name),' class="topic-name"'):""}
     ${toc?'<a class="toc-jump" href="#'+esc(toc.id)+'">'+(english?"Contents":"文章目錄")+down+"</a>":""}
-    </div></div>${index}`;
+    </div></div>`;
 
   // The header and footer are isolated from the legacy WordPress theme and post-specific styles.
   function frame(id,html){
@@ -199,6 +182,7 @@
   const end=frame("mxEnd",`<section class="writer wrap" aria-label="作者介紹">
     <img class="portrait" alt="Max Su" width="108" height="108" loading="lazy" src="${root+photo}">
     <p>${esc(bio)}</p>${link("/post/author/","關於 Max "+right,' class="about"')}</section>
+    <slot name="article-categories"></slot>
     <footer><div class="wrap"><div class="columns">${groupsHTML}</div>
     <div class="baseLine"><small>© ${new Date().getFullYear()} Max行銷誌</small>
     <button class="to-top" type="button">回到頂部 ${svg("M12 20V4m-7 7 7-7 7 7")}</button></div></div></footer>`);
@@ -257,7 +241,12 @@
   layout.querySelector(".story-column").append(content);
   sidebar.dataset.rail="d-plus";
   sidebar.innerHTML=rail;
-  layout.append(sidebar);
+  // Share one navigation tree. On small screens the footer places it after the bio.
+  const wide = matchMedia("(min-width:992px)");
+  sidebar.slot = "article-categories";
+  const placeCategories = () => (wide.matches ? layout : end).append(sidebar);
+  placeCategories();
+  wide.addEventListener("change", placeCategories);
 
   // Keep canonical URLs (including on local previews), click reporting and the
   // existing service endpoints together with the matching monochrome mark.
@@ -389,7 +378,8 @@ SOFTWARE.
     const menu = floating.querySelector(".m-menu");
     const position = menu.querySelector("small");
     const toggle = guide.querySelector("button");
-    const footerTop = end.shadowRoot.querySelector(".to-top");
+    const footer = end.shadowRoot.querySelector("footer");
+    const footerTop = footer.querySelector(".to-top");
     const up = floating.querySelector(".m-up");
     const providers = panel.querySelector(".providers");
     const preference = panel.querySelector(".preferred-source");
@@ -449,10 +439,14 @@ SOFTWARE.
     function update(current) {
       if (sheet.open) return;
       const atTop = scrollY <= Math.min(310,innerHeight*.5);
-      if (floating.hidden !== atTop) floating.hidden = atTop;
+      // Keep the article shortcuts off the links below the story.
+      const endTop = end.getBoundingClientRect().top;
+      const overLinks = endTop < innerHeight && footer.getBoundingClientRect().top > innerHeight-86;
+      const hidden = atTop || overLinks;
+      if (floating.hidden !== hidden) floating.hidden = hidden;
       if (floating.hidden) return;
       const reading = reader.getBoundingClientRect().bottom <= top.offsetHeight+16 &&
-        end.getBoundingClientRect().top > innerHeight-70;
+        endTop > innerHeight-70;
       if (menu.hidden === reading) menu.hidden = !reading;
       const label = current ? current.querySelector("b").textContent+" / "+count : "";
       if (position.textContent !== label) position.textContent = label;
@@ -562,7 +556,6 @@ SOFTWARE.
     wide.addEventListener("change", arrange);
     arrange();
   }
-  const wide = matchMedia("(min-width:992px)");
   installReadingTools();
 
   for (const a of document.querySelectorAll(".toc-jump")) {
@@ -580,7 +573,7 @@ SOFTWARE.
   // The old TOC plugin counts all headings in the document. Its fallback can
   // duplicate a real section anchor in the new sidebar or the mobile directory.
   window.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("#secondary .ez-toc-section,.mobile-reader .ez-toc-section,.section-index .ez-toc-section,#story-hero .ez-toc-section")
+    document.querySelectorAll("#secondary .ez-toc-section,.mobile-reader .ez-toc-section,#story-hero .ez-toc-section")
       .forEach(anchor => anchor.remove());
   }, {once:true});
 })();
