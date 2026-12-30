@@ -58,7 +58,6 @@ footer h2{text-transform:uppercase;font-size:21px}
  .monster-tools button[aria-controls=monster-nav],.monster-extra{display:flex}
  .monster-bar[data-show=monster-nav] #monster-nav{position:absolute;max-height:calc(100dvh - var(--mx-bar-height,72px) - 12px);overflow-y:auto;overscroll-behavior:contain;top:100%;left:0;right:0;background:var(--cream);color:var(--ink);box-shadow:0 12px 24px #19161318;padding:16px;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
  #monster-nav a{padding:11px 10px;font-size:15px}
- .writer{gap:24px;padding:40px 0 54px}
  .columns{padding:50px 0}
 }
 @media(max-width:680px){
@@ -71,13 +70,6 @@ footer h2{text-transform:uppercase;font-size:21px}
  .monster-tools button:first-child{order:1}
  .monster-tools button:last-child{order:2}
  .monster-tools a svg{display:none}
- .writer p{font-size:15px;line-height:1.85}
- .writer h2{font-size:25px}
- .portrait{width:62px}
- .about{font-size:14px}
- .writer{grid-template-columns:auto 1fr;gap:12px;padding:30px 0 38px}
- .about{grid-column:2;grid-row:1;justify-self:end}
- .writer p{grid-column:1/-1}
  .columns{grid-template-columns:1fr 1fr;padding:36px 0;gap:30px 14px}
  .columns section:first-child{grid-column:1/-1}
  footer h2{font-size:17px;margin-bottom:10px}
@@ -98,6 +90,23 @@ footer h2{text-transform:uppercase;font-size:21px}
 .monster-bar{min-height:var(--mx-bar-height,clamp(72px,5.7vw,80px))}
 #monster-nav{gap:min(2.6vw,38px)}
 .writer{border-top:1px solid var(--line)}
+/* The author and the slotted category cards share the reading width on mobile. */
+@media not all and (min-width:992px){
+ .writer{
+   --icon-slot:65px;grid-template-columns:var(--icon-slot) minmax(0,1fr);gap:0;
+   width:var(--reading);margin:0 auto 28px;padding:16px clamp(15px,5vw,23px) 18px;
+   border:0;border-radius:16px;background:#fff;color:#1b1916;font-family:var(--type)
+ }
+ .portrait{grid-area:1/1;place-self:start center;width:44px;height:44px}
+ /* Let the entire header, including the portrait, open the author page. */
+ .writer .about{
+   grid-area:1/1/2/-1;width:100%;justify-content:space-between;min-height:57px;
+   padding:0 0 12px calc(var(--icon-slot) + 11px);border-bottom:1px solid #eeeae2;
+   font:750 18px/1.4 var(--type);letter-spacing:-.015em
+ }
+ .writer .about path{transform-origin:center;transform:translateX(4px) rotate(-45deg)}
+ .writer p{grid-column:1/-1;max-width:none;margin-top:12px;color:#453f38;font-size:15px;line-height:1.75;letter-spacing:.02em}
+}
 @media(max-width:1120px){#monster-nav{gap:1.75vw}}
 @media(max-width:1010px){.frame{--size:92%}}
 @media(max-width:700px){.frame{--size:calc(100% - 32px)}.monster-bar{min-height:var(--mx-bar-height,64px)}}
