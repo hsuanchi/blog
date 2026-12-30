@@ -17,7 +17,7 @@ const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
 const description = '同一批訂單的商品都撿齊了，包貨時為什麼還要調整出貨順序？分享怎麼把同類商品排在一起包、善用出貨單的空白版位、統一標籤格式、自動加總撿貨數量，以及怎麼看全通路銷售與即時庫存。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T13:14:50+08:00';
+const modified = '2026-12-30T13:19:34+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
