@@ -1,6 +1,6 @@
 /* Homepage hero: the blog's name beside one day in a made-up shop. assets/js/home-hero.js draws the day on the
    canvas; everything to read, select or press is real HTML on top of it.
-   There are three fixed drawings that scale with the column: desktop 1268 x 528, tablet 760 x 624, phone 358 x 642.
+   There are three fixed drawings that scale with the column: desktop 1268 x 528, tablet 760 x 624, phone 358 x 660.
    --u is one unit of the drawing. The media queries are the same as in home-hero.js, so change them together.
    The colours of the first paint are set here, so the hero already looks right before the script runs. */
 #maxlist-home .mh-hero {
@@ -150,30 +150,32 @@
   #maxlist-home .mh-hero-note p { font-size: max(11px, calc(13 * var(--u))); }
 }
 
-/* Phone: a stack of cards. The name has a navy card of its own. */
+/* Phone: one white sheet with the name on top, the clock in the middle and the cards below. */
 @media (max-width: 700px) {
   #maxlist-home .mh-hero {
-    --field: #1e3d5e;
-    --name: #fff6e8;
-    --soft: #d7dee6;
-    aspect-ratio: 358 / 642;
-    border-radius: 0;
-    background: none;
+    --soft: #5b5047;
+    aspect-ratio: 358 / 660;
+    border-radius: 5.3073% / 2.8788%;
+    background: var(--paper);
   }
-  #maxlist-home .mh-hero > * { --u: calc(var(--column) / 358); }
+  /* small phones: the button keeps its 44 px and grows upwards, away from the clock */
+  #maxlist-home .mh-hero > * { --u: calc(var(--column) / 358); --button: max(44px, calc(46 * var(--u))); }
   /* the empty cards, until the script has drawn the first picture */
-  #maxlist-home .mh-hero:not([data-drawn]) canvas { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358 642' preserveAspectRatio='none'><g fill='%23fffdf8' stroke='%23e4e1da'><rect x='.5' y='200.5' width='357' height='261' rx='19'/><rect x='184.5' y='562.5' width='173' height='79' rx='19'/></g><rect y='472' width='358' height='80' rx='19' fill='%23e8603c'/><rect y='562' width='174' height='80' rx='19' fill='%23dde7ef'/></svg>") 0 0 / 100% 100%; }
-  #maxlist-home .mh-hero-name {
-    width: 100%;
-    height: calc(190 * var(--u));
-    border-radius: calc(19 * var(--u));
-    background: var(--field);
-  }
-  #maxlist-home .mh-hero h1 { left: calc(22 * var(--u)); top: calc(20 * var(--u)); font-size: calc(66.6 * var(--u)); line-height: 1; }
+  #maxlist-home .mh-hero:not([data-drawn]) canvas { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358 660' preserveAspectRatio='none'><g fill='none' stroke='%23e4e1da'><rect x='.5' y='.5' width='357' height='659' rx='18.5'/><rect x='184.5' y='480.5' width='163' height='79' rx='18.5'/></g><rect x='10' y='480' width='164' height='80' rx='19' fill='%23fcd9c8'/><rect x='10' y='570' width='338' height='80' rx='19' fill='%23e8603c'/></svg>") 0 0 / 100% 100%; }
+  #maxlist-home .mh-hero-name { width: 100%; }
+  #maxlist-home .mh-hero h1 { left: calc(22 * var(--u)); top: calc(24 * var(--u)); font-size: calc(66.6 * var(--u)); line-height: 1; }
   #maxlist-home .mh-hero h1 b { display: inline; margin-left: .02em; line-height: 1; }
-  #maxlist-home .mh-hero-tagline { left: calc(23 * var(--u)); top: auto; bottom: calc(76 * var(--u)); font-size: max(13.5px, calc(15.5 * var(--u))); }
-  #maxlist-home .mh-hero-cta { left: calc(20 * var(--u)); top: auto; bottom: calc(17 * var(--u)); height: max(44px, calc(46 * var(--u))); font-size: max(14px, calc(16 * var(--u))); }
-  #maxlist-home .mh-hero-note { left: max(170px, calc(200 * var(--u))); top: auto; bottom: calc(17 * var(--u)); gap: calc(9 * var(--u)); height: max(44px, calc(46 * var(--u))); }
+  #maxlist-home .mh-hero-tagline { left: calc(24 * var(--u)); top: calc(129 * var(--u) - var(--button) / 2); font-size: max(13.5px, calc(15.5 * var(--u))); }
+  #maxlist-home .mh-hero-cta {
+    left: calc(20 * var(--u));
+    top: calc(188 * var(--u) - var(--button));
+    height: var(--button);
+    background: var(--name);
+    color: var(--paper);
+    font-size: max(14px, calc(16 * var(--u)));
+  }
+  #maxlist-home .mh-hero-cta:hover { color: var(--paper); filter: brightness(1.5); }
+  #maxlist-home .mh-hero-note { left: max(170px, calc(200 * var(--u))); top: calc(188 * var(--u) - var(--button)); bottom: auto; gap: calc(9 * var(--u)); height: var(--button); }
   #maxlist-home .mh-hero-note p { font-size: max(10.5px, calc(12 * var(--u))); line-height: 1.55; }
   #maxlist-home .mh-hero-note br { display: inline; }
   #maxlist-home .mh-hero-note i { display: none; }

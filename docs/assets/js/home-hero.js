@@ -163,7 +163,6 @@
   const CREAM = '#fff6e8';
   const PAPER = '#fffdf8';
   const FIELD = '#f9e4bb';
-  const NAVY = '#1e3d5e';
   const ORANGE = '#e8603c';
   const LINE = '#e4e1da';
   const PRODUCTS = [ORANGE, '#2a211b', '#f2a27b', '#935250', '#cdb898'];
@@ -180,7 +179,7 @@
   const ORDERS = { ground: '#fffefa', border: LINE, rule: '#efebe2' };
   const RANKING = { ground: '#fffefa', border: LINE, label: '#6a5e50' };
   const REPORT_BUTTER = { ground: '#fdf4de', badge: INK, label: '#6a5334', track: '#ead6ab' };
-  const REPORT_NAVY = { ground: '#dde7ef', badge: NAVY, label: '#46596c', track: '#bccad7' };
+  const REPORT_PEACH = { ground: '#fcd9c8', badge: INK, label: '#6a4636', track: '#f0b99f' };
 
   // ---- Drawing tools. All sizes are units of the current drawing ----
 
@@ -502,7 +501,7 @@
     }
   };
 
-  // ---- The three drawings. Each has its own layouts and the hours at which one gives way to the next ----
+  // ---- The three drawings. Each has its own layouts, and at certain hours one gives way to the next ----
 
   const stage = (h, hours) => {
     let i = hours.length - 1;
@@ -510,58 +509,24 @@
     return [i, ((h - hours[i]) % 24 + 24) % 24 / 24 * DAY_LENGTH];
   };
 
-  // Phone: a stack of cards. The clock is one of them, and they trade places as the day goes on.
-  const stack = () => {
-    const W = 358, tall = 262, low = 80, gap = 10, top = 200, half = 174;
-    const second = top + low + gap;
-    const third = top + tall + low + gap * 2;
-    const hours = [5.5, 13, 19.4];
-    const layouts = [
-      { clock: [0, top, W, tall], revenue: [0, top + tall + gap, W, low], report: [0, third, half, low], orders: [half + gap, third, half, low] },
-      { orders: [0, top, half, low], report: [half + gap, top, half, low], clock: [0, second, W, tall], revenue: [0, third, W, low] },
-      { revenue: [0, top, W, low], clock: [0, second, W, tall], report: [0, third, half, low], orders: [half + gap, third, half, low] }
-    ];
-    const face = { cx: W / 2, cy: tall / 2, outer: W / 2 - 1, inner: (W / 2 - 1) * .38, rings: 12 };
-    return {
-      size: [W, 642], pad: 16, radius: 19, phone: true, report: REPORT_NAVY, still: 14.6,
-      frame(t) {
-        const [i, since] = stage(split(t)[1], hours);
-        const places = {};
-        ['clock', 'revenue', 'report', 'orders'].forEach((name, k) => {
-          const from = layouts[(i + layouts.length - 1) % layouts.length][name];
-          const p = spring(since - (k + 1) * .035, .96, 9);
-          places[name] = from.map((v, j) => lerp(v, layouts[i][name][j], p));
-        });
-        tile(places.clock, ON_PAPER, (w, h) => { clock(face, ON_PAPER, t, [0, 0, w, h]); clockFace(face, ON_PAPER, t); });
-        for (const name of ['revenue', 'report', 'orders']) card(name, places[name], t);
-        const [x, y, w, h] = places.clock;
-        send(places, { cx: x + face.cx, cy: y + face.cy, outer: face.outer }, [x, y, x + w, y + h], t);
-      }
-    };
-  };
-
-  // Desktop and tablet: the clock stands across the edge of the coloured field, and the cards at its quiet side
-  // leave by the nearest edge of the picture and come back in a new order.
-  const spread = ({ size: [W, H], edge, face, layouts, down, bend }) => {
+  // The clock stands on the sheet, and four times a day the cards beside it change places. `move` says where a card is
+  // `since` seconds after such a change, or null while it is away. On a desktop and a tablet the sheet has two colours:
+  // up to `edge` it is the butter yellow field.
+  const spread = ({ size: [W, H], face, layouts, move, bend, edge = 0, margin = 8, pad = 24, radius = 24, phone = false, report = REPORT_BUTTER }) => {
     const hours = [4.5, 10.5, 16.5, 22.5];
     const place = (name, k, i, since) => {
       const from = layouts[(i + 3) % 4][name];
       const to = layouts[i][name];
+      if (!from && !to) return null;
       if (from && to && from.every((v, j) => v === to[j])) return to;
-      const away = ([x, y, w, h], part) => (down ? [x, y + part * (h + 40), w, h] : [x + part * (w + 40), y, w, h]);
-      const start = k * .13;
-      if (since < .34 + start) {
-        const p = clamp((since - start) / .36);
-        return from && p < 1 ? away(from, p * p * p) : null;
-      }
-      return to ? away(to, 1 - spring(since - .34 - start, .86, 10)) : null;
+      return move(from, to, since, k);
     };
     return {
-      size: [W, H], pad: 24, radius: 24, phone: false, report: REPORT_BUTTER, still: 20.6,
+      size: [W, H], pad, radius, phone, report, still: 20.6,
       frame(t) {
         const [i, since] = stage(split(t)[1], hours);
         const settled = {};
-        const field = (draw) => within(0, 0, edge, H, draw);
+        const field = (draw) => { if (edge) within(0, 0, edge, H, draw); };
         tile([0, 0, W, H], ON_PAPER, () => {
           clock(face, ON_PAPER, t, [edge, 0, W, H]);
           clockFace(face, ON_PAPER, t);
@@ -571,10 +536,10 @@
             if (!at) return;
             if (layouts[i][name] && since > 1.1) settled[name] = at;
             // a clear margin keeps the dots away from the card
-            const margin = () => { box(at[0] - 8, at[1] - 8, at[2] + 16, at[3] + 16, radius + 8); g.fill(); };
+            const clear = () => { box(at[0] - margin, at[1] - margin, at[2] + margin * 2, at[3] + margin * 2, radius + margin); g.fill(); };
             g.fillStyle = PAPER;
-            margin();
-            if (at[0] < edge) field(() => { g.fillStyle = FIELD; margin(); });
+            clear();
+            if (at[0] < edge) field(() => { g.fillStyle = FIELD; clear(); });
             card(name, at, t);
           });
         }, edge);
@@ -584,10 +549,20 @@
       }
     };
   };
+  // one card after the other goes away, and comes back to its new place from there
+  const inTurn = (away) => (from, to, since, k) => {
+    const start = k * .13;
+    if (since < .34 + start) {
+      const p = clamp((since - start) / .36);
+      return from && p < 1 ? away(from, p * p * p) : null;
+    }
+    return to ? away(to, 1 - spring(since - .34 - start, .86, 10)) : null;
+  };
   const desktop = () => {
     const x = 1022, w = 230, tall = 190, low = 92, a = 16, gap = 12;
     return spread({
       size: [1268, 528], edge: 640, face: { cx: 802, cy: 264, outer: 302, inner: 92, rings: 15 },
+      move: inTurn(([left, top, width, height], part) => [left + part * (width + 40), top, width, height]),
       layouts: [
         { report: [x, a, w, low], revenue: [x, a + low + gap, w, tall], orders: [x, a + low + tall + gap * 2, w, tall] },
         { revenue: [x, a, w, tall], report: [x, a + tall + gap, w, low], ranking: [x, a + low + tall + gap * 2, w, tall] },
@@ -599,7 +574,8 @@
   const tablet = () => {
     const y = 417, w = 234, h = 190, [a, b, c] = [17, 263, 509].map((x) => [x, y, w, h]);
     return spread({
-      size: [760, 624], edge: 503, face: { cx: 592, cy: 206, outer: 222, inner: 70, rings: 11 }, down: true,
+      size: [760, 624], edge: 503, face: { cx: 592, cy: 206, outer: 222, inner: 70, rings: 11 },
+      move: inTurn(([left, top, width, height], part) => [left, top + part * (height + 40), width, height]),
       // these ways keep clear of the name and the buttons: orders drop down first, the report passes under the note
       bend: { orders: ([x0], [, y1]) => [x0, y1 - 40], report: ([x0, y0], [x1, y1]) => [(x0 + x1) / 2, (y0 + y1) / 2 - 6] },
       layouts: [
@@ -611,9 +587,31 @@
     });
   };
 
+  const phoneSheet = () => {
+    const W = 358, H = 660, x = 10, h = 80, wide = W - 20, half = 164, right = x + half + 10;
+    const lower = H - 10 - h;
+    const upper = lower - 10 - h;
+    const aside = ([left, top, width, height], part) => [left + (left === x ? -1 : 1) * part * right, top, width, height];
+    return spread({
+      size: [W, H], face: { cx: W / 2, cy: 334.5, outer: 138, inner: 58, rings: 9 }, margin: 0,
+      pad: 16, radius: 19, phone: true, report: REPORT_PEACH,
+      // the two half cards make way to the sides, the wide one changes rows, and they return to where it was
+      move: (from, to, since) => {
+        if (to[2] === wide) return [x, from[1] + (to[1] - from[1]) * spring(since - .28, .9, 10), wide, h];
+        return since < .56 ? aside(from, Math.pow(clamp(since / .34), 3)) : aside(to, 1 - spring(since - .56, .86, 10));
+      },
+      layouts: [
+        { report: [x, upper, half, h], orders: [right, upper, half, h], revenue: [x, lower, wide, h] },
+        { revenue: [x, upper, wide, h], orders: [x, lower, half, h], report: [right, lower, half, h] },
+        { orders: [x, upper, half, h], report: [right, upper, half, h], revenue: [x, lower, wide, h] },
+        { revenue: [x, upper, wide, h], report: [x, lower, half, h], orders: [right, lower, half, h] }
+      ]
+    });
+  };
+
   // ---- Running it ----
 
-  const DRAWINGS = { phone: stack(), tablet: tablet(), desktop: desktop() };
+  const DRAWINGS = { phone: phoneSheet(), tablet: tablet(), desktop: desktop() };
   const at = (hour) => (DAYS + 3 + hour / 24) * DAY_LENGTH;
   const button = root.querySelector('.mh-hero-pause');
   let drawing = null;
