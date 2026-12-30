@@ -357,7 +357,7 @@ html:has(>body.monster-story){
   body.monster-story #page .mobile-reader .preferred-source img{width:17px;height:17px;margin:0;flex:none}
   body.monster-story .mobile-reader .preferred-source:hover{background:#f8f7f4;border-color:#c8c1b7}
   /* Chapter sheet and reading controls */
-  body.monster-story .mobile-reader .m-opener{background:transparent;padding:12px 19px;gap:10px}
+  body.monster-story .mobile-reader .m-opener{background:white;padding:12px 19px;border-radius:17px;gap:10px}
   body.monster-story dialog.m-sheet{position:fixed;inset:auto 0 0;width:min(100%,520px);max-width:100%;height:auto;max-height:88vh;max-height:88dvh;background:#fffdfa;padding:0 20px;margin:0 auto;border:none;border-radius:22px 22px 0 0;box-shadow:0 -8px 50px #23170822;overscroll-behavior:contain}
   body.monster-story dialog.m-sheet[open]{display:flex;flex-direction:column;overflow:hidden}
   dialog.m-sheet::backdrop{background:rgba(21,17,11,.37)}
