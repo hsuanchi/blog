@@ -5,217 +5,217 @@
     <link>https://www.maxlist.xyz/</link>
     <description>行銷、數據分析、與 Python</description>
     <language>zh-TW</language>
-    <lastBuildDate>Sat, 19 Dec 2026 06:10:04 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:57:43 GMT</lastBuildDate>
     <atom:link href="https://www.maxlist.xyz/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Python 數據分析 彙整 - Max行銷誌</title>
       <link>https://www.maxlist.xyz/category/analytics/</link>
       <guid isPermaLink="true">https://www.maxlist.xyz/category/analytics/</guid>
-      <pubDate>Sat, 19 Dec 2026 06:06:52 GMT</pubDate>
-      <description>Python 數據分析｜【電商數據分析】讀懂顧客的購買習慣，用兩張圖找出加購與回購的機會、【電商小細節】頁面優化經驗談：細節決定成敗</description>
+      <pubDate>Wed, 30 Dec 2026 01:52:02 GMT</pubDate>
+      <description>Python 數據分析｜【電商小細節】最近我怎麼優化倉庫作業？、【電商數據分析】讀懂顧客的購買習慣，用兩張圖找出加購與回購的機會</description>
     </item>
     <item>
       <title>All posts 彙整 - Max行銷誌</title>
       <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/</link>
       <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/</guid>
-      <pubDate>Sat, 19 Dec 2026 06:06:52 GMT</pubDate>
-      <description>Max行銷誌全部 184 篇文章，涵蓋行銷、數據分析、Python、資料工程、咖啡地圖、NetSuite 與瀏覽器工具教學。</description>
+      <pubDate>Wed, 30 Dec 2026 01:52:02 GMT</pubDate>
+      <description>Max行銷誌全部 187 篇文章，涵蓋行銷、數據分析、Python、資料工程、咖啡地圖、NetSuite 與瀏覽器工具教學。</description>
     </item>
     <item>
-      <title>【電商數據分析】讀懂顧客的購買習慣，用兩張圖找出加購與回購的機會</title>
-      <link>https://www.maxlist.xyz/post/market-basket-analysis/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/market-basket-analysis/</guid>
-      <pubDate>Fri, 18 Dec 2026 03:16:00 GMT</pubDate>
-      <description>從一家咖啡店的 3,295 筆模擬訂單，看哪些商品一起買、顧客下次買什麼。透過商品關聯網絡圖、購買路徑桑基圖和支持度、信賴度、提升度圖解，找出加購與回購的機會。</description>
+      <title>【電商小細節】最近我怎麼優化倉庫作業？</title>
+      <link>https://www.maxlist.xyz/post/warehouse-operations/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/post/warehouse-operations/</guid>
+      <pubDate>Wed, 30 Dec 2026 01:52:02 GMT</pubDate>
+      <description>濾紙只單賣了 1 包，倉庫為什麼要撿 4 包？分享我最近怎麼整理各通路的撿貨單、用出貨單做個人化溝通、統一寄件標籤格式，再從庫存和銷售報表看組合商品。</description>
     </item>
     <item>
-      <title>數據自動化 彙整 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/category/%E6%95%B8%E6%93%9A%E8%87%AA%E5%8B%95%E5%8C%96/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%95%B8%E6%93%9A%E8%87%AA%E5%8B%95%E5%8C%96/</guid>
-      <pubDate>Sat, 21 Nov 2026 05:36:02 GMT</pubDate>
-      <description>數據自動化教學，包含 Claude 串接 SHOPLINE MCP、查詢電商訂單與庫存，以及定時擷取行銷數據。</description>
-    </item>
-    <item>
-      <title>【Claude 教學】串接 SHOPLINE MCP：從權限設定到查詢訂單</title>
-      <link>https://www.maxlist.xyz/post/claude-shopline-mcp/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/claude-shopline-mcp/</guid>
-      <pubDate>Fri, 20 Nov 2026 16:00:00 GMT</pubDate>
-      <description>用 Claude 串接 SHOPLINE MCP，從 OpenAPI 資格、管理員 MCP 權限、遠端連接器網址與 OAuth 設定，到商店授權、訂單及庫存查詢，附操作示意圖、指令範例與常見問題。</description>
-    </item>
-    <item>
-      <title>Python 數據分析 彙整 - 第 2 頁，總計 3 頁 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/category/analytics/page/2/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/category/analytics/page/2/</guid>
-      <pubDate>Sun, 08 Nov 2026 16:10:50 GMT</pubDate>
-      <description>Python 數據分析｜從部落格學數據分析：用四張圖表，理解 Blog 成效、【數據分析】名詞解釋 GA 購物階段</description>
-    </item>
-    <item>
-      <title>Data Studio 教學 彙整 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/category/looker-studio-%E6%95%99%E5%AD%B8/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/category/looker-studio-%E6%95%99%E5%AD%B8/</guid>
-      <pubDate>Sun, 08 Nov 2026 16:10:50 GMT</pubDate>
-      <description>Data Studio 教學｜【Data Studio 教學】JOIN 和聯集（UNION）怎麼選？、[Data Studio 教學] Search Console 網站曝光/網址曝光 如何選擇？</description>
-    </item>
-    <item>
-      <title>Data Studio 教學 彙整 - 第 2 頁，總計 2 頁 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/category/looker-studio-%E6%95%99%E5%AD%B8/page/2/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/category/looker-studio-%E6%95%99%E5%AD%B8/page/2/</guid>
-      <pubDate>Sun, 08 Nov 2026 16:10:50 GMT</pubDate>
-      <description>Data Studio 教學｜[Data Studio 教學] 進階入門的四個基礎概念、從部落格學數據分析：用四張圖表，理解 Blog 成效</description>
-    </item>
-    <item>
-      <title>All posts 彙整 - 第 17 頁，總計 20 頁 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/17/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/17/</guid>
-      <pubDate>Sun, 08 Nov 2026 16:10:50 GMT</pubDate>
-      <description>All posts｜[數據分析] 如何利用 Google 商家進行分析和優化、[Django教學] 取得Django網頁資料並運行Python腳本</description>
-    </item>
-    <item>
-      <title>【Data Studio 教學】JOIN 和聯集（UNION）怎麼選？</title>
-      <link>https://www.maxlist.xyz/post/data-studio-union/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/data-studio-union/</guid>
-      <pubDate>Fri, 06 Nov 2026 16:00:00 GMT</pubDate>
-      <description>用可點選的範例認識 Data Studio 的六種合併方式，搞懂 JOIN 和聯集（UNION）的差別，再跟著實際畫面完成一份報表。</description>
-    </item>
-    <item>
-      <title>Chrome 擴充套件匯入教學：ZIP 解壓縮、開發人員模式與手動安裝</title>
-      <link>https://www.maxlist.xyz/post/chrome-extension-import/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/chrome-extension-import/</guid>
-      <pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate>
-      <description>從 ZIP 解壓縮、確認 manifest.json，到開啟開發人員模式、載入未封裝項目與允許使用者指令碼，帶你完成 Chrome 擴充套件手動匯入，附操作介面示意與常見問題 QA。</description>
-    </item>
-    <item>
-      <title>【NetSuite 教學 02】切換介面語言：繁體中文與英文設定</title>
-      <link>https://www.maxlist.xyz/post/netsuite-language-settings/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/netsuite-language-settings/</guid>
-      <pubDate>Thu, 15 Oct 2026 08:25:00 GMT</pubDate>
-      <description>從設定偏好切換 NetSuite 繁體中文與英文介面，附中英文路徑、操作示意圖、多語言功能檢查，以及介面與說明中心語言的差別。</description>
-    </item>
-    <item>
-      <title>【NetSuite 教學 01】報表權限設定：搞懂「對象」與「存取」</title>
-      <link>https://www.maxlist.xyz/post/netsuite-report-permissions/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/netsuite-report-permissions/</guid>
-      <pubDate>Thu, 15 Oct 2026 06:00:00 GMT</pubDate>
-      <description>NetSuite 自訂報表怎麼分享？用圖解與五個步驟，分清楚「對象」與「存取」的差別，學會依角色、部門、員工或群組設定報表權限。</description>
+      <title>Swift 教學 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/swift/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/swift/</guid>
+      <pubDate>Sat, 26 Dec 2026 07:09:53 GMT</pubDate>
+      <description>Swift 教學｜Let’s Learn Swift 彼得潘的奇幻之旅、[Swift 教學] Swift 訂飲料App (附程式碼)</description>
     </item>
     <item>
       <title>咖啡地圖 - Max行銷誌</title>
       <link>https://www.maxlist.xyz/category/%E5%92%96%E5%95%A1%E5%9C%B0%E5%9C%96/</link>
       <guid isPermaLink="true">https://www.maxlist.xyz/category/%E5%92%96%E5%95%A1%E5%9C%B0%E5%9C%96/</guid>
-      <pubDate>Mon, 20 Jul 2026 03:13:20 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 07:09:53 GMT</pubDate>
       <description>Max行銷誌的咖啡地圖與 Google Maps 評論分析文章。</description>
     </item>
     <item>
-      <title>曼谷 Thong Lor 20 家咖啡廳地圖：親測與 4,731 則評價分析</title>
-      <link>https://www.maxlist.xyz/post/bts-thong-lor-station-cafes/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/bts-thong-lor-station-cafes/</guid>
-      <pubDate>Mon, 20 Jul 2026 03:13:20 GMT</pubDate>
-      <description>分析 4,731 則 Google Maps 公開評論，從咖啡信號、星等、語系與負評精選 BTS Thong Lor Station 周邊 20 間咖啡店。</description>
+      <title>All posts 彙整 - 第 15 頁，總計 20 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/15/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/15/</guid>
+      <pubDate>Sat, 26 Dec 2026 07:09:53 GMT</pubDate>
+      <description>All posts｜[Swift 教學] Swift Firebase資料庫串接、[Swift 教學] iOS APP如何串接API</description>
     </item>
     <item>
-      <title>宮古島 15 家咖啡廳地圖：親測與 3,091 則評價分析</title>
-      <link>https://www.maxlist.xyz/post/miyako-cafes/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/miyako-cafes/</guid>
-      <pubDate>Sat, 04 Apr 2026 14:10:10 GMT</pubDate>
-      <description>分析 3,091 則 Google Maps 公開評論，從咖啡信號、星等、口碑與負評精選宮古島 15 間咖啡店，附完整評論、地圖與店家資訊。</description>
+      <title>All posts 彙整 - 第 18 頁，總計 20 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/18/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/18/</guid>
+      <pubDate>Sat, 26 Dec 2026 07:09:53 GMT</pubDate>
+      <description>All posts｜[工作誌] 在urAD優愛德工作的日子、[學習筆記] 初識HTML+CSS入門教學</description>
     </item>
     <item>
-      <title>[Data Studio 教學] Search Console 網站曝光/網址曝光 如何選擇？ - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/looker-studio-gsc-data-source/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/looker-studio-gsc-data-source/</guid>
-      <pubDate>Sun, 08 Mar 2026 05:15:01 GMT</pubDate>
-      <description>當你在 Data Studio 串接 Google Search Console 時，會發現系統提供兩種不同的資料來源： 1. 什麼是「網站曝光 (Site Impression)」 定義 網站曝光（Site Impression）是以 整個網站為單位統計搜尋結果中的曝光與點擊數據。當使用者在搜尋引擎輸入關鍵字時…</description>
-    </item>
-    <item>
-      <title>Google Tag Manager 教學 彙整 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/category/gtm%E5%9F%8B%E8%A8%AD/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/category/gtm%E5%9F%8B%E8%A8%AD/</guid>
-      <pubDate>Sat, 13 Dec 2025 05:45:23 GMT</pubDate>
-      <description>Google Tag Manager 教學｜GTM 追蹤學： 入門完全指南、【GTM 追蹤學】什麼是 dataLayer? 最詳細解說</description>
-    </item>
-    <item>
-      <title>AI 流量怎麼追蹤？用 GA4 + Looker 建立 AI 流量分析儀表板 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/looker-ai-traffic/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/looker-ai-traffic/</guid>
-      <pubDate>Sat, 13 Dec 2025 03:59:27 GMT</pubDate>
-      <description>AI 已經開始帶來網站流量，但在 GA4 裡往往無法直接看出來。若想知道 AI 帶來多少流量、進到哪些頁面，以及使用者是否真的閱讀內容，就必須把 AI 流量獨立分析。這篇文章會用 GA4 與 Looker，帶你建立一套可實際追蹤 AI 流量的分析儀表板。 這篇文章會帶你做到什麼？ 第一張 Dashboard 會幫助你…</description>
-    </item>
-    <item>
-      <title>[超完整表格] Data Studio、Tableau 與 Power BI 比較：導入前的四個考慮要素 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/lookerstudio-vs-tableau-vs-powerbi/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/lookerstudio-vs-tableau-vs-powerbi/</guid>
-      <pubDate>Wed, 05 Nov 2025 03:11:40 GMT</pubDate>
-      <description>本篇整理了台灣最常被使用的三個 BI 工具：Data Studio、Tableau 與 Power BI，我們在導入視覺化工具前，需要考量的四大關鍵要素 (資料 / 費用 / 安全 /系統)： 以下表格是我整理的 Data Studio vs Tableau vs Power BI 比較表格： 比較面向 Lo…</description>
-    </item>
-    <item>
-      <title>一文搞懂 Kobo 電子書格式：EPUB、Kepub、版本差異與閱讀體驗 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/kobo-epub-vs-kepub/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/kobo-epub-vs-kepub/</guid>
-      <pubDate>Sun, 02 Nov 2025 13:43:21 GMT</pubDate>
-      <description>對許多剛開始閱讀電子書的人來說，「格式」是一個常被忽略但非常關鍵的主題。不同平台（如 Kindle、Kobo、Google Play Books）使用的格式不盡相同，也影響到書籍是否能跨裝置閱讀。 當你在 Kobo 官方商店購買電子書後，系統會依出版社與授權方式提供不同的檔案格式。 可以進入書籍商品頁下拉，底部會出現…</description>
+      <title>Crypto 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/cryoto/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/cryoto/</guid>
+      <pubDate>Sat, 26 Dec 2026 06:45:55 GMT</pubDate>
+      <description>Crypto｜[零基礎上手] Discord 自動參加抽獎機器人(雲端穩定版)、How to use Tornado transfer Crypto?</description>
     </item>
     <item>
       <title>n8n 彙整 - Max行銷誌</title>
       <link>https://www.maxlist.xyz/category/n8n/</link>
       <guid isPermaLink="true">https://www.maxlist.xyz/category/n8n/</guid>
-      <pubDate>Wed, 29 Oct 2025 09:26:36 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 06:45:55 GMT</pubDate>
       <description>n8n｜n8n 圖文教學：3 分鐘重新設定帳號密碼 (Zeabur 介面)、n8n 圖文教學： 一鍵更新升級 n8n 版本，超容易！</description>
     </item>
     <item>
-      <title>n8n 圖文教學：3 分鐘重新設定帳號密碼 (Zeabur 介面) - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/n8n-password-reset/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/n8n-password-reset/</guid>
-      <pubDate>Wed, 29 Oct 2025 07:45:05 GMT</pubDate>
-      <description>本篇教學將帶你快速重新設定 n8n 帳號密碼！將帶大家在 Zeabur 介面上輸入指令，讓使用者重設密碼，這個流程絕對不會導致 workflow 和資料遺失，單純是重設密碼而已，請放心使用。終於不用再怕忘記密碼了🥹 Step 1: 開啟 Zeabur 指令終端機 首先，登入 Zeabur 的管理後台，在左側專案列表…</description>
+      <title>All posts 彙整 - 第 6 頁，總計 20 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/6/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/6/</guid>
+      <pubDate>Sat, 26 Dec 2026 06:45:55 GMT</pubDate>
+      <description>All posts｜How to use Tornado transfer Crypto?、How to trade Crypto/NFTS with Sudoswap?</description>
     </item>
     <item>
-      <title>【圖文教學】如何授權 Merchant Center 超級用戶權限 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/google-merchant-center-superuser/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/google-merchant-center-superuser/</guid>
-      <pubDate>Tue, 29 Jul 2025 08:44:43 GMT</pubDate>
-      <description>最近遇到需要分享 Google Merchant Center 超級用戶權限的問題，花了很多時間研究，也和 GPT 聊很久，但 GMC 介面上把權限分享藏得很深，實在太難找了 🤣 所以寫了這篇，分享給目前也在卡關的你，希望有幫助！ Step 1 設定 &gt; 用戶訪問權限 首先，進入 Google Merchant C…</description>
+      <title>數據自動化 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/%E6%95%B8%E6%93%9A%E8%87%AA%E5%8B%95%E5%8C%96/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%95%B8%E6%93%9A%E8%87%AA%E5%8B%95%E5%8C%96/</guid>
+      <pubDate>Sat, 26 Dec 2026 06:45:55 GMT</pubDate>
+      <description>數據自動化教學，包含 Claude 串接 SHOPLINE MCP、查詢電商訂單與庫存，以及定時擷取行銷數據。</description>
     </item>
     <item>
-      <title>零成本，每天定時撈取 Meta 廣告數據 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/auto-fetch-meta-ads/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/auto-fetch-meta-ads/</guid>
-      <pubDate>Thu, 03 Jul 2025 05:05:29 GMT</pubDate>
-      <description>本篇會帶大家撈取 Meta 廣告數據，設定完成後每天會自動抓取數據，並存在 Google Sheet 中！我們使用的是 Google Sheet 內建的 App Script，完全不需要付任何的費用，而且只需要一次設定，之後每天都可以輕鬆看廣告數據報表囉！ 一、取得 Meta 廣告數據權限 步驟 1：前往 Meta…</description>
+      <title>Git 教學 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/git-%E6%95%99%E5%AD%B8/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/git-%E6%95%99%E5%AD%B8/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Git 教學｜【Git 教學】Git 學習路線指南、【Git教學】手把手 Github SSH 連線設定教學 (Windows/Mac)</description>
+    </item>
+    <item>
+      <title>Git 教學 彙整 - 第 2 頁，總計 2 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/git-%E6%95%99%E5%AD%B8/page/2/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/git-%E6%95%99%E5%AD%B8/page/2/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Git 教學｜[Git教學] 寫給 Git 初學者的入門 4 步驟</description>
     </item>
     <item>
       <title>Python 基礎教學 彙整 - Max行銷誌</title>
       <link>https://www.maxlist.xyz/category/python-base/</link>
       <guid isPermaLink="true">https://www.maxlist.xyz/category/python-base/</guid>
-      <pubDate>Tue, 27 May 2025 02:16:33 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
       <description>Python 基礎教學｜FastAPI Contributor 繁體中文翻譯計畫、資料庫最常見的欄位：UUID</description>
     </item>
     <item>
-      <title>n8n 圖文教學： 一鍵更新升級 n8n 版本，超容易！ - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/n8n-update-version/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/n8n-update-version/</guid>
-      <pubDate>Fri, 23 May 2025 03:34:37 GMT</pubDate>
-      <description>在建立自己的 n8n 自動化流程時，總是會看到小提醒你需要更新 n8n 版本囉！別擔心，本篇教學會帶著你一鍵快速的升級 n8n 的版本，如果你還沒有部署 n8n 在主機上的話，可以參考之前這篇 「n8n 圖文教學： 3 分鐘安裝部署n8n」！ 如何升級 n8n 版本 更新 n8n 的版本方式主要有兩種，取決於你當初是…</description>
+      <title>Python 基礎教學 彙整 - 第 2 頁，總計 4 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-base/page/2/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-base/page/2/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python 基礎教學｜[Python 教學] dataclass 是什麼? (python 3.7+)、[零基礎上手] Discord 自動發言機器人</description>
     </item>
     <item>
-      <title>n8n 圖文教學： 3 分鐘安裝部署 n8n，完成第一個新手任務！ - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/n8n-deployment/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/n8n-deployment/</guid>
-      <pubDate>Mon, 12 May 2025 06:23:39 GMT</pubDate>
-      <description>本篇教學將帶你快速安裝 n8n：將帶大家使用 Zeabur 部署自己的 n8n，過程中不需要自己架設伺服器，也不用處理繁瑣的網路設定與憑證 SSL 安裝。只要幾個按鍵簡單步驟，你就能在 3 分鐘內啟動 n8n，自由串接各種服務、開始你的工作流程自動化。 選擇架設 n8n 的方式 要使用 n8n，首先你得決定把它「架在…</description>
+      <title>Python 基礎教學 彙整 - 第 3 頁，總計 4 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-base/page/3/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-base/page/3/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python 基礎教學｜【Python教學】淺談 Multi-processing pool 使用方法、【Python教學】淺談 GIL &amp; Thread-safe &amp; Atomic operation</description>
     </item>
     <item>
-      <title>All posts 彙整 - 第 2 頁，總計 20 頁 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/2/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/2/</guid>
-      <pubDate>Thu, 05 Sep 2024 12:09:26 GMT</pubDate>
-      <description>All posts｜【電商小細節】頁面優化經驗談：細節決定成敗、FastAPI Contributor 繁體中文翻譯計畫</description>
+      <title>Python 基礎教學 彙整 - 第 4 頁，總計 4 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-base/page/4/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-base/page/4/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python 基礎教學｜【學習筆記】 Python 如何寫logging教學+yaml配置、[Python教學] 寫給新手的Python入門操作</description>
     </item>
     <item>
-      <title>【電商小細節】頁面優化經驗談：細節決定成敗 - Max行銷誌</title>
-      <link>https://www.maxlist.xyz/post/page-optimize/</link>
-      <guid isPermaLink="true">https://www.maxlist.xyz/post/page-optimize/</guid>
-      <pubDate>Mon, 05 Aug 2024 09:54:23 GMT</pubDate>
-      <description>▍不斷奔跑：更多實驗，更快成長 Airbnb、Amazon、Booking.com、Netflix 和 Uber 等都有著實驗文化精神。這種快速且持續的實驗和迭代，使產品能夠精確地滿足用戶需求並迅速應對市場變化。 Amazon 每年進行約 12,000 次實驗，甚至允許賣家進行商品頁面的 A/B 測試；Booking…</description>
+      <title>Python 爬蟲教學 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-crawler/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-crawler/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python 爬蟲教學｜【爬蟲進階】Concurrency Programming、【實戰篇】 解析 Python 之父寫的 web crawler 異步爬蟲</description>
+    </item>
+    <item>
+      <title>Python 爬蟲教學 彙整 - 第 2 頁，總計 2 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-crawler/page/2/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-crawler/page/2/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python 爬蟲教學｜【爬蟲筆記】Python Selenium Webdriver異常問題集、【爬蟲筆記】如何在 GoogleComputeEngine 上運行 selenium 爬蟲</description>
+    </item>
+    <item>
+      <title>Python Django 教學 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-django/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-django/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python Django 教學｜[Django教學] 取得Django網頁資料並運行Python腳本、【Django教學】 如何在網頁上運行 python 腳本</description>
+    </item>
+    <item>
+      <title>Python Flask 教學 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-flask/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-flask/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python Flask 教學｜淺談 LINE-Bot 中的驗證機制 (HMAC &amp; Bearer Token)、[Flask 教學] LINE-Bot GCP 部署(Docker+Flask+Nginx)</description>
+    </item>
+    <item>
+      <title>Python Flask 教學 彙整 - 第 2 頁，總計 4 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-flask/page/2/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-flask/page/2/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python Flask 教學｜【Flask 教學】實作 Flask Blueprints 和淺談 Circular Imports、【Flask 教學】實作 Flask + GitHub Action CI/CD</description>
+    </item>
+    <item>
+      <title>Python Flask 教學 彙整 - 第 3 頁，總計 4 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-flask/page/3/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-flask/page/3/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python Flask 教學｜【Flask教學系列】實作 Flask CSRF Protection、【Flask教學系列】Flask 為甚麼需要 WSGI 與 Nginx</description>
+    </item>
+    <item>
+      <title>Python Flask 教學 彙整 - 第 4 頁，總計 4 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-flask/page/4/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-flask/page/4/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python Flask 教學｜[Flask教學] Flask-SQLAlchemy -ORM 多對多關聯篇 (四)、[Flask教學] Flask-SQLAlchemy 資料庫連線&amp;設定入門(一)</description>
+    </item>
+    <item>
+      <title>Python 機器學習 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-ml/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-ml/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python 機器學習｜文字模糊比對：SequenceMatcher、GridSearchCV 和 RandomizedSearchCV 的差異</description>
+    </item>
+    <item>
+      <title>Python 資料庫教學 彙整 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-sql/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-sql/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python 資料庫教學｜SQL Query 的一天過得好嗎 (上)？、[Python] Quick Start &amp; Cheatsheet for MongoDB</description>
+    </item>
+    <item>
+      <title>Python 資料庫教學 彙整 - 第 2 頁，總計 2 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/python-sql/page/2/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/python-sql/page/2/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>Python 資料庫教學｜[Flask教學] Flask-SQLAlchemy 資料庫操作-ORM篇(二)、[資料庫筆記] Python 串接 GoogleSheet 新增、讀取、更新和刪除</description>
+    </item>
+    <item>
+      <title>All posts 彙整 - 第 10 頁，總計 20 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/10/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/10/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>All posts｜淺談 Nginx 基本配置、負載均衡、緩存和反向代理、【Flask 教學】實作 GCP 部署 Flask + Nginx + uWSGI</description>
+    </item>
+    <item>
+      <title>All posts 彙整 - 第 11 頁，總計 20 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/11/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/11/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>All posts｜【Flask教學系列】Flask 為甚麼需要 WSGI 與 Nginx、【Git教學】 如何設定 Git 快捷鍵指令</description>
+    </item>
+    <item>
+      <title>All posts 彙整 - 第 12 頁，總計 20 頁 - Max行銷誌</title>
+      <link>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/12/</link>
+      <guid isPermaLink="true">https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/12/</guid>
+      <pubDate>Sat, 26 Dec 2026 04:48:51 GMT</pubDate>
+      <description>All posts｜【實戰篇】 解析 Python 之父寫的 web crawler 異步爬蟲、【Python教學】Async IO Design Patterns 範例程式</description>
     </item>
   </channel>
 </rss>

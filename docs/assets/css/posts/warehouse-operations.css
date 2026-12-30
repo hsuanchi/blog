@@ -1,0 +1,186 @@
+/* Article text follows the existing single-post template. */
+.wh-head .entry-title span { display:block }
+.wh-head .entry-title span:first-child { margin-left:-.5em }
+.wh-head .entry-title span:last-child { text-wrap:balance }
+.wh-story {
+  --ink:#253449; --mid:#637187; --blue:#174da5; --faint:#f7f9fb; --line:#dfe5ed;
+  --coral:#d65050; --rose:#fff4f1; --red:#853b33; --edge:#efb1aa;
+  color:#303744; line-height:1.92; overflow-wrap:break-word;
+}
+.wh-story > p strong, .wh-story h2, .wh-toc summary, .wh-ending strong {color:#14213d}
+.wh-story h2 { font-size:clamp(22px,2.1vw,28px); line-height:1.55; text-wrap:pretty; margin:1.9em 0 .75em; scroll-margin-top:105px }
+.wh-story [hidden] { display:none!important }
+.wh-story .wh-toc { margin:26px 0 32px; padding:16px 22px; font-size:16px; border:1px solid var(--line); border-radius:10px }
+.wh-toc summary { font-weight:600; cursor:pointer }
+.wh-toc ol { margin:10px 0 0; padding-left:1.5em }
+.wh-toc li+li { margin-top:4px }
+.wh-story .wh-toc a, .wh-story .wh-reading a { color:#254e84; text-decoration:none }
+.wh-story .wh-toc a:hover, .wh-story .wh-reading a:hover { text-decoration:underline; text-underline-offset:4px }
+.wh-story :is(button,summary,a):focus-visible { outline:2px solid #2466d2; outline-offset:3px }
+.wh-ending { border-top:1px solid var(--line); padding-top:1.6em; margin-top:2em }
+.wh-story .wh-reading { list-style:none; padding:0; margin:0; font-size:16px }
+.wh-reading li { padding:14px 0; border-bottom:1px solid #e8eef5 }
+
+.wh-story .wh-figure {
+  margin:26px 0 32px; color:var(--ink); letter-spacing:0; text-align:left;
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;
+  font-variant-numeric:tabular-nums; container:example / inline-size;
+}
+.wh-figure * { box-sizing:border-box }
+.wh-figure small, .wh-figure figcaption, .wh-note { color:var(--mid); font-size:13px; line-height:1.65 }
+.wh-figure figcaption { margin:12px auto 0; text-align:left; font-style:normal }
+.wh-figure small { display:block; font-weight:400 }
+.wh-label { display:flex; align-items:center; gap:8px; margin:0 0 10px; color:var(--mid); font-size:12px; font-weight:600; letter-spacing:.035em }
+.wh-label:before { content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--coral) }
+.wh-window { border:1px solid var(--line); border-radius:14px; background:white; box-shadow:0 8px 24px #00102e0a; overflow:hidden }
+.wh-bar { padding:14px 18px; display:flex; align-items:center; gap:14px; background:#eef2f7; border-bottom:1px solid var(--line); font-weight:600; font-size:14px }
+.wh-bar:before { content:""; flex:none; width:8px; height:8px; border-radius:100%; background:#b3bece; margin-right:26px; box-shadow:13px 0 #b3bece,26px 0 #b3bece }
+.wh-bar small { margin-left:auto; flex:none; font-size:12px }
+.wh-pad { padding:20px }
+.wh-figure .wh-mark { background:var(--rose); color:var(--red); box-shadow:inset 0 0 0 1px var(--edge) }
+.wh-switch { display:flex; gap:4px; align-items:center; flex-wrap:wrap }
+.wh-switch > b { font-size:13px; color:#526378; margin-right:4px }
+.wh-figure .wh-switch button {
+  display:inline-flex; align-items:center; justify-content:center; width:auto; min-height:38px;
+  padding:7px 12px; margin:0; font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;
+  border-radius:7px; border:1px solid transparent; background:var(--faint); letter-spacing:0;
+  color:#475973; cursor:pointer; box-shadow:none; text-transform:none; transition:background .14s;
+}
+.wh-figure .wh-switch button[aria-pressed=true] { color:var(--blue); background:#eaf2ff; font-weight:600; border-color:#bed5fb }
+.wh-figure .wh-switch button:hover { border-color:#8bb2f2 }
+
+/* Incoming lines and physical items, with a drawing of each product. */
+.wh-pick { display:grid; grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr); align-items:center; gap:18px; padding:24px }
+.wh-orders > div, .wh-take > div { display:flex; gap:12px; align-items:center }
+.wh-orders > div { padding:12px 0 }
+.wh-orders > div + div { border-top:1px solid #e8eef5 }
+.wh-orders span { background:#eaf2ff; color:var(--blue); border-radius:5px; font-size:13px; padding:2px 6px }
+.wh-orders b, .wh-take b { font-weight:500 }
+.wh-pick strong { margin-left:auto; white-space:nowrap }
+.wh-arrow,.wh-convert span { color:#547095; line-height:1; font-size:24px; font-weight:400 }
+.wh-take > div { padding:13px 16px; background:var(--faint); border-radius:9px }
+.wh-take > div + div { margin-top:10px }
+.wh-take svg { width:46px; height:44px; flex:none }
+.wh-take strong { font-size:21px; font-weight:650 }
+.wh-take .wh-mark small { color:var(--red) }
+
+/* One packing slip, three versions of the space below the item list. */
+.wh-slip { background:var(--faint); padding:20px 24px 24px }
+.wh-slip .wh-switch { justify-content:center; margin-bottom:16px; gap:8px }
+.wh-slip .wh-switch button { background:white; border-color:var(--line) }
+.wh-paper { background:white; width:100%; max-width:396px; margin:auto; padding:20px 24px; border:1px solid #d9e0ea; border-radius:3px; box-shadow:0 5px 12px #14213d0b }
+.wh-paper-head, .wh-orderline { display:flex; justify-content:space-between; align-items:center; font-size:14px }
+.wh-paper-head { padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid #cad3df; font-size:17px; letter-spacing:.08em }
+.wh-paper-head small { font-size:12px; letter-spacing:0 }
+.wh-message { border-radius:6px; margin-top:20px; padding:14px 16px; text-align:center; display:grid; gap:3px; align-content:center }
+.wh-message b { font-size:16px }
+.wh-message span { font-size:13px }
+
+/* Labels are purely illustrative, with decorative unscannable stripes. */
+.wh-print { display:flex; align-items:center; justify-content:space-evenly; text-align:center; gap:12px; padding:20px; background:var(--faint) }
+.wh-print b { font-size:14px }
+.wh-print small { font-size:13px }
+.wh-a4,.wh-printer { height:158px; margin:14px auto; position:relative }
+.wh-a4 { width:112px; padding:7px; background:white; border:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:8px; box-shadow:0 4px 9px #00234c12 }
+.wh-a4:before,.wh-a4:after { content:""; position:absolute; inset:50% 0 auto; border-top:1px dashed #d65050 }
+.wh-a4:after { inset:0 auto 0 50%; border-top:0; border-left:1px dashed #d65050 }
+.wh-print i { display:block; position:relative; text-align:left; font:600 12px/1.1 sans-serif; border:1px solid #b5c4d7; padding:4px; color:#556b88; border-radius:2px }
+.wh-print i:before,.wh-print i:after { content:""; position:absolute; left:10%; right:10% }
+.wh-print i:before { top:38%; height:2px; background:#ced8e5; box-shadow:0 5px #ced8e5,0 10px #ced8e5 }
+.wh-print i:after { bottom:8%; height:17%; background:repeating-linear-gradient(to right,#42597a 0 1px,transparent 1px 3px,#42597a 3px 6px,transparent 6px 8px,#42597a 8px 10px,transparent 10px 13px) }
+.wh-printer { width:148px }
+.wh-roll { position:absolute; inset:1px 25px auto; height:70px; background:#fff; border:1px solid #bfccde; border-radius:15px 15px 0 0 }
+.wh-unit { position:absolute; top:26px; width:100%; height:76px; border-radius:12px; background:linear-gradient(#cddff6 0 40%,#aac3e2 40%); border:1px solid #94afcf; box-shadow:0 5px 10px #22364c12 }
+.wh-unit:before { content:""; position:absolute; background:#305075; inset:39px 16px auto; height:11px; border-radius:5px }
+.wh-unit:after { content:""; position:absolute; top:12px; right:14px; height:7px; width:7px; background:#2466d2; border-radius:100% }
+.wh-output { position:absolute; inset:72px 36px 0; padding:5px; background:#fff; box-shadow:0 3px 8px #142c5214 }
+.wh-output i { height:100%; background:var(--rose); border:1px solid var(--edge); color:var(--red); font-size:14px }
+.wh-convert { font-size:13px; font-weight:600; color:var(--blue) }
+.wh-convert span { display:block; margin:4px auto 0 }
+
+/* Table cells are always visible, including on narrow phones. */
+.wh-figure table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; margin:16px 0 0; font-size:14px; font-family:inherit; line-height:1.45; border:1px solid var(--line); border-radius:8px; overflow:hidden }
+.wh-figure :is(th,td) { background:white; padding:14px 6px; text-align:center; vertical-align:middle; border:0; color:var(--ink); font-weight:500; letter-spacing:0 }
+.wh-figure thead th { background:#eef2f7; color:#475973; font-weight:600 }
+.wh-figure tbody :is(th,td) { border-top:1px solid #e8eef5 }
+.wh-figure tr > * + * { border-left:1px solid #e8eef5 }
+.wh-figure td.wh-mark { font-weight:650 }
+.wh-note { margin-top:12px }
+@container example (max-width:595px) {
+  .wh-pick { grid-template-columns:1fr; gap:8px; padding:16px }
+  .wh-orders > div { padding:9px 4px }
+  .wh-arrow, .wh-convert span { justify-self:center; transform:rotate(90deg) }
+  .wh-take > div { padding:10px 14px }
+  .wh-figure .wh-bar { padding:12px; gap:9px; font-size:13px }
+  .wh-bar:before { width:6px; height:6px; margin-right:20px; box-shadow:10px 0 #b3bece,20px 0 #b3bece }
+  .wh-slip,.wh-pad { padding:16px }
+  .wh-paper { padding:16px }
+  .wh-slip .wh-switch { gap:4px }
+  .wh-slip .wh-switch button { padding:9px 6px; font-size:13px; flex:auto }
+  .wh-figure table { font-size:13px }
+  .wh-figure :is(th,td) { padding:12px 3px }
+  .wh-print { padding:18px 12px; gap:8px }
+}
+@container example (max-width:415px) {
+  .wh-print { display:grid; grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr); column-gap:0 }
+  .wh-print .wh-convert { font-size:0; margin:0; position:relative; z-index:1 }
+  .wh-print .wh-convert span { transform:none; margin:0; font-size:22px }
+  .wh-print b { font-size:13px }
+  .wh-a4,.wh-printer { margin:0 auto; transform:scale(.83); transform-origin:center }
+  .wh-printer { margin-left:calc(50% - 74px); margin-right:calc(50% - 74px) }
+  .wh-print small { font-size:12px; text-wrap:balance; margin-inline:auto; max-width:8em }
+  .wh-message { padding:14px 10px; min-height:101px; text-wrap:pretty }
+  .wh-message b { font-size:15px }
+}
+@container example (max-width:335px) {
+  .wh-slip,.wh-pad { padding:12px 10px }
+  .wh-figure .wh-bar { padding:12px 9px; gap:6px; font-size:12px }
+  .wh-figure .wh-bar small { font-size:11px }
+  .wh-figure .wh-switch button { padding:9px 6px; font-size:13px }
+  .wh-slip .wh-switch button { padding:9px 4px; font-size:12px }
+  .wh-orders > div { gap:8px; font-size:14px }
+  .wh-figure :is(th,td) { font-size:12px; padding:12px 2px }
+  .wh-print { padding:16px 8px; gap:0 }
+  .wh-print small { margin-inline:auto; max-width:8em }
+  .wh-printer { transform:scale(.72) }
+}
+@media (max-width:600px) {
+  .wh-story .wh-toc { font-size:15px; padding:16px }
+  .wh-story h2 { font-size:22px; margin-top:1.7em; line-height:1.5; text-wrap:balance }
+  .wh-story .wh-figure { margin:22px 0 26px }
+  .wh-story .wh-reading { font-size:15px }
+}
+
+.wh-figure figcaption, .wh-note, .wh-story > p, .wh-ending p { text-wrap:pretty }
+@media(max-width:362px) {
+  .entry-header.maxlist-article-header.wh-head .entry-title { font-size:clamp(22px,7.35vw,26px) }
+}
+
+/* The dashboard itself uses the source application's CSS inside the frame. */
+.wh-story .wh-monthly-view {
+  display:block; position:relative; inset:auto; width:100%; max-width:none; height:auto;
+  max-height:none; margin:0; padding:0; border:0; background:#fff; overflow:visible;
+  color:inherit; font:inherit;
+}
+.wh-monthly .wh-monthly-top { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; justify-content:space-between; margin-bottom:10px }
+.wh-monthly .wh-label { margin:0 }
+.wh-monthly .wh-zoom { font:500 13px/1.4 -apple-system,"PingFang TC",sans-serif; letter-spacing:0; padding:5px 0; border:0; border-radius:0; background:transparent; color:#245382; text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+.wh-frame-wrap { overflow:hidden; width:100%; position:relative }
+.wh-story .wh-frame-wrap iframe { max-width:none; display:block; margin:0; padding:0; border:none; transform-origin:top left; background:#f6f7f4 }
+.wh-monthly .wh-monthly-view:modal { position:fixed; inset:0; margin:auto; width:min(100%,1645px); height:96vh; height:96dvh; display:flex; flex-direction:column; padding:12px; overflow:hidden; border-radius:8px }
+.wh-monthly .wh-monthly-view:modal::backdrop { background:#101e32aa }
+.wh-monthly-view:modal .wh-frame-wrap { flex:1; min-height:0 }
+.wh-pan { display:none }
+@media(max-width:767px) {
+  .wh-pan { display:inline }
+  .wh-monthly .wh-monthly-view:modal { height:100vh; height:100dvh; border-radius:0; padding:8px }
+  .wh-monthly .wh-zoom { min-height:38px }
+}
+@container example (max-width:337px){
+  .wh-monthly .wh-label { letter-spacing:0; font-size:11px; gap:5px }
+  .wh-monthly .wh-zoom { font-size:12px }
+}
+
+@media (max-width:767px) {
+  body.postid-11013 #story-hero .story-title { white-space:pre-line }
+}

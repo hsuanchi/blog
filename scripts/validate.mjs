@@ -12,8 +12,8 @@ const URL_MIGRATION_REPORT = path.join(REPO_ROOT, "reports", "url-migration.json
 const EXPECTED_GTM = "GTM-WSG8N3Q";
 const EXPECTED_GA4 = "G-YR986G8PX3";
 const IMAGE_EXTENSIONS = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"]);
-// Two coffee guides, NetSuite tutorials 01–02, the Chrome extension guide, Data Studio, Claude × SHOPLINE MCP, and market basket analysis.
-const ADDED_STATIC_POSTS = 8;
+// Two coffee guides, NetSuite tutorials 01–02, the Chrome extension guide, Data Studio, Claude × SHOPLINE MCP, market basket analysis, and warehouse operations.
+const ADDED_STATIC_POSTS = 9;
 // Six coffee assets, nine NetSuite assets, one Chrome cover, five Data Studio assets, one SHOPLINE cover, and three market basket images.
 // Two responsive homepage illustrations, four topic thumbnails and one social preview.
 // Each of the 27 analytics covers has a full and a thumbnail image.
@@ -24,7 +24,8 @@ const ADDED_STATIC_POSTS = 8;
 // 11 remaining Data Monster article covers, each with a full size and a thumbnail.
 // Each of the 185 articles has one optimized mobile illustration.
 // One site-wide trend lens logo and the desktop article sidebar sprite.
-const ADDED_STATIC_IMAGES = 2 + 185 + 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
+// Warehouse operations adds the desktop, thumbnail and mobile covers.
+const ADDED_STATIC_IMAGES = 3 + 2 + 185 + 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });

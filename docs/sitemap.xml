@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/</loc>
-    <lastmod>2026-12-26T11:47:16+08:00</lastmod>
+    <lastmod>2026-12-30T09:52:02+08:00</lastmod>
   </url>
   <url>
     <loc>https://www.maxlist.xyz/category/%E6%89%80%E6%9C%89%E6%96%87%E7%AB%A0/page/10/</loc>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://www.maxlist.xyz/category/analytics/</loc>
-    <lastmod>2026-12-26T11:47:16+08:00</lastmod>
+    <lastmod>2026-12-30T09:52:02+08:00</lastmod>
   </url>
   <url>
     <loc>https://www.maxlist.xyz/category/analytics/page/2/</loc>
@@ -947,5 +947,9 @@
   <url>
     <loc>https://www.maxlist.xyz/post/vscode-tip/</loc>
     <lastmod>2026-12-26T12:48:51+08:00</lastmod>
+  </url>
+  <url>
+    <loc>https://www.maxlist.xyz/post/warehouse-operations/</loc>
+    <lastmod>2026-12-30T09:52:02+08:00</lastmod>
   </url>
 </urlset>
