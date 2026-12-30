@@ -25,7 +25,8 @@ const ADDED_STATIC_POSTS = 9;
 // Each of the 185 articles has one optimized mobile illustration.
 // One site-wide trend lens logo and the desktop article sidebar sprite.
 // Warehouse operations adds the desktop, thumbnail and mobile covers.
-const ADDED_STATIC_IMAGES = 3 + 2 + 185 + 25 + 8 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
+// Transparent article category icons for analysis, visualization and the archive.
+const ADDED_STATIC_IMAGES = 3 + 3 + 2 + 185 + 25 + 8 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });

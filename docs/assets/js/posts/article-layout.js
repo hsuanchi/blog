@@ -28,7 +28,7 @@
   const topics = [
     {
       "name": "數據分析",
-      "asset": "analyst.webp",
+      "asset": "category-analyst.webp",
       "path": "/post/categories/",
       "articles": [
         [
@@ -51,7 +51,7 @@
     },
     {
       "name": "數據視覺化",
-      "asset": "visualization.webp",
+      "asset": "category-visualization.webp",
       "path": "/post/quick-start-data-studio-category/",
       "articles": [
         [
@@ -108,8 +108,9 @@
   const cats = JSON.parse(article.dataset.categoryNames || "[]");
   const yearLinks = years.map(a=>"<li>"+link(path(a),"<span>"+compact(a)+"</span>")+"</li>").join("");
   const outward = '<i class="outward" aria-hidden="true"></i>';
+  const categoryIcon = asset => `<img src="${root}image/data-monster/${asset}" alt="" width="65" height="44">`;
   const clusters = topics.map(t => {
-    const art = `<img src="${root}image/data-monster/${t.asset}" alt="" width="64" height="43">`;
+    const art = categoryIcon(t.asset);
     const items = t.articles.map(([name,post]) => {
       const here = post===slug;
       return "<li>"+link("/post/"+post+"/","<span>"+esc(name)+"</span>",
@@ -117,7 +118,7 @@
     }).join("");
     return `<section class="cluster"><h3>${link(t.path,art+"<span>"+t.name+"</span>"+outward)}</h3><ul class="rail-list topics">${items}</ul></section>`;
   }).join("");
-  const archive = '<i class="ink telescope" aria-hidden="true"></i><span>歷年文章</span>'+outward;
+  const archive = categoryIcon("category-telescope.webp")+"<span>歷年文章</span>"+outward;
   const rail = `<nav aria-label="文章索引"><section><h2>文章分類</h2>${clusters}
     <section class="cluster archive"><h3>${link(path(years[0]),archive)}</h3><ul class="rail-list years" style="--archive-rows:${rows}">${yearLinks}</ul></section></section></nav>`;
   const category = categories.find(a=>cats.includes(text(a)));

@@ -185,7 +185,7 @@ html:has(>body.monster-story){
 #secondary[data-rail] .cluster{background:white;padding:17px 23px 16px;border-radius:16px;margin:0 0 14px}
 #secondary[data-rail] .cluster h3{font:750 18px/1.4 var(--type);letter-spacing:-.015em;margin:0 0 7px}
 #secondary[data-rail] .cluster h3 a{display:flex;gap:11px;align-items:center;border-bottom:1px solid var(--line);padding:0 0 12px}
-#secondary[data-rail] .cluster h3 img{display:block;flex:none;width:65px;height:44px;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.05)}
+#secondary[data-rail] .cluster h3 img{display:block;flex:none;width:65px;height:44px;object-fit:contain}
 #secondary[data-rail] .cluster h3 span{white-space:nowrap}
 #secondary[data-rail] .outward{display:block;margin-left:auto;width:11px;height:11px;position:relative;flex:none;border:solid currentColor;border-width:1.6px 1.6px 0 0}
 #secondary[data-rail] .outward:before{content:"";position:absolute;right:0;top:0;width:13px;height:1.6px;background:currentColor;transform-origin:100% 0;transform:rotate(-45deg)}
@@ -204,8 +204,6 @@ html:has(>body.monster-story){
 /* Scale the entire sprite before clipping so the fur stays smooth. */
 #secondary[data-rail] .ink{display:block;flex:none;overflow:hidden;mix-blend-mode:multiply;filter:brightness(1.025)}
 #secondary[data-rail] .ink:before{content:"";display:block;position:relative;background:url("../../../image/data-monster/reader-poses.webp") no-repeat 0 0 / 100% 100%}
-#secondary[data-rail] .telescope{width:65px;height:44px;clip-path:inset(0 5px 0 0);transform:translateX(2px)}
-#secondary[data-rail] .telescope:before{width:180px;height:180px;top:-45px}
 #secondary[data-rail] :is(a,button):focus-visible{outline:2px solid #c2461d;outline-offset:2px}
 @media not all and (min-width:992px){
   .monster-story #mxEnd>#secondary[data-rail]{
