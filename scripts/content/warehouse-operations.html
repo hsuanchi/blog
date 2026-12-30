@@ -1,11 +1,12 @@
 <p>之前在 Max行銷誌分享過，怎麼優化電商的商品頁跟結帳頁。最近我把注意力放到顧客按下「送出訂單」之後，倉庫同事每天都會用到的三張紙。</p>
-<p><strong>標籤單，我想少做一個動作。出貨單，我想多用一塊空白。撿貨單，我想讓同事少算一遍。</strong></p>
+<p><strong>標籤單，我想少做一個動作。排出貨順序，我想讓同事少走幾趟。出貨單，我想多用一塊空白。撿貨單，我想讓同事少算一遍。</strong></p>
 <p>我在後台開一次組合，倉庫的同事卻得天天拆組合。後來我才發現，我自己排活動、看業績的時候，也在算同一筆帳。</p>
 <p>如果你也同時經營好幾個通路，我想用一批虛構的咖啡器材訂單，跟你分享這次改了哪些地方。</p>
 <details class="wh-toc" open>
   <summary>文章目錄</summary>
   <ol>
     <li><a href="#labels">標籤單，印出來就能貼</a></li>
+    <li><a href="#sorting">商品出貨排序，讓撿貨的人少走幾趟</a></li>
     <li><a href="#slip">出貨單，用一張紙做個人化溝通</a></li>
     <li><a href="#picking">撿貨單，今天要拿幾包濾紙？</a></li>
     <li><a href="#stock">全通路銷售與即時庫存，賣了多少、還剩多少？</a></li>
@@ -84,7 +85,124 @@
   </div>
 </dl>
 
-<h2 id="slip">二、出貨單，用一張紙做個人化溝通</h2>
+<h2 id="sorting">二、商品出貨排序，讓撿貨的人少走幾趟</h2>
+<p>假設剛才貼標籤的 4 個包裹，都要趕同一班車。甲、乙、丙、丁，照這個順序撿貨，跟把乙、丙對調一下，有差嗎？</p>
+<dl class="wh-compare" aria-labelledby="sorting">
+  <div>
+    <dt tabindex="-1"><span class="wh-stage">優化前</span><span class="wh-case">照交易時間排，兩區來回跑</span></dt>
+    <dd>
+      <figure class="wh-figure wh-before">
+        <div class="wh-label">HTML 介面示意 · 依交易時間出貨</div>
+        <div class="wh-window">
+          <div class="wh-bar">按交易時間排序<small>示意資料</small></div>
+          <div class="wh-route">
+            <div class="wh-route-head">
+              <span>訂單</span><span>交易時間</span>
+              <b>
+                <svg viewBox="0 0 60 56" aria-hidden="true">
+                    <g stroke="#3866a1" stroke-width="2" stroke-linejoin="round" fill="none">
+                      <path d="M45 15h5c11 0 6 16-12 16" stroke-width="4"/>
+                      <path d="M5 12h44L34 40H20Z" fill="#d9eaff"/>
+                      <ellipse cx="27" cy="12" rx="22" ry="5" fill="white"/>
+                      <path d="M14 18l10 19m1-18 2 18m10-18-6 18" stroke="#769cce"/>
+                      <rect x="9" y="40" width="36" height="5" rx="2.5" fill="#aac8ed"/>
+                    </g>
+                  </svg>
+                濾杯區
+              </b>
+              <b>
+                <svg viewBox="0 0 60 56" aria-hidden="true">
+                    <g stroke="#aa5549" stroke-width="1.9" stroke-linejoin="round">
+                      <path d="M9 5h42v46H9z" fill="#ffe1d8"/><path d="M9 10h42M9 46h42"/>
+                      <path d="M15 25Q30 13 45 25L33 39h-6Z" fill="#fff"/>
+                      <path d="m19 26 10 11" fill="none" stroke-dasharray="2 2"/>
+                    </g>
+                  </svg>
+                濾紙區
+              </b>
+            </div>
+            <div class="wh-route-map">
+              <svg viewBox="0 0 200 400" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="50,50 150,150 50,250 150,350"/>
+              </svg>
+              <ol class="wh-route-list" aria-label="撿貨順序、交易時間與商品">
+                <li><b>甲</b><time datetime="09:02">09:02</time><span class="wh-cup">白濾杯 × 1</span></li>
+                <li><b>乙</b><time datetime="09:05">09:05</time><span class="wh-filter">濾紙 × 1</span></li>
+                <li><b>丙</b><time datetime="09:08">09:08</time><span class="wh-cup">黑濾杯 × 1</span></li>
+                <li><b>丁</b><time datetime="09:12">09:12</time><span class="wh-filter">濾紙 × 2</span></li>
+              </ol>
+            </div>
+            <div class="wh-route-foot"><span>甲 → 乙 → 丙 → 丁</span><b>換區 3 次</b></div>
+          </div>
+        </div>
+        <figcaption>照交易時間往下撿，拿完乙的濾紙，得回頭拿丙的濾杯。</figcaption>
+      </figure>
+      <div class="wh-copy">
+        <p>以前我們是照<strong>交易時間</strong>排出貨順序。誰先下單，就先撿誰的貨。我坐在電腦前看，從早排到晚，滿合理的啊！</p>
+        <p>假設濾杯跟濾紙分別放在倉庫的兩區。同事先幫甲拿了白色濾杯，走到另一區幫乙拿了一包濾紙。翻到丙的訂單，嗯，又是一個濾杯。</p>
+        <p>丙買的黑色濾杯，就放在剛剛那個白色濾杯旁邊。等同事走回去拿完，再看下一張，丁買了兩包濾紙。剛才才去過的地方，又得走一趟。</p>
+      </div>
+    </dd>
+  </div>
+  <div>
+    <dt tabindex="-1"><span class="wh-stage">優化後</span><span class="wh-case">同類商品排在一起撿</span></dt>
+    <dd>
+      <figure class="wh-figure">
+        <div class="wh-label">HTML 介面示意 · 同類商品集中出貨</div>
+        <div class="wh-window">
+          <div class="wh-bar">按商品類別排序<small>示意資料</small></div>
+          <div class="wh-route">
+            <div class="wh-route-head">
+              <span>訂單</span><span>交易時間</span>
+              <b>
+                <svg viewBox="0 0 60 56" aria-hidden="true">
+                    <g stroke="#3866a1" stroke-width="2" stroke-linejoin="round" fill="none">
+                      <path d="M45 15h5c11 0 6 16-12 16" stroke-width="4"/>
+                      <path d="M5 12h44L34 40H20Z" fill="#d9eaff"/>
+                      <ellipse cx="27" cy="12" rx="22" ry="5" fill="white"/>
+                      <path d="M14 18l10 19m1-18 2 18m10-18-6 18" stroke="#769cce"/>
+                      <rect x="9" y="40" width="36" height="5" rx="2.5" fill="#aac8ed"/>
+                    </g>
+                  </svg>
+                濾杯區
+              </b>
+              <b>
+                <svg viewBox="0 0 60 56" aria-hidden="true">
+                    <g stroke="#aa5549" stroke-width="1.9" stroke-linejoin="round">
+                      <path d="M9 5h42v46H9z" fill="#ffe1d8"/><path d="M9 10h42M9 46h42"/>
+                      <path d="M15 25Q30 13 45 25L33 39h-6Z" fill="#fff"/>
+                      <path d="m19 26 10 11" fill="none" stroke-dasharray="2 2"/>
+                    </g>
+                  </svg>
+                濾紙區
+              </b>
+            </div>
+            <div class="wh-route-map">
+              <svg viewBox="0 0 200 400" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="50,50 50,150 150,250 150,350"/>
+              </svg>
+              <ol class="wh-route-list" aria-label="撿貨順序、交易時間與商品">
+                <li><b>甲</b><time datetime="09:02">09:02</time><span class="wh-cup">白濾杯 × 1</span></li>
+                <li><b>丙</b><time datetime="09:08">09:08</time><span class="wh-cup">黑濾杯 × 1</span></li>
+                <li><b>乙</b><time datetime="09:05">09:05</time><span class="wh-filter">濾紙 × 1</span></li>
+                <li><b>丁</b><time datetime="09:12">09:12</time><span class="wh-filter">濾紙 × 2</span></li>
+              </ol>
+            </div>
+            <div class="wh-route-foot"><span>甲 → 丙 → 乙 → 丁</span><b>換區 1 次</b></div>
+          </div>
+        </div>
+        <figcaption>把乙、丙對調。先撿完甲、丙的濾杯，再去拿乙、丁的濾紙。</figcaption>
+      </figure>
+      <div class="wh-copy">
+        <p>後來我調整了出貨順序。同一批要出貨的訂單，我們會先把<strong>買同類商品的訂單排在一起</strong>。這 4 筆訂單，只要把丙排到甲後面就好。</p>
+        <p>同事在濾杯區就能先撿好甲的白色濾杯、丙的黑色濾杯。接著到濾紙區，乙拿 1 包、丁拿 2 包。每筆訂單還是分開核對，各自裝箱。</p>
+        <p>我覺得這樣排還有個好處。同事站在濾杯前面，不用先翻完手上那疊單子，找找看後面還有誰也買了濾杯。照著順序往下撿，就能少走幾趟。</p>
+      </div>
+    </dd>
+  </div>
+</dl>
+
+<h2 id="slip">三、出貨單，用一張紙做個人化溝通</h2>
 <p>包裹外面的標籤，我想省掉一道手續。換成包裹裡面的出貨單，我反而想多做一點。因為顧客拆開包裹，這張紙就會到他手上。這是三張單子裡，我自己最喜歡的一個調整。</p>
 <dl class="wh-compare" aria-labelledby="slip">
   <div>
@@ -188,7 +306,7 @@
   </div>
 </dl>
 
-<h2 id="picking">三、撿貨單，今天要拿幾包濾紙？</h2>
+<h2 id="picking">四、撿貨單，今天要拿幾包濾紙？</h2>
 <p>剛剛那張出貨單上寫著「手沖組 1 組」，顧客一看就知道自己買了什麼。換成倉庫同事拿著撿貨單站在貨架前，他想知道的是，濾杯要拿幾個？濾紙要拿幾包？</p>
 <p>假設我在通路甲賣手沖組<span class="wh-bundle">（A+B）</span>，裡面有一個濾杯（A）、一包濾紙（B）。通路乙的濾杯跟濾紙則是分開賣。</p>
 <dl class="wh-compare" aria-labelledby="picking">
@@ -291,7 +409,7 @@
   </div>
 </dl>
 
-<h2 id="stock">四、全通路銷售與即時庫存，賣了多少、還剩多少？</h2>
+<h2 id="stock">五、全通路銷售與即時庫存，賣了多少、還剩多少？</h2>
 <figure class="wh-figure wh-monthly" id="sales" aria-labelledby="stock">
   <dialog class="wh-monthly-view" open aria-label="全通路商品銷售月表（示意資料）">
     <div class="wh-monthly-top">

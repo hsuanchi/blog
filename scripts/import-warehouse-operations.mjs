@@ -15,9 +15,9 @@ const canonical = origin+route;
 const headline = '倉庫優化經驗談';
 const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
-const description = '從標籤單、出貨單到撿貨單，分享我怎麼省下裁標籤的動作、用出貨單做個人化溝通、彙整各通路的撿貨量，再看全通路銷售與即時庫存，決定下一檔活動要先補什麼貨。';
+const description = '從標籤單、出貨單到撿貨單，分享我怎麼省下裁標籤的動作、調整商品出貨排序讓同事少走幾趟、用出貨單做個人化溝通、彙整各通路的撿貨量，再看全通路銷售與即時庫存，決定下一檔活動要先補什麼貨。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T11:42:24+08:00';
+const modified = '2026-12-30T11:48:28+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -47,7 +47,7 @@ for (const [key,value] of Object.entries({
   'article:section':'數據分析', 'og:title':title, 'og:description':description, 'og:url':canonical,
   'og:image':origin+cover,'og:image:alt':title, 'og:image:width':'1200','og:image:height':'675',
   'twitter:title':title,'twitter:description':description,'twitter:image':origin+cover,
-  'twitter:image:alt':title,'twitter:data2':'6 分鐘'
+  'twitter:image:alt':title,'twitter:data2':'7 分鐘'
 })) {
   const attr = /^(og|article):/.test(key) ? 'property' : 'name';
   const tag = $('meta['+attr+'="'+key+'"]');
@@ -57,7 +57,7 @@ const author = JSON.parse($('script.yoast-schema-graph').text())['@graph'].find(
 const graph = [
   {'@type':'Article','@id':canonical+'#article',mainEntityOfPage:{'@id':canonical},headline:title,description,
     author:{'@id':author['@id']},datePublished:date,dateModified:modified,inLanguage:'zh-TW',
-    articleSection:['數據分析'],keywords:['電商倉庫','個人化溝通','撿貨單','全通路銷售分析','即時庫存','組合商品'],
+    articleSection:['數據分析'],keywords:['電商倉庫','商品出貨排序','個人化溝通','撿貨單','全通路銷售分析','即時庫存','組合商品'],
     image:{'@type':'ImageObject',url:origin+cover,width:1200,height:675}},
   {'@type':'WebPage','@id':canonical,url:canonical,name:title+' - Max行銷誌',description,datePublished:date,dateModified:modified,inLanguage:'zh-TW'},
   author
@@ -85,11 +85,17 @@ article.find('time.updated-time').attr('datetime',modified).text('2026 年 12 �
 article.find('.entry-thumb').html('<img width="1200" height="675" decoding="async" fetchpriority="high">');
 article.find('.entry-thumb img').attr({src:'../..'+cover,alt:title});
 article.find('.entry-content').attr('class','entry-content wh-story').html(await readFile(source('scripts/content/'+slug+'.html'),'utf8'));
-const order = ['labels','slip','picking','stock'];
+const order = ['labels','sorting','slip','picking','stock'];
 assert.deepEqual($('.wh-toc a').map((_,a)=>$(a).attr('href')).get(),order.map(id=>'#'+id));
 assert.deepEqual($('.wh-story > h2').map((_,h)=>h.attribs.id).get(),order);
-assert.deepEqual($('.wh-compare').map((_,dl)=>$(dl).attr('aria-labelledby')).get(),order.slice(0,3));
-assert.equal($('.wh-toc a[href="#stock"]').text(),$('#stock').text().replace(/^四、/,''));
+assert.deepEqual($('.wh-compare').map((_,dl)=>$(dl).attr('aria-labelledby')).get(),order.slice(0,-1));
+order.forEach((id,i) => {
+  const name = $('.wh-toc a[href="#'+id+'"]').text();
+  assert.equal($('#'+id).text(),'一二三四五'[i]+'、'+name);
+});
+const routes = $('.wh-route-list').toArray().map(list=>$(list).children('li').toArray());
+assert.deepEqual(routes.map(rows=>rows.map(row=>$(row).find('b').text()).join('')),['甲乙丙丁','甲丙乙丁']);
+assert.deepEqual(...routes.map(rows=>rows.map(row=>$(row).text()).sort()));
 assert.equal($('#stock + figure.wh-monthly#sales').length,1);
 assert.deepEqual($('#stock').nextUntil('.wh-ending').map((_,el)=>el.name).get(),['figure','p','p']);
 assert.equal($('.wh-packing-list').length,2);
