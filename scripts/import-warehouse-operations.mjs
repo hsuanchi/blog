@@ -17,7 +17,7 @@ const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
 const description = '同一批訂單的商品都撿齊了，包貨時為什麼還要調整出貨順序？分享怎麼把同類商品排在一起包、善用出貨單的空白版位、統一標籤格式、自動加總撿貨數量，以及怎麼看全通路銷售與即時庫存。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T16:36:36+08:00';
+const modified = '2026-12-30T16:57:01+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -105,7 +105,7 @@ routes.forEach((rows,i) => {
 const [byTime,byCategory] = routes.map(rows=>rows.map(row=>$(row).text()).sort());
 assert.deepEqual(byTime,byCategory);
 assert.equal($('#stock + figure.wh-monthly#sales').length,1);
-assert.deepEqual($('#stock').nextUntil('.wh-ending').map((_,el)=>el.name).get(),['figure','p','p']);
+assert.deepEqual($('#stock').nextUntil('.wh-ending').map((_,el)=>el.name).get(),['figure','p']);
 assert.equal($('.wh-packing-list').length,2);
 assert.equal($('.wh-packing-list').first().html(),$('.wh-packing-list').last().html());
 const picking = $('#picking + p + .wh-picking');
