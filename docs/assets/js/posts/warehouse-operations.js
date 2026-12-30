@@ -130,6 +130,7 @@
     title: document.getElementById(pair.getAttribute('aria-labelledby')),
     blocks: Array.from(pair.children)
   }));
+  const sales = story.querySelector('#sales');
   const bar = document.createElement('nav');
   bar.className = 'wh-jump';
   bar.setAttribute('aria-label','本章前後對照');
@@ -159,8 +160,10 @@
     const edge = (top?.offsetHeight || 64) + 48;
     const next = pairs.filter(p => p.title.getBoundingClientRect().top <= edge).at(-1);
     const end = story.querySelector('.wh-ending').getBoundingClientRect().top;
-    current = end > edge ? next : null;
-    tools.classList.toggle('wh-docked',!!current);
+    const reading = !!next && end > edge;
+    current = reading && sales.getBoundingClientRect().top > edge ? next : null;
+    bar.hidden = !current;
+    tools.classList.toggle('wh-docked',reading);
     if (!current) return;
     const active = current.blocks[1].getBoundingClientRect().top <= edge + Math.min(115,innerHeight * .14) ? 1 : 0;
     buttons.forEach((button,i) => {

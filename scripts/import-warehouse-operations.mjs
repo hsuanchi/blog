@@ -15,9 +15,9 @@ const canonical = origin+route;
 const headline = '倉庫優化經驗談';
 const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
-const description = '濾紙只單賣了 1 包，倉庫為什麼要撿 4 包？分享我最近怎麼整理各通路的撿貨單、用出貨單做個人化溝通、統一寄件標籤格式，再從庫存和銷售報表看組合商品。';
+const description = '從標籤單、出貨單到撿貨單，分享我怎麼省下裁標籤的動作、用出貨單做個人化溝通、彙整各通路的撿貨量，再從庫存和銷售報表看組合商品。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T10:38:05+08:00';
+const modified = '2026-12-30T11:01:18+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -85,7 +85,11 @@ article.find('time.updated-time').attr('datetime',modified).text('2026 年 12 �
 article.find('.entry-thumb').html('<img width="1200" height="675" decoding="async" fetchpriority="high">');
 article.find('.entry-thumb img').attr({src:'../..'+cover,alt:title});
 article.find('.entry-content').attr('class','entry-content wh-story').html(await readFile(source('scripts/content/'+slug+'.html'),'utf8'));
-assert.equal($('.wh-compare').length,5);
+const order = ['labels','slip','picking','stock','sales'];
+assert.deepEqual($('.wh-toc a').map((_,a)=>$(a).attr('href')).get(),order.map(id=>'#'+id));
+assert.deepEqual($('.wh-story > h2').map((_,h)=>h.attribs.id).get(),order);
+assert.deepEqual($('.wh-compare').map((_,dl)=>$(dl).attr('aria-labelledby')).get(),order.slice(0,4));
+assert.equal($('#sales').nextUntil('.wh-ending').filter('.wh-monthly').length,1);
 $('.wh-compare').each((_, pair) => {
   assert.deepEqual($(pair).find('dt .wh-stage').map((_, el) => $(el).text()).get(),['優化前','優化後']);
   assert.equal($(pair).find('dd > .wh-figure').length,2);

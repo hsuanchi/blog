@@ -180,21 +180,20 @@
 
 /* Each illustration travels with its copy. Keep the monthly dashboard full width. */
 .wh-story .wh-compare { container:pair / inline-size }
-.wh-story .wh-compare.wh-wide { grid-template-columns:minmax(0,1fr) }
 .wh-story .wh-compare .wh-figure { margin:20px 0 0; min-width:0 }
 
 .wh-copy { min-width:0 }
 @supports (grid-template-rows:subgrid) {
   @container pair (min-width:688px) {
-    .wh-compare:not(.wh-wide) > div, .wh-compare:not(.wh-wide) dd {
+    .wh-compare > div, .wh-compare dd {
       display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:0;
     }
-    .wh-compare:not(.wh-wide) dd { grid-row:span 2; min-width:0 }
+    .wh-compare dd { grid-row:span 2; min-width:0 }
   }
 }
 
 /* The two order slips and the handwritten pick calculation. */
-.wh-desk, .wh-reports { padding:16px; background:var(--faint) }
+.wh-desk { padding:16px; background:var(--faint) }
 .wh-tickets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
 .wh-tickets > div {
   border:1px solid var(--line); background:#fff; border-radius:4px;
@@ -253,26 +252,11 @@
 }
 .wh-packs i::before { content:""; position:absolute; inset:26% 11% 24%; background:currentColor; clip-path:polygon(0 23%,25% 5%,50% 0,75% 5%,100% 23%,60% 100%,40% 100%) }
 
-/* Two separate channel statements stay legible at phone size. */
-.wh-reports { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)); gap:16px }
-.wh-reports > div { background:white; border:1px solid var(--line); border-radius:8px; min-width:0; padding:14px }
-.wh-product, .wh-delta { display:flex; align-items:center; gap:10px }
-.wh-product { font-weight:600 }
-.wh-product b { background:#eaf2ff; color:var(--blue); border-radius:5px; font-size:13px; padding:3px 8px }
-.wh-reports table { margin:12px 0 }
-.wh-reports :is(th,td) { padding:9px 2px }
-.wh-reports tr > :last-child { width:38% }
-.wh-delta { gap:6px; color:var(--red); font-size:14px; justify-content:center; padding:8px 4px; background:var(--rose); border-radius:5px }
-.wh-reports > div + div .wh-delta { color:var(--blue); background:#eaf2ff }
-.wh-delta svg { width:34px; height:18px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round }
-
 @container example (max-width:335px) {
-  .wh-desk, .wh-reports { padding:12px }
-  .wh-reports > div, .wh-tickets > div { padding:10px }
+  .wh-desk { padding:12px }
+  .wh-tickets > div { padding:10px }
   .wh-tickets { gap:8px }
   .wh-notepad > div { font-size:14px }
-  .wh-delta { font-size:13px }
-  .wh-figure .wh-reports :is(td,th) { font-size:13px; padding:8px 1px }
 }
 
 /* The dashboard itself uses the source application's CSS inside the frame. */
@@ -322,8 +306,8 @@
   }
   .wh-story .wh-compare > div + div .wh-stage { color:#9c3513; background:#ffe6d9 }
   .wh-story .wh-case { display:block; color:#241f1a; text-wrap:pretty }
-  .wh-story .wh-compare:not(.wh-wide) dd { display:flex; flex-direction:column }
-  .wh-story .wh-compare:not(.wh-wide) .wh-figure { order:-1; margin:0 0 17px }
+  .wh-story .wh-compare dd { display:flex; flex-direction:column }
+  .wh-story .wh-compare .wh-figure { order:-1; margin:0 0 17px }
   .wh-story .wh-compare dd p, body.monster-story #main article .wh-story > p:not([class]), .wh-story .wh-ending p {
     font:400 clamp(16px,4.32vw,17px)/1.82 var(--type);
     color:#292622; letter-spacing:.01em; text-wrap:pretty;
@@ -389,7 +373,7 @@
     border-radius:8px; background:none;
   }
   body.postid-11013.monster-story .wh-docked .wh-jump button[aria-current] { color:#a43610; background:#ffe9db }
-  body.postid-11013.monster-story .wh-docked .m-up { width:44px; height:44px; min-height:44px; box-shadow:none; transform:none }
+  body.postid-11013.monster-story .wh-docked .m-up { grid-column:3; width:44px; height:44px; min-height:44px; box-shadow:none; transform:none }
 }
 @media (max-width:365px) {
   .wh-story .wh-figure .wh-switch button { font-size:13px; padding-inline:1px }
