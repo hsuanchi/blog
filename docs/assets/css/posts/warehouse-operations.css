@@ -8,7 +8,7 @@
   color:#303744; line-height:1.92; overflow-wrap:break-word;
 }
 .wh-story > p strong, .wh-story h2, .wh-toc summary, .wh-ending strong {color:#14213d}
-.wh-story h2 { font-size:clamp(22px,2.1vw,28px); line-height:1.55; text-wrap:pretty; margin:1.9em 0 .75em; scroll-margin-top:105px }
+.wh-story h2 { font-size:clamp(22px,2.1vw,28px); line-height:1.55; text-wrap:pretty; margin:1.9em 0 .75em; scroll-margin-top:14px }
 .wh-story [hidden] { display:none!important }
 .wh-story .wh-toc { margin:26px 0 32px; padding:16px 22px; font-size:16px; border:1px solid var(--line); border-radius:10px }
 .wh-toc summary { font-weight:600; cursor:pointer }
@@ -180,7 +180,7 @@
 
 /* Each illustration travels with its copy. Keep the monthly dashboard full width. */
 .wh-story .wh-compare { container:pair / inline-size }
-.wh-story .wh-compare .wh-figure { margin:20px 0 0; min-width:0 }
+.wh-story .wh-compare .wh-figure { margin:0 0 20px; min-width:0 }
 
 .wh-copy { min-width:0 }
 @supports (grid-template-rows:subgrid) {
@@ -306,8 +306,7 @@
   }
   .wh-story .wh-compare > div + div .wh-stage { color:#9c3513; background:#ffe6d9 }
   .wh-story .wh-case { display:block; color:#241f1a; text-wrap:pretty }
-  .wh-story .wh-compare dd { display:flex; flex-direction:column }
-  .wh-story .wh-compare .wh-figure { order:-1; margin:0 0 17px }
+  .wh-story .wh-compare .wh-figure { margin-bottom:17px }
   .wh-story .wh-compare dd p, body.monster-story #main article .wh-story > p:not([class]), .wh-story .wh-ending p {
     font:400 clamp(16px,4.32vw,17px)/1.82 var(--type);
     color:#292622; letter-spacing:.01em; text-wrap:pretty;
@@ -315,7 +314,7 @@
   .wh-story .wh-compare dd p + p { margin-top:.86em }
   body.monster-story #main article .wh-story > p:not([class]) { margin:0 0 17px }
   body.monster-story #main article .wh-story > h2 {
-    scroll-margin-top:14px; margin:36px 0 14px; font:800 clamp(21px,5.7vw,24px)/1.42 var(--type);
+    margin:36px 0 14px; font:800 clamp(21px,5.7vw,24px)/1.42 var(--type);
     letter-spacing:-.022em; color:#1e1b18; text-wrap:pretty;
   }
   body.monster-story #main article .wh-story h2 .chapter-number { font-size:0 }

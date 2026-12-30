@@ -28,6 +28,18 @@
 })();
 (() => {
   const dialog=document.querySelector('.wh-monthly-view');
+  // Keep the long mobile table after the walkthrough. Move only the paragraphs
+  // when crossing the breakpoint so the live iframe keeps its filters and focus.
+  const figure = dialog.closest('figure');
+  const detail = document.querySelectorAll('.wh-story > [data-monthly-detail]');
+  const phone = matchMedia('(max-width:767px)');
+  const placeDetail = () => {
+    if (phone.matches) figure.before(...detail);
+    else figure.after(...detail);
+  };
+  if (phone.matches) placeDetail();
+  phone.addEventListener('change',placeDetail);
+
   const wrap=dialog.querySelector('.wh-frame-wrap');
   const toggle=dialog.querySelector('.wh-zoom');
   const frame=document.createElement('iframe');
