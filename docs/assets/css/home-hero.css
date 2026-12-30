@@ -1,4 +1,4 @@
-/* Homepage hero: every article title is the texture, and the blog's name shows through it.
+/* Homepage hero: every article title is the texture behind the blog's name, which stays solid.
    `npm run finalize` fills .mh-sea-titles (scripts/homepage.mjs), so new articles join on their own.
    Vertical positions are whole lines of titles (--lh), so the solid patches behind the label and the
    tagline never cut a line in half. */
@@ -37,6 +37,8 @@
   letter-spacing: -.045em;
   white-space: nowrap;
   color: var(--hero-cream);
+  z-index: 1;
+  pointer-events: none;
 }
 #maxlist-home .mh-sea h1 span:first-child { letter-spacing: -.06em; }
 #maxlist-home .mh-sea-titles {
@@ -48,21 +50,24 @@
   line-height: var(--lh);
   text-align: justify;
   word-break: break-all;
-  color: rgba(120, 18, 0, .22);
-  mix-blend-mode: multiply;
+  color: #cf4829;
 }
 #maxlist-home .mh-sea-titles a {
   color: inherit;
   transition: none;
 }
+/* A hovered title comes in front of the big letters, so it can be read whole before it is clicked. */
 #maxlist-home .mh-sea-titles a:hover {
-  color: #fff;
+  position: relative;
+  z-index: 2;
+  color: var(--hero-cream);
   background: var(--hero-ink);
   box-shadow: 0 0 0 2px var(--hero-ink);
 }
 #maxlist-home .mh-sea-label,
 #maxlist-home .mh-sea-tagline {
   position: absolute;
+  z-index: 3;
   left: 3.24cqw;
   display: flex;
   align-items: center;
@@ -90,6 +95,7 @@
 }
 #maxlist-home .mh-sea-cta {
   position: absolute;
+  z-index: 3;
   right: 3.24cqw;
   bottom: calc(var(--lh) * (var(--tag-up) + var(--tag-rows) / 2));
   transform: translateY(50%);
