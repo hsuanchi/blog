@@ -11,6 +11,7 @@
   group.addEventListener('click',event => {
     const button = event.target.closest('button');
     if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    group.querySelector('.wh-tap')?.remove();
     const kind = button.dataset.value;
     const [title,copy] = messages[kind];
     group.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));

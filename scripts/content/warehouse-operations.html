@@ -239,7 +239,7 @@
               </table>
               <div class="wh-print-total">共 2 項，合計 2 件</div>
               <div class="wh-insert">
-                <div class="wh-message wh-mark" data-kind="invite" aria-live="polite" aria-atomic="true">
+                <div class="wh-message wh-mark" data-kind="member" aria-live="polite" aria-atomic="true">
                   <svg class="wh-invite" viewBox="0 0 23 23" fill="#202932" shape-rendering="crispEdges" aria-hidden="true">
                     <path fill-rule="evenodd" d="M1 1h7v7H1zM2 2h5v5H2zM3 3h3v3H3z M15 1h7v7h-7zM16 2h5v5h-5zM17 3h3v3h-3z M1 15h7v7H1zM2 16h5v5H2zM3 17h3v3H3z"/>
                     <path d="M10 1h3v1h-3zM9 3h2v3H9zM12 4h2v3h-1V5h-1zM10 7h1v3H9V9h1zM1 9h3v2H1zM5 9h1v1H5zM7 10h2v2H7zM1 12h1v2H1zM3 12h3v1H4v1H3zM7 13h3v2H9v-1H7zM11 11h2v3h-2zM12 8h1v1h-1zM14 9h4v2h-2v-1h-2zM19 10h1v3h-1zM21 9h1v2h-1zM14 12h3v2h-1v1h-2zM18 14h2v2h-2zM21 13h1v3h-1zM9 16h3v2h-1v-1H9zM12 15h1v1h-1zM14 17h2v2h-2zM9 19h2v2h2v1H9zM12 19h1v1h-1zM15 20h3v2h-2v-1h-1zM17 17h2v2h-2zM20 17h2v1h-2zM20 19h1v3h-2v-1h1z"/>
@@ -250,15 +250,18 @@
                   <svg class="wh-member" viewBox="0 0 48 48" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" aria-hidden="true">
                     <rect x="3" y="9" width="42" height="30" rx="4"/><path d="m16 16 2.5 5.3 5.5.7-4 4 .9 5.6-4.9-2.7-5 2.7 1-5.6-4-4 5.5-.7ZM28 21h11M28 26h8"/>
                   </svg>
-                  <div><b>加入 LINE 好友</b><span>第一次手沖？掃碼看看濾紙怎麼摺。</span></div>
+                  <div><b>你已升等為金卡會員</b><span>下次買咖啡豆，記得先登入查看金卡優惠。</span></div>
                 </div>
               </div>
               <div class="wh-print-foot"><span>請依明細核對商品與數量</span><span>第 1 / 1 頁</span></div>
             </div>
             <div class="wh-switch" role="group" aria-label="切換出貨單的顧客情境" data-group="customer">
-              <button type="button" data-value="invite" aria-pressed="true">還沒加 LINE</button>
+              <button type="button" data-value="invite" aria-pressed="false">還沒加 LINE<svg class="wh-tap" aria-hidden="true" focusable="false" viewBox="0 0 30 34" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 4.5 5.6 7M10 1.3v3.4M17 4l-2.6 2.6M1.5 12l3-.5" stroke="#df5429" stroke-width="2.3"/>
+                <path d="m12.7 19.2-4.6-8.1a2.3 2.3 0 0 1 4-2.3l3.9 6.7a2.3 2.3 0 0 1 4-1.7l.8 1a2.3 2.3 0 0 1 3.7-.5l.8 1.1a2.3 2.3 0 0 1 3.1 1.4c1.5 4.3.4 7.3-1 10.4l-1.5 3.9-11.1 1.1c-1.6-2.2-3.2-3.7-5.7-5.4l-4.6-3.3c-2.2-1.8-.6-4.9 2.1-4.4l6 1.8Z" fill="#fff" stroke="#253449" stroke-width="1.9"/>
+              </svg></button>
               <button type="button" data-value="event" aria-pressed="false">已加好友</button>
-              <button type="button" data-value="member" aria-pressed="false">會員升等</button>
+              <button type="button" data-value="member" aria-pressed="true">會員升等</button>
             </div>
           </div>
         </div>

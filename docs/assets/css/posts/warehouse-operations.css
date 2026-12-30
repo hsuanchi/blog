@@ -261,6 +261,12 @@
 .wh-message svg { display:none; width:100% }
 .wh-message .wh-invite { background:white }
 .wh-message[data-kind=invite] .wh-invite, .wh-message[data-kind=event] .wh-event, .wh-message[data-kind=member] .wh-member { display:block }
+.wh-personal .wh-slip { padding-bottom:24px }
+.wh-slip button[data-value="invite"] { position:relative }
+.wh-slip .wh-tap {
+  position:absolute; top:calc(50% + 9px); left:58%; width:26px; height:auto;
+  pointer-events:all; filter:drop-shadow(0 1px 1px #25344929);
+}
 .wh-slip .wh-switch { display:grid; grid-template-columns:1.15fr 1fr 1fr; max-width:362px; margin:13px auto 0 }
 .wh-slip .wh-switch button { background:white; min-height:44px; font-size:13px; padding:7px 2px; white-space:nowrap }
 
