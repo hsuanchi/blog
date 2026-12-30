@@ -15,7 +15,7 @@ const IMAGE_EXTENSIONS = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".sv
 // Two coffee guides, NetSuite tutorials 01–02, the Chrome extension guide, Data Studio, Claude × SHOPLINE MCP, market basket analysis, and warehouse operations.
 const ADDED_STATIC_POSTS = 9;
 // Six coffee assets, nine NetSuite assets, one Chrome cover, five Data Studio assets, one SHOPLINE cover, and three market basket images.
-// Two responsive homepage illustrations, four topic thumbnails and one social preview.
+// Two responsive homepage illustrations, four topic thumbnails and two social previews (the first stays for links already shared).
 // Each of the 27 analytics covers has a full and a thumbnail image.
 // Each of the eight additional visualization covers has two image sizes.
 // Each of the 19 tracking articles has two cover sizes.
@@ -25,7 +25,7 @@ const ADDED_STATIC_POSTS = 9;
 // Each of the 185 articles has one optimized mobile illustration.
 // One site-wide trend lens logo and the desktop article sidebar sprite.
 // Warehouse operations adds the desktop, thumbnail and mobile covers.
-const ADDED_STATIC_IMAGES = 3 + 2 + 185 + 25 + 7 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
+const ADDED_STATIC_IMAGES = 3 + 2 + 185 + 25 + 8 + 27 * 2 + 8 * 2 + 19 * 2 + 98 * 2 + 22 * 2 + 11 * 2;
 
 async function filesBelow(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
