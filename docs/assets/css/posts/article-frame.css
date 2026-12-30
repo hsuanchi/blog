@@ -22,7 +22,8 @@ svg{flex:none}
 .monster-tools button[aria-controls=monster-nav],.kicker,.monster-extra,#monster-search,.screen-reader-text{display:none}
 .monster-bar[data-show=monster-search] #monster-search{display:flex;position:absolute;right:0;top:calc(100% + 6px);width:min(100%,420px);border:1px solid var(--line);background:var(--cream);color:var(--ink);padding:14px 20px;border-radius:16px;gap:10px;box-shadow:0 10px 30px #19161320}
 #monster-search input{background:transparent;border:0;min-width:0;flex:1;font-size:16px;outline-offset:4px}
-.writer p{line-height:1.85;font-size:17px;font-weight:400;text-wrap:pretty}
+.writer p{line-height:1.85;font-size:17px;font-weight:400}
+@media(min-width:992px){.writer p{text-wrap:pretty}}
 .portrait{width:88px;height:auto;border-radius:50%;object-fit:cover}
 .about{width:fit-content}
 .writer h2{font-size:30px;letter-spacing:-1.3px;line-height:1.25;font-weight:750}

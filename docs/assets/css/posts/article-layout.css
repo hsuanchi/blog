@@ -56,7 +56,6 @@ body.monster-story.single-post .story-column #content{margin:0;width:100%;min-wi
 body.monster-story.single-post #page .story-column #content>.container{width:100%;max-width:100%;padding:0;margin:0}
 body.monster-story.single-post #page .story-column #content>.container>.row{margin:0;min-width:0}
 body.monster-story.single-post #page .story-column #primary,body.monster-story.single-post #page .story-column #main{padding:0;float:none;width:100%;max-width:100%;min-width:0;margin:0 auto}
-.monster-story .story-column .entry-content>p:not([class]){text-wrap:pretty}
 .monster-story .section-index,.monster-story .section-index *{box-sizing:border-box}
 .monster-story .section-index{font:500 16px/1.55 var(--type);min-width:0;margin:0 0 72px;color:var(--ink)}
 .monster-story .section-index>summary{display:none}
@@ -121,7 +120,7 @@ body.monster-story.single-post #page .story-column #primary,body.monster-story.s
  .monster-story #story-body .story-dates span+span:before{margin-right:13px}
  .monster-story #story-body .toc-jump{font-size:14px;gap:6px}
  .monster-story #main article .entry-content>p:not([class]){
-  font-family:var(--type);color:var(--copy);font-size:18px;line-height:1.9;letter-spacing:.007em;text-wrap:pretty
+  font-family:var(--type);color:var(--copy);font-size:18px;line-height:1.9;letter-spacing:.007em
  }
  .monster-story #main .entry-content>p.netsuite-scope{
   color:#5d554c;background:#f4efe5;font-size:15px;padding:14px 18px;border-left:3px solid #e96a43;line-height:1.8
@@ -181,7 +180,7 @@ html:has(>body.monster-story){
   #story-body .topic-name:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
   #story-body .topic-name:focus-visible{outline:2px solid var(--burn);outline-offset:4px}
   .monster-story #main article .entry-content>p:not([class]){
-    font:400 18px/1.92 var(--type);letter-spacing:.006em;color:#2a2723;margin:8px 0 20px
+    font:400 18px/1.92 var(--type);letter-spacing:.006em;color:#2a2723;margin:8px 0 20px;text-wrap:pretty
   }
   .monster-story #main .entry-content>h2{font:800 clamp(24px,2vw,29px)/1.45 var(--type);letter-spacing:-.026em;margin:42px 0 18px}
   .monster-story #main h2 .chapter-number{font-size:0}
@@ -299,6 +298,9 @@ html:has(>body.monster-story){
   .monster-story #mobile-index,.monster-story .m-float,.monster-story dialog.m-sheet{display:none!important}
 }
 @media not all and (min-width:992px){
+  /* Let prose fill the line on mobile. Safari's pretty/balance modes can
+     leave several CJK characters of unused space on every line. */
+  .monster-story #main .entry-content :is(.cafe-cover-caption p,.mb-case,.mb-duo-result){text-wrap:wrap}
   .monster-story #main #mobile-index+.inline-article-index{display:none!important}
   .monster-story #main #mobile-index{scroll-margin-top:6px}
   html.sheet-shown{overflow:hidden!important}
@@ -330,7 +332,7 @@ html:has(>body.monster-story){
   body.monster-story .mobile-reader .guide-index{display:block}
   body.monster-story .mobile-reader .guide-link{
    position:relative;display:flex;gap:12px;align-items:flex-start;min-height:44px;
-   font:530 15px/22px var(--type);padding:11px 0;color:#35312c;text-decoration:none;text-wrap:pretty
+   font:530 15px/22px var(--type);padding:11px 0;color:#35312c;text-decoration:none
   }
   body.monster-story .mobile-reader .guide-link span{min-width:0;overflow-wrap:anywhere}
   body.monster-story .mobile-reader .guide-link b{color:#857b70;font:550 13px/22px var(--type);font-variant-numeric:tabular-nums;min-width:18px;flex:none}
