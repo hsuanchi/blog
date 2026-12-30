@@ -19,13 +19,13 @@
 </details>
 
 <h2 id="sorting">一、出貨順序，讓同事減少腦袋切換</h2>
-<p>假設同一批要出 3 筆訂單，A 跟 C 各買了一個白濾杯，B 買了一包濾紙。</p>
+<p>通常會先把同一批訂單的商品撿齊，集中放在包貨桌上，再一筆一筆包。拿下面這 5 筆訂單來說，桌上已經有 3 個白濾杯、2 包濾紙。</p>
 <dl class="wh-compare" aria-labelledby="sorting">
   <div>
-    <dt tabindex="-1"><span class="wh-stage">優化前</span><span class="wh-case">照交易時間排，兩區來回跑</span></dt>
+    <dt tabindex="-1"><span class="wh-stage">優化前</span><span class="wh-case">照交易時間包貨，商品一直換</span></dt>
     <dd>
       <figure class="wh-figure wh-before">
-        <div class="wh-label">HTML 介面示意 · 依交易時間出貨</div>
+        <div class="wh-label">HTML 介面示意 · 依交易時間包貨</div>
         <div class="wh-window">
           <div class="wh-bar">按交易時間排序<small>示意資料</small></div>
           <div class="wh-route">
@@ -41,7 +41,7 @@
                       <rect x="9" y="40" width="36" height="5" rx="2.5" fill="#aac8ed"/>
                     </g>
                   </svg>
-                濾杯區
+                白濾杯
               </b>
               <b>
                 <svg viewBox="0 0 60 56" aria-hidden="true">
@@ -51,36 +51,38 @@
                       <path d="m19 26 10 11" fill="none" stroke-dasharray="2 2"/>
                     </g>
                   </svg>
-                濾紙區
+                濾紙
               </b>
             </div>
             <div class="wh-route-map">
-              <svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">
-                <polyline points="50,50 150,150 50,250"/>
+              <svg viewBox="0 0 200 500" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="50,50 150,150 50,250 150,350 50,450"/>
               </svg>
-              <ol class="wh-route-list" aria-label="撿貨順序、交易時間與商品">
+              <ol class="wh-route-list" aria-label="包貨順序、交易時間與商品">
                 <li><b>A</b><time datetime="09:02">09:02</time><span class="wh-cup">白濾杯 × 1</span></li>
                 <li><b>B</b><time datetime="09:05">09:05</time><span class="wh-filter">濾紙 × 1</span></li>
                 <li><b>C</b><time datetime="09:08">09:08</time><span class="wh-cup">白濾杯 × 1</span></li>
+                <li><b>D</b><time datetime="09:12">09:12</time><span class="wh-filter">濾紙 × 1</span></li>
+                <li><b>E</b><time datetime="09:15">09:15</time><span class="wh-cup">白濾杯 × 1</span></li>
               </ol>
             </div>
-            <div class="wh-route-foot"><span>A → B → C</span><b>換區 2 次</b></div>
+            <div class="wh-route-foot"><span>A → B → C → D → E</span><b>切換 4 次</b></div>
           </div>
         </div>
-        <figcaption>撿完 B 的濾紙，還得走回原來的貨架拿 C 的白濾杯。</figcaption>
+        <figcaption>照交易時間包貨，每包完一筆，下一筆就得換商品。</figcaption>
       </figure>
       <div class="wh-copy">
-        <p>以前照<strong>交易時間</strong>排出貨順序，誰先下單就先撿誰的貨。所以這三筆訂單會照 A、B、C 的順序撿。</p>
-        <p>濾杯跟濾紙放在不同區。撿完 A 的白濾杯，走到另一區拿 B 的濾紙，看到 C 的訂單才發現，又得走回原來的貨架。</p>
-        <p>每換一區，要核對的東西也不一樣。拿濾杯得看款式，拿濾紙要看尺寸。等走回濾杯區，還得再確認一次剛才看過的款式。</p>
+        <p>以前照<strong>交易時間</strong>排出貨順序，誰先下單就先包誰的貨。</p>
+        <p>A 包白濾杯，B 換成濾紙，C 又換回白濾杯。接下來 D 是濾紙，E 又是白濾杯。</p>
+        <p>明明桌上只有兩種商品，包完這 5 筆訂單，腦袋就得在白濾杯跟濾紙之間切換 4 次。</p>
       </div>
     </dd>
   </div>
   <div>
-    <dt tabindex="-1"><span class="wh-stage">優化後</span><span class="wh-case">同類商品排在一起撿</span></dt>
+    <dt tabindex="-1"><span class="wh-stage">優化後</span><span class="wh-case">同類商品排在一起包</span></dt>
     <dd>
       <figure class="wh-figure">
-        <div class="wh-label">HTML 介面示意 · 同類商品集中出貨</div>
+        <div class="wh-label">HTML 介面示意 · 同類商品連著包</div>
         <div class="wh-window">
           <div class="wh-bar">按商品類別排序<small>示意資料</small></div>
           <div class="wh-route">
@@ -96,7 +98,7 @@
                       <rect x="9" y="40" width="36" height="5" rx="2.5" fill="#aac8ed"/>
                     </g>
                   </svg>
-                濾杯區
+                白濾杯
               </b>
               <b>
                 <svg viewBox="0 0 60 56" aria-hidden="true">
@@ -106,35 +108,37 @@
                       <path d="m19 26 10 11" fill="none" stroke-dasharray="2 2"/>
                     </g>
                   </svg>
-                濾紙區
+                濾紙
               </b>
             </div>
             <div class="wh-route-map">
-              <svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">
-                <polyline points="50,50 50,150 150,250"/>
+              <svg viewBox="0 0 200 500" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="50,50 50,150 50,250 150,350 150,450"/>
               </svg>
-              <ol class="wh-route-list" aria-label="撿貨順序、交易時間與商品">
+              <ol class="wh-route-list" aria-label="包貨順序、交易時間與商品">
                 <li><b>A</b><time datetime="09:02">09:02</time><span class="wh-cup">白濾杯 × 1</span></li>
                 <li><b>C</b><time datetime="09:08">09:08</time><span class="wh-cup">白濾杯 × 1</span></li>
+                <li><b>E</b><time datetime="09:15">09:15</time><span class="wh-cup">白濾杯 × 1</span></li>
                 <li><b>B</b><time datetime="09:05">09:05</time><span class="wh-filter">濾紙 × 1</span></li>
+                <li><b>D</b><time datetime="09:12">09:12</time><span class="wh-filter">濾紙 × 1</span></li>
               </ol>
             </div>
-            <div class="wh-route-foot"><span>A → C → B</span><b>換區 1 次</b></div>
+            <div class="wh-route-foot"><span>A → C → E → B → D</span><b>切換 1 次</b></div>
           </div>
         </div>
-        <figcaption>同一批訂單改按商品排序，撿完兩個白濾杯再去拿濾紙。</figcaption>
+        <figcaption>先包 3 筆白濾杯，再包 2 筆濾紙，中間只換一次商品。</figcaption>
       </figure>
       <div class="wh-copy">
         <p>後來調整了出貨順序。同一批要出貨的訂單，會把<strong>同類商品的訂單排在一起</strong>。</p>
-        <p>A 跟 C 都買白濾杯，走到濾杯區就能一次拿兩個，再去拿 B 的濾紙。三筆訂單還是分開核對、各自裝箱。</p>
-        <p>以前想少走一趟，得先往後翻幾張單，看看還有誰也買了白濾杯。現在照著單子往下撿就好，整批濾杯撿完，再換到濾紙區。</p>
+        <p>A、C、E 都買白濾杯，這 3 筆就連著包。包完白濾杯，再包 B 跟 D 的濾紙。</p>
+        <p>每筆訂單一樣要核對、分開包。只是同事可以專心把同一款商品包完，整批下來只要切換 1 次。</p>
       </div>
     </dd>
   </div>
 </dl>
 
 <h2 id="slip">二、出貨單，用一張紙做個人化溝通</h2>
-<p>三張單子裡，最喜歡出貨單這個改法。每個包裹本來就會附一張出貨單，印完商品明細，下面往往還空了一大塊。</p>
+<p>三張單子裡，最喜歡出貨單這個改法。每個包裹本來就會附一張，顧客拆開包裹就看得到。</p>
 <dl class="wh-compare" aria-labelledby="slip">
   <div>
     <dt tabindex="-1"><span class="wh-stage">優化前</span><span class="wh-case">印完明細，下面一片空白</span></dt>
@@ -167,12 +171,11 @@
             </div>
           </div>
         </div>
-        <figcaption>新客和已經加 LINE 的顧客買了同一組商品，兩張出貨單的明細下方都留白。</figcaption>
+        <figcaption>商品明細只佔兩行，底下整塊版位都空著。</figcaption>
       </figure>
       <div class="wh-copy">
-        <p>以前出貨單主要是給顧客核對商品用的。像這筆訂單只買了一組手沖組，明細就兩行，一個濾杯、一包濾紙。</p>
-        <p>下面空著滿可惜的。最先想到的是放一個加入 LINE 好友的 QR Code，顧客拆開包裹就可以直接掃。</p>
-        <p>後來想到，有些顧客就是收到 LINE 的活動訊息才下單的。包裹寄到他手上，又請他加一次好友，這個版位還是浪費了。</p>
+        <p>以前出貨單主要是讓顧客核對品項跟數量。像這筆手沖組的訂單，明細就一個濾杯、一包濾紙。</p>
+        <p>這麼大一塊版位空著真的好可惜。出貨單本來就要印，多放點資訊的成本又很低，何不好好利用呢？</p>
       </div>
     </dd>
   </div>
@@ -301,7 +304,6 @@
         <figcaption>以一頁四張為例，轉成四張獨立的貼紙，每個包裹各貼一張。</figcaption>
       </figure>
       <div class="wh-copy">
-        <p>後來發現，同一個通路的標籤，雖然每張的收件人跟地址都不同，但只要版型沒變，每次下剪刀的位置都一樣。</p>
         <p>後來做了<strong>標籤格式標準化</strong>。檔案下載後，會依照各通路的版型，自動把每張標籤分開，轉成標籤機能直接列印的格式。</p>
         <p>原本一張 A4 上的 4 張標籤，現在印出來就是 4 張獨立的貼紙。同事核對完包裹，撕下來就能貼。</p>
       </div>
