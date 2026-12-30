@@ -17,7 +17,7 @@ const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
 const description = '從標籤單、出貨單到撿貨單，分享我怎麼省下裁標籤的動作、調整商品出貨排序讓同事少走幾趟、用出貨單做個人化溝通、彙整各通路的撿貨量，再看全通路銷售與即時庫存，決定下一檔活動要先補什麼貨。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T11:52:33+08:00';
+const modified = '2026-12-30T11:58:06+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
