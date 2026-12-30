@@ -26,12 +26,14 @@
 .wh-story .wh-toc a { color:#254e84; text-decoration:none }
 .wh-story .wh-toc a:hover, .wh-story .wh-reading a:hover { text-decoration:underline; text-underline-offset:4px }
 .wh-story :is(button,summary,a):focus-visible { outline:2px solid #2466d2; outline-offset:3px }
-/* Keep the thank-you sentence together by clause, even on narrow screens. */
-.wh-story .wh-ending p:last-child { word-break:keep-all; text-wrap:balance }
-@media (max-width:359px) {
-  .wh-story .wh-ending p:last-child { font-feature-settings:"halt"; letter-spacing:-.03em }
+.wh-ending { container:closing / inline-size; border-top:1px solid var(--line); padding-top:1.6em; margin-top:2em }
+/* Size the sign-off to its column. The browser can still wrap it when space runs out. */
+.wh-story .wh-ending p:last-child {
+  font-size:clamp(14px,4.85cqi,17px); letter-spacing:-.03em; font-feature-settings:"halt";
 }
-.wh-ending { border-top:1px solid var(--line); padding-top:1.6em; margin-top:2em }
+@container closing (min-width:580px) {
+  .wh-story .wh-ending p:last-child { font-size:clamp(14px,2.4cqi,18px) }
+}
 /* Match the reading list in the page optimization article. */
 .wh-story #reading {
   display:flex; align-items:center; gap:.66em; margin:2em 0 1.1em;
