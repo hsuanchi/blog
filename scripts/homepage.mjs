@@ -7,7 +7,7 @@ export const HOMEPAGE_META = {
   title: "Max行銷誌｜行銷、數據與自動化",
   description: "跟著 Max 的「數據怪獸」系列，從真實電商案例學數據分析。用 GTM 和 GA4 追蹤點擊與表單，用 Data Studio 製作儀表板，再用 Python 自動整理資料、分析競品。",
   site: "Max行銷誌",
-  modified: "2026-12-26T15:28:27+08:00",
+  modified: "2026-12-30T14:11:53+08:00",
   image: "/image/data-monster/home-09a32a064e7c.jpg",
   alt: "Max行銷誌的數據怪獸拿著放大鏡，觀察城市上方的橘色折線圖",
   width: 1200,
@@ -99,9 +99,24 @@ export function homepageCountText(count) {
   return `${count} 篇`;
 }
 
+// The hero is papered with every article title, newest first. The newest ones run once more at the end
+// so that the text reaches the bottom edge in every layout; what doesn't fit is cut off by the hero.
+const HERO_TITLE_REPEATS = 24;
+
+function fillHeroTitles($, posts) {
+  const wall = $("[data-article-titles]").empty();
+  const articles = posts.filter((post) => post.slug !== "author")
+    .sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
+  for (const [index, post] of [...articles, ...articles.slice(0, HERO_TITLE_REPEATS)].entries()) {
+    if (index) wall.append("／");
+    wall.append($("<a>").attr({ tabindex: "-1", href: `/post/${encodeURI(post.slug)}/` }).text(post.title.replace(/\s+/g, " ")));
+  }
+}
+
 // Every element tagged data-topic-count (learning-path steps, "看全部" buttons) shows its topic's count.
-export function enhanceHomepage($, { counts }) {
+export function enhanceHomepage($, { counts, posts }) {
   for (const topic of HOMEPAGE_TOPICS) {
     $(`[data-topic-count="${topic.anchor}"]`).text(homepageCountText(counts[topic.anchor]));
   }
+  if ($("[data-article-titles]").length) fillHeroTitles($, posts);
 }

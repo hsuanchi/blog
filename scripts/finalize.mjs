@@ -19,7 +19,7 @@ const SITE_ORIGIN = "https://www.maxlist.xyz";
 const OFFLINE_RUNTIME_VERSION = "20260802-7";
 await syncArchiveCounts(REPO_ROOT);
 const homepagePosts = await collectHomepagePosts(DOCS_ROOT);
-const homepageData = { counts: homepageTopicCounts(homepagePosts) };
+const homepageData = { counts: homepageTopicCounts(homepagePosts), posts: homepagePosts };
 const ARTICLE_WIDTH_VERSION = createHash("sha256")
   .update(await readFile(path.join(DOCS_ROOT, "assets/css/posts/article-width.css")))
   .digest("hex").slice(0, 12);
@@ -37,6 +37,7 @@ async function versionedAsset(file) {
   return `/${file}?v=${version}`;
 }
 const homeStyle = await versionedAsset("assets/css/homepage.css");
+const homeHeroStyle = await versionedAsset("assets/css/home-hero.css");
 const homeScript = await versionedAsset("assets/js/homepage.js");
 const authorStyle = await versionedAsset("assets/css/author.css");
 
@@ -901,6 +902,7 @@ for (const file of htmlFiles) {
   if (relativeFile === "index.html") {
     $("#coffee-guides, #netsuite-guides, #maxlist-coffee-home-style").remove();
     $('link[href*="assets/css/posts/netsuite.css"]').remove();
+    $("#maxlist-home-hero-css").attr("href", homeHeroStyle);
     enhanceHomepage($, homepageData);
   }
   if (relativeFile === "index.html" || relativeFile === "首頁/index.html") {
@@ -995,7 +997,10 @@ await writeFileEnsured(
   `window.MAXLIST_SEARCH_INDEX=${JSON.stringify(searchDocuments)};\n`
 );
 
+// The search and 404 pages start as copies of the homepage, but they don't show its hero.
+const HOME_HERO_ASSETS = "#maxlist-home-hero-css, #maxlist-home-hero-font";
 const $search = load(homepage, { decodeEntities: false });
+$search(HOME_HERO_ASSETS).remove();
 installHomeHeader($search, "search/index.html");
 $search("body").removeClass("home blog").addClass("search-results-page");
 setHomepageHead($search, {
@@ -1028,6 +1033,7 @@ retargetPageResources($search, `${SITE_ORIGIN}/`, SEARCH_PAGE_OUTPUT);
 await writeFileEnsured(SEARCH_PAGE_OUTPUT, cleanGeneratedText($search.html()));
 
 const $404 = load(homepage, { decodeEntities: false });
+$404(HOME_HERO_ASSETS).remove();
 installHomeHeader($404, "404.html");
 // Pages serves the same document at arbitrary missing paths. Base relative
 // assets at the site root on HTTP, but keep local file previews portable.

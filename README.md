@@ -40,7 +40,7 @@ npm run serve
 
 所有文章先遵循 [AGENTS.md 的文章通用規範](AGENTS.md)：外部網頁連結一律使用 `target="_blank" rel="noopener noreferrer"`，既有的其他 `rel` 值須保留。建置與驗證流程會同步處理文章及共用元件。
 
-`finalize` 會依文章內容自動更新側邊欄與頁尾 Archives 的文章總數及所有年度篇數，統一使用「篇」，並更新共用元件版本；`validate` 會核對顯示的篇數。
+`finalize` 會依文章內容自動更新側邊欄與頁尾 Archives 的文章總數及所有年度篇數，統一使用「篇」，並更新共用元件版本；`validate` 會核對顯示的篇數。首頁主視覺鋪滿的文章標題也由 `finalize` 依發布日期重新產生，不必手動編輯。
 
 NetSuite 教學系列先閱讀並遵循 [NetSuite 教學系列製作規範](NETSUITE_GUIDE_RULES.md)，沿用已確認的首圖、內文配色、FAQ 與預覽發布流程。
 

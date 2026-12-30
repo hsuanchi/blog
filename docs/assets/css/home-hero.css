@@ -1,0 +1,203 @@
+/* Homepage hero: every article title is the texture, and the blog's name shows through it.
+   `npm run finalize` fills .mh-sea-titles (scripts/homepage.mjs), so new articles join on their own.
+   The colours are those of the article covers. Vertical positions are whole lines of titles (--lh),
+   so the solid patches behind the label and the tagline never cut a line in half. */
+#maxlist-home .mh-hero {
+  --hero-rose: #995452;
+  --hero-pink: #ff8580;
+  --hero-ink: #3a1413;
+  position: relative;
+  container-type: inline-size;
+  width: var(--mh-column);
+  margin: 0 auto;
+  border-radius: clamp(18px, 2vw, 34px);
+  overflow: hidden;
+  isolation: isolate;
+}
+#maxlist-home .mh-sea {
+  --fs: .82cqw;
+  --lh: calc(var(--fs) * 1.374);
+  --rows: 37;
+  --tag-rows: 3;
+  --tag-up: 2;
+  --tag-size: clamp(19px, 1.985cqw, 27px);
+  --mark: max(44px, calc(var(--lh) * 3));
+  position: relative;
+  height: calc(var(--lh) * var(--rows));
+  overflow: hidden;
+  background: var(--hero-rose);
+  font-family: var(--mh-text);
+}
+#maxlist-home .mh-sea h1 {
+  position: absolute;
+  left: -1.32cqw;
+  top: 5.45cqw;
+  width: 100.15cqw;
+  display: flex;
+  justify-content: center;
+  font: 900 20.22cqw/1.47 var(--mh-display);
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  color: #fff;
+}
+#maxlist-home .mh-sea h1 span:first-child { letter-spacing: -.06em; }
+#maxlist-home .mh-sea-titles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: var(--fs);
+  font-weight: 500;
+  line-height: var(--lh);
+  text-align: justify;
+  word-break: break-all;
+  color: rgba(255, 133, 128, .5);
+}
+#maxlist-home .mh-sea-titles a {
+  color: inherit;
+  transition: none;
+}
+#maxlist-home .mh-sea-titles a:hover {
+  color: #fff;
+  background: var(--hero-ink);
+  box-shadow: 0 0 0 2px var(--hero-ink);
+}
+#maxlist-home .mh-sea-label,
+#maxlist-home .mh-sea-tagline {
+  position: absolute;
+  left: 3.24cqw;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+#maxlist-home .mh-sea-label {
+  top: calc(var(--lh) * 2);
+  height: calc(var(--lh) * 2);
+  padding: 0 .9em;
+  background: var(--hero-pink);
+  color: var(--hero-ink);
+  font: 700 clamp(11px, 1.1cqw, 15px)/1 "JetBrains Mono", ui-monospace, Menlo, monospace;
+  letter-spacing: .1em;
+}
+#maxlist-home .mh-sea-tagline {
+  bottom: calc(var(--lh) * var(--tag-up));
+  height: calc(var(--lh) * var(--tag-rows));
+  padding-right: .65em;
+  background: var(--hero-rose);
+  color: #fff;
+  font-size: var(--tag-size);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .01em;
+}
+#maxlist-home .mh-sea-cta,
+#maxlist-home .mh-sea-mark {
+  position: absolute;
+  bottom: calc(var(--lh) * (var(--tag-up) + var(--tag-rows) / 2));
+  transform: translateY(50%);
+  display: flex;
+  align-items: center;
+  background: var(--hero-pink);
+  line-height: 1;
+}
+#maxlist-home .mh-sea-cta {
+  left: calc(3.24cqw + var(--tag-size) * 17.1);
+  gap: .6em;
+  min-height: var(--mark);
+  padding: 0 1em;
+  color: var(--hero-ink);
+  font-size: clamp(16px, 1.47cqw, 20px);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .15s;
+}
+#maxlist-home .mh-sea-cta svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+}
+#maxlist-home .mh-sea-cta:hover { background: #fff; color: var(--hero-ink); }
+#maxlist-home .mh-sea-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* The square M mark of the article covers. */
+#maxlist-home .mh-sea-mark {
+  right: 3.24cqw;
+  justify-content: center;
+  width: var(--mark);
+  height: var(--mark);
+  color: #934f4c;
+  font-family: "PingFang TC", "Noto Sans TC", sans-serif;
+  font-size: calc(var(--mark) * .74);
+  font-weight: 600;
+}
+
+/* The titles are a texture on touch screens: too small to tap, and a swipe must scroll the page. */
+@media (hover: none) {
+  #maxlist-home .mh-sea-titles { pointer-events: none; }
+}
+@media (min-width: 1100px) {
+  #maxlist-home .mh-hero { border-radius: min(2vw, 28px); }
+}
+@media (max-width: 1279px) {
+  #maxlist-home .mh-sea { --fs: 1cqw; --rows: 30; }
+}
+@media (max-width: 1100px) {
+  #maxlist-home .mh-sea { --fs: 1.22cqw; --rows: 25; }
+}
+@media (max-width: 880px) {
+  #maxlist-home .mh-sea { --fs: 1.62cqw; --rows: 20; --tag-rows: 2; }
+}
+@media (max-width: 700px) {
+  #maxlist-home .mh-sea {
+    --fs: 1.8cqw;
+    --rows: 61;
+    --tag-rows: 5;
+    --tag-up: 10;
+    --cta-up: 4;
+    --tag-size: max(15px, 5.3cqw);
+    --mark: max(46px, 12.9cqw);
+  }
+  #maxlist-home .mh-sea h1 {
+    left: 0;
+    top: 25.7cqw;
+    width: auto;
+    display: block;
+    font-size: 32.4cqw;
+    line-height: 1.16;
+    letter-spacing: -.05em;
+  }
+  #maxlist-home .mh-sea h1 span { display: block; margin-left: 2.8cqw; }
+  #maxlist-home .mh-sea h1 span:first-child {
+    margin-left: 3.9cqw;
+    font-size: 45.8cqw;
+    line-height: .92;
+    letter-spacing: -.07em;
+  }
+  #maxlist-home .mh-sea-label,
+  #maxlist-home .mh-sea-tagline,
+  #maxlist-home .mh-sea-cta { left: 5.03cqw; }
+  #maxlist-home .mh-sea-label {
+    height: calc(var(--lh) * 3);
+    font-size: clamp(10.5px, 3.21cqw, 17px);
+    letter-spacing: .07em;
+  }
+  #maxlist-home .mh-sea-cta,
+  #maxlist-home .mh-sea-mark {
+    bottom: calc(var(--lh) * var(--cta-up));
+    transform: none;
+  }
+  #maxlist-home .mh-sea-cta { font-size: max(16px, 4.75cqw); }
+  #maxlist-home .mh-sea-mark { right: 5.03cqw; }
+}
+@media (max-width: 560px) {
+  #maxlist-home .mh-sea { --fs: 2.25cqw; --rows: 49; --tag-rows: 4; --tag-up: 8; --cta-up: 3; }
+  #maxlist-home .mh-sea-label { height: calc(var(--lh) * 2); }
+}
+@media (max-width: 430px) {
+  #maxlist-home .mh-sea {
+    --fs: 2.6816cqw;
+    --lh: calc(var(--fs) * 1.3646);
+    --rows: 41;
+    --tag-rows: 3;
+    --tag-up: 7;
+    --cta-up: 2.4;
+  }
+}
