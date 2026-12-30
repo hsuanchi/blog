@@ -321,7 +321,7 @@ body.postid-11013 :is(#stock,#sorting), body.postid-11013 .guide-link:is([href="
 }
 
 @media (max-width:767px) {
-  body.postid-11013 #story-hero .story-title { white-space:pre-line }
+  body.postid-11013 #story-hero.plain-cover { aspect-ratio:16/9; background:#995452 }
 }
 
 /* Phone reading layout for this article only. */
