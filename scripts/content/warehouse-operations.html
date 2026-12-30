@@ -19,59 +19,94 @@
   <div>
     <dt>優化前</dt>
     <dd>
-      <p>在賣場後台，我幫手沖組開一個商品編號（SKU），訂好價格就可以賣了。等到要出貨，倉庫的同事拿到訂單，上面寫著「手沖組 3 組」。問題來了，貨架上哪一格放手沖組？</p>
-      <p>架上只有濾杯跟濾紙。同事得先把這 3 組拆成 3 個濾杯、3 包濾紙，接著看通路乙的訂單，把單買的 2 個濾杯和 1 包濾紙分別加回去。</p>
-      <p>3 加 1 當然很好算。麻煩的是，假如我又開了一個「濾杯送兩包濾紙」的活動，同樣寫著 3 組，這次要拿的濾紙就變成 6 包。每天撿貨前，得先弄清楚我在各通路開了哪些組合、每組各放幾包。</p>
+      <div class="wh-copy">
+        <p>在賣場後台，我幫手沖組開一個商品編號（SKU），訂好價格就可以賣了。等到要出貨，倉庫的同事拿到訂單，上面寫著「手沖組 3 組」。問題來了，貨架上哪一格放手沖組？</p>
+        <p>架上只有濾杯跟濾紙。同事得先把這 3 組拆成 3 個濾杯、3 包濾紙，接著看通路乙的訂單，把單買的 2 個濾杯和 1 包濾紙分別加回去。</p>
+        <p>3 加 1 當然很好算。麻煩的是，假如我又開了一個「濾杯送兩包濾紙」的活動，同樣寫著 3 組，這次要拿的濾紙就變成 6 包。每天撿貨前，得先弄清楚我在各通路開了哪些組合、每組各放幾包。</p>
+      </div>
+      <figure class="wh-figure wh-before wh-manual">
+        <div class="wh-label">HTML 介面示意 · 人工拆組合</div>
+        <div class="wh-window">
+          <div class="wh-bar">兩個通路的訂單<small>示意資料</small></div>
+          <div class="wh-desk">
+            <div class="wh-tickets">
+              <div>
+                <b>通路甲</b>
+                <span>手沖組 <b>3 組</b></span>
+              </div>
+              <div>
+                <b>通路乙</b>
+                <span>濾杯 <b>2 個</b></span>
+                <span>濾紙 <b>1 包</b></span>
+              </div>
+            </div>
+            <div class="wh-pencil">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15 16 3q1.5-1.5 3 0l2 2q1.5 1.5 0 3L9 20l-6 1Z" fill="#d9eaff"/>
+                <path d="m4 15 5 5M14 5l5 5M7 17l10-10M12 21h10"/>
+              </svg>
+              每天撿貨前，先手算
+            </div>
+            <div class="wh-notepad">
+              <div>濾杯 <span>3 ＋ 2</span>＝<b>5 個</b></div>
+              <div>濾紙 <span><em>3</em> ＋ 1</span>＝<b>4 包</b></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>每組放 1 包濾紙，賣 3 組就得多拿 3 包。要是換成每組送 2 包，紅圈裡就得改填 6。</figcaption>
+      </figure>
     </dd>
   </div>
   <div>
     <dt>優化後</dt>
     <dd>
-      <p>後來我想，最清楚一組裡面有什麼的人，應該是開這個組合的我啊！怎麼會變成我只要設定一次售價，倉庫的同事卻得每天幫我算一次？</p>
-      <p>現在開組合時，我就把裡面有哪些單品、每樣要放幾個一起記下來。每天各通路的訂單進來後，組合會自動拆開，跟單買的數量一起加總成撿貨單。</p>
-      <p>回到原本這批訂單，走到濾杯那一格，單子上寫的是 <strong>5 個濾杯</strong>。走到濾紙那一格，就拿 <strong>4 包濾紙</strong>。至於其中哪 3 包要跟濾杯裝在一起，等到分裝每筆訂單時再看。</p>
+      <div class="wh-copy">
+        <p>後來我想，最清楚一組裡面有什麼的人，應該是開這個組合的我啊！怎麼會變成我只要設定一次售價，倉庫的同事卻得每天幫我算一次？</p>
+        <p>現在開組合時，我就把裡面有哪些單品、每樣要放幾個一起記下來。每天各通路的訂單進來後，組合會自動拆開，跟單買的數量一起加總成撿貨單。</p>
+        <p>回到原本這批訂單，走到濾杯那一格，單子上寫的是 <strong>5 個濾杯</strong>。走到濾紙那一格，就拿 <strong>4 包濾紙</strong>。至於其中哪 3 包要跟濾杯裝在一起，等到分裝每筆訂單時再看。</p>
+      </div>
+      <figure class="wh-figure">
+        <div class="wh-label">HTML 介面示意 · 撿貨單</div>
+        <div class="wh-window">
+          <div class="wh-bar">今日撿貨彙總<small>示意資料</small></div>
+          <div class="wh-pick">
+            <div class="wh-orders">
+              <div><span>通路甲</span><b>濾杯＋濾紙</b><strong>3 組</strong></div>
+              <div><span>通路乙</span><b>濾杯</b><strong>2 個</strong></div>
+              <div><span>通路乙</span><b>濾紙</b><strong>1 包</strong></div>
+            </div>
+            <span class="wh-arrow" aria-hidden="true">→</span>
+            <div class="wh-take">
+              <div>
+                <svg viewBox="0 0 60 56" aria-hidden="true">
+                  <g stroke="#3866a1" stroke-width="2" stroke-linejoin="round" fill="none">
+                    <path d="M45 15h5c11 0 6 16-12 16" stroke-width="4"/>
+                    <path d="M5 12h44L34 40H20Z" fill="#d9eaff"/>
+                    <ellipse cx="27" cy="12" rx="22" ry="5" fill="white"/>
+                    <path d="M14 18l10 19m1-18 2 18m10-18-6 18" stroke="#769cce"/>
+                    <rect x="9" y="40" width="36" height="5" rx="2.5" fill="#aac8ed"/>
+                  </g>
+                </svg>
+                <div><b>濾杯 A</b><small>3 ＋ 2</small></div><strong>5 個</strong>
+              </div>
+              <div class="wh-mark">
+                <svg viewBox="0 0 60 56" aria-hidden="true">
+                  <g stroke="#aa5549" stroke-width="1.9" stroke-linejoin="round">
+                    <path d="M9 5h42v46H9z" fill="#ffe1d8"/><path d="M9 10h42M9 46h42"/>
+                    <path d="M15 25Q30 13 45 25L33 39h-6Z" fill="#fff"/>
+                    <path d="m19 26 10 11" fill="none" stroke-dasharray="2 2"/>
+                  </g>
+                </svg>
+                <div><b>濾紙 B</b><small>3 ＋ 1</small></div><strong>4 包</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>通路甲每賣一組，倉庫就得多拿一包濾紙。只看「濾紙」那一列，會少拿 3 包。</figcaption>
+      </figure>
     </dd>
   </div>
 </dl>
-<figure class="wh-figure">
-  <div class="wh-label">HTML 介面示意 · 撿貨單</div>
-  <div class="wh-window">
-    <div class="wh-bar">今日撿貨彙總<small>示意資料</small></div>
-    <div class="wh-pick">
-      <div class="wh-orders">
-        <div><span>通路甲</span><b>濾杯＋濾紙</b><strong>3 組</strong></div>
-        <div><span>通路乙</span><b>濾杯</b><strong>2 個</strong></div>
-        <div><span>通路乙</span><b>濾紙</b><strong>1 包</strong></div>
-      </div>
-      <span class="wh-arrow" aria-hidden="true">→</span>
-      <div class="wh-take">
-        <div>
-          <svg viewBox="0 0 60 56" aria-hidden="true">
-            <g stroke="#3866a1" stroke-width="2" stroke-linejoin="round" fill="none">
-              <path d="M45 15h5c11 0 6 16-12 16" stroke-width="4"/>
-              <path d="M5 12h44L34 40H20Z" fill="#d9eaff"/>
-              <ellipse cx="27" cy="12" rx="22" ry="5" fill="white"/>
-              <path d="M14 18l10 19m1-18 2 18m10-18-6 18" stroke="#769cce"/>
-              <rect x="9" y="40" width="36" height="5" rx="2.5" fill="#aac8ed"/>
-            </g>
-          </svg>
-          <div><b>濾杯 A</b><small>3 ＋ 2</small></div><strong>5 個</strong>
-        </div>
-        <div class="wh-mark">
-          <svg viewBox="0 0 60 56" aria-hidden="true">
-            <g stroke="#aa5549" stroke-width="1.9" stroke-linejoin="round">
-              <path d="M9 5h42v46H9z" fill="#ffe1d8"/><path d="M9 10h42M9 46h42"/>
-              <path d="M15 25Q30 13 45 25L33 39h-6Z" fill="#fff"/>
-              <path d="m19 26 10 11" fill="none" stroke-dasharray="2 2"/>
-            </g>
-          </svg>
-          <div><b>濾紙 B</b><small>3 ＋ 1</small></div><strong>4 包</strong>
-        </div>
-      </div>
-    </div>
-  </div>
-  <figcaption>通路甲每賣一組，倉庫就得多拿一包濾紙。只看「濾紙」那一列，會少拿 3 包。</figcaption>
-</figure>
 
 <h2 id="slip">二、出貨單，用一張紙做個人化溝通</h2>
 <p>這是我自己最喜歡的一個調整。剛剛的撿貨單是給倉庫同事看的。接下來這張出貨單，會跟著商品放進包裹裡，最後拿到它的人是顧客。</p>
@@ -79,43 +114,62 @@
   <div>
     <dt>優化前</dt>
     <dd>
-      <p>假設你只買了一套手沖組。打開包裹，出貨單上印著品名跟數量，往下看，嗯，沒了。這麼大一張紙，商品明細只用掉上面一小塊。</p>
-      <p>我一直覺得下面那塊空白滿可惜的。很直覺的做法，就是在那裡放一個加入 LINE 好友的 QR Code。每個包裹都會附出貨單，剛好每個人都有機會看到。</p>
-      <p>但再想一下，假如你早上才收到我們的 LINE 活動訊息，點進去買了一套手沖組。過幾天拆開包裹，我又拿一張紙問你，要不要加我 LINE？</p>
+      <div class="wh-copy">
+        <p>假設你只買了一套手沖組。打開包裹，出貨單上印著品名跟數量，往下看，嗯，沒了。這麼大一張紙，商品明細只用掉上面一小塊。</p>
+        <p>我一直覺得下面那塊空白滿可惜的。很直覺的做法，就是在那裡放一個加入 LINE 好友的 QR Code。每個包裹都會附出貨單，剛好每個人都有機會看到。</p>
+        <p>但再想一下，假如你早上才收到我們的 LINE 活動訊息，點進去買了一套手沖組。過幾天拆開包裹，我又拿一張紙問你，要不要加我 LINE？</p>
+      </div>
+      <figure class="wh-figure wh-before wh-unused">
+        <div class="wh-label">HTML 介面示意 · 原本的出貨單</div>
+        <div class="wh-window">
+          <div class="wh-bar">包裹裡的那張紙<small>示意資料</small></div>
+          <div class="wh-slip">
+            <div class="wh-paper">
+              <div class="wh-paper-head"><b>出貨單</b><small>商品明細</small></div>
+              <div class="wh-orderline">手沖組<span>1 組</span></div>
+              <small>濾杯 × 1、濾紙 × 1</small>
+              <div class="wh-blank"><span>原本留白的地方</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>同樣買一組，第一次下單的客人和已經加 LINE 的老客人，收到的出貨單長得一樣。</figcaption>
+      </figure>
     </dd>
   </div>
   <div>
     <dt>優化後</dt>
     <dd>
-      <p>平常發 LINE 訊息，我們會先想這則訊息要發給誰。我想把同樣的做法用在出貨單上，讓這張紙也能做<strong>個人化溝通</strong>。</p>
-      <p>舉例來說，兩個人買了同一組手沖組，明細完全一樣。還沒加好友的那位，可以邀請他加 LINE，順便告訴他去哪裡看濾紙怎麼摺。已經是好友的那位，這個位置就能留給近期活動，或是他剛升等的會員權益。</p>
-      <p>我喜歡這樣做，還有一個很實際的原因。訊息在出貨單印出來時就決定好了，包貨的人照原本的方式放進去就好。就算同一批包裹裡有三種不同的訊息，同事也不用在包貨桌上挑傳單，更<strong>不用再多塞一張紙</strong>。</p>
+      <div class="wh-copy">
+        <p>平常發 LINE 訊息，我們會先想這則訊息要發給誰。我想把同樣的做法用在出貨單上，讓這張紙也能做<strong>個人化溝通</strong>。</p>
+        <p>舉例來說，兩個人買了同一組手沖組，明細完全一樣。還沒加好友的那位，可以邀請他加 LINE，順便告訴他去哪裡看濾紙怎麼摺。已經是好友的那位，這個位置就能留給近期活動，或是他剛升等的會員權益。</p>
+        <p>我喜歡這樣做，還有一個很實際的原因。訊息在出貨單印出來時就決定好了，包貨的人照原本的方式放進去就好。就算同一批包裹裡有三種不同的訊息，同事也不用在包貨桌上挑傳單，更<strong>不用再多塞一張紙</strong>。</p>
+      </div>
+      <figure class="wh-figure">
+        <div class="wh-label">HTML 介面示意 · 出貨單</div>
+        <div class="wh-window">
+          <div class="wh-bar">出貨單上的空白版位<small>示意資料</small></div>
+          <div class="wh-slip">
+            <div class="wh-switch" role="group" aria-label="切換出貨單的顧客情境" data-group="customer">
+              <button type="button" data-value="invite" aria-pressed="true">還沒加 LINE</button>
+              <button type="button" data-value="event" aria-pressed="false">已加好友</button>
+              <button type="button" data-value="member" aria-pressed="false">會員升等</button>
+            </div>
+            <div class="wh-paper">
+              <div class="wh-paper-head"><b>出貨單</b><small>商品明細</small></div>
+              <div class="wh-orderline">手沖組<span>1 組</span></div>
+              <small>濾杯 × 1、濾紙 × 1</small>
+              <div class="wh-message wh-mark" aria-live="polite" aria-atomic="true">
+                <b>加入我們的 LINE 好友</b>
+                <span>第一次手沖？加好友，看看濾紙怎麼摺。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>切換上方的顧客情境，商品明細都一樣，只有原本留白的地方換了內容。</figcaption>
+      </figure>
     </dd>
   </div>
 </dl>
-<figure class="wh-figure">
-  <div class="wh-label">HTML 介面示意 · 出貨單</div>
-  <div class="wh-window">
-    <div class="wh-bar">出貨單上的空白版位<small>示意資料</small></div>
-    <div class="wh-slip">
-      <div class="wh-switch" role="group" aria-label="切換出貨單的顧客情境" data-group="customer">
-        <button type="button" data-value="invite" aria-pressed="true">還沒加 LINE</button>
-        <button type="button" data-value="event" aria-pressed="false">已加好友</button>
-        <button type="button" data-value="member" aria-pressed="false">會員升等</button>
-      </div>
-      <div class="wh-paper">
-        <div class="wh-paper-head"><b>出貨單</b><small>商品明細</small></div>
-        <div class="wh-orderline">手沖組<span>1 組</span></div>
-        <small>濾杯 × 1、濾紙 × 1</small>
-        <div class="wh-message wh-mark" aria-live="polite" aria-atomic="true">
-          <b>加入我們的 LINE 好友</b>
-          <span>第一次手沖？加好友，看看濾紙怎麼摺。</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <figcaption>切換上方的顧客情境，商品明細都一樣，只有原本留白的地方換了內容。</figcaption>
-</figure>
 
 <h2 id="labels">三、標籤單，印出來就能貼</h2>
 <p>包裹裡面那張紙，我想的是還能多放些什麼。包裹外面這張寄件標籤，我想的剛好相反，有沒有哪個動作可以省掉？</p>
@@ -123,45 +177,71 @@
   <div>
     <dt>優化前</dt>
     <dd>
-      <p>各通路下載的寄件標籤，長得不太一樣。有些通路會把好幾張標籤排在同一張 A4 上。從電腦這頭看，檔案下載了，按了列印，這件事好像就做完了。</p>
-      <p>換到包貨桌這頭看，假設眼前有 4 個包裹，手上卻只有一張 A4。還得沿著每張標籤的邊界裁開，或是順著虛線撕開，分成 4 張，才有辦法一張一張貼。</p>
-      <p>如果今天只寄這 4 個包裹，拿把剪刀剪一剪，可能比我想辦法改這件事還快。可是今天裁完這一疊，明天同一個通路的訂單進來，還有一疊。</p>
+      <div class="wh-copy">
+        <p>各通路下載的寄件標籤，長得不太一樣。有些通路會把好幾張標籤排在同一張 A4 上。從電腦這頭看，檔案下載了，按了列印，這件事好像就做完了。</p>
+        <p>換到包貨桌這頭看，假設眼前有 4 個包裹，手上卻只有一張 A4。還得沿著每張標籤的邊界裁開，或是順著虛線撕開，分成 4 張，才有辦法一張一張貼。</p>
+        <p>如果今天只寄這 4 個包裹，拿把剪刀剪一剪，可能比我想辦法改這件事還快。可是今天裁完這一疊，明天同一個通路的訂單進來，還有一疊。</p>
+      </div>
+      <figure class="wh-figure wh-before wh-cut">
+        <div class="wh-label">HTML 介面示意 · 手工裁標籤</div>
+        <div class="wh-window">
+          <div class="wh-bar">一張 A4，四個包裹<small>示意資料</small></div>
+          <div class="wh-print" aria-hidden="true">
+            <div class="wh-a4">
+              <i>甲</i><i>乙</i><i>丙</i><i>丁</i>
+            </div>
+            <svg viewBox="0 0 92 48" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M61 22 2 38Q5 30 12 28l47-11Z" fill="#a0b6d0" stroke="#516a8b"/>
+                <path d="M60 31 11 18Q5 16 2 10l59 14Z" fill="#dae4ef" stroke="#516a8b"/>
+                <circle cx="46" cy="24" r="3.2" fill="#fff" stroke="#516a8b"/>
+                <g stroke="#c54b46" stroke-width="5">
+                  <path d="m56 20 7-6M56 28l7 6"/>
+                  <ellipse cx="74" cy="11" rx="13" ry="7" transform="rotate(-13 74 11)"/>
+                  <ellipse cx="74" cy="37" rx="13" ry="7" transform="rotate(13 74 37)"/>
+                </g>
+            </svg>
+          </div>
+        </div>
+        <figcaption>甲、乙、丙、丁各有一件包裹。沿著虛線把標籤分成四張，才能逐件核對、貼上去。</figcaption>
+      </figure>
     </dd>
   </div>
   <div>
     <dt>優化後</dt>
     <dd>
-      <p>後來我把各通路的檔案拿來看。每張標籤要貼到哪一個包裹，得看這次的訂單。至於一張 A4 上的 4 張標籤要從哪裡分開，同一種版型每次都一樣。</p>
-      <p>所以我先做了<strong>標籤格式標準化</strong>。檔案下載後，會依照通路的版型自動轉成標籤機可以印的格式。原本排在同一頁的 4 張標籤，現在從標籤機出來就是 4 張獨立的貼紙。</p>
-      <p>回到包貨桌上，同事拿一張、核對包裹、撕下來貼上去，就能接著處理下一件。每件都得做的核對照常做，整疊拿去裁的那一步就省下來了。</p>
+      <div class="wh-copy">
+        <p>後來我把各通路的檔案拿來看。每張標籤要貼到哪一個包裹，得看這次的訂單。至於一張 A4 上的 4 張標籤要從哪裡分開，同一種版型每次都一樣。</p>
+        <p>所以我先做了<strong>標籤格式標準化</strong>。檔案下載後，會依照通路的版型自動轉成標籤機可以印的格式。原本排在同一頁的 4 張標籤，現在從標籤機出來就是 4 張獨立的貼紙。</p>
+        <p>回到包貨桌上，同事拿一張、核對包裹、撕下來貼上去，就能接著處理下一件。每件都得做的核對照常做，整疊拿去裁的那一步就省下來了。</p>
+      </div>
+      <figure class="wh-figure">
+        <div class="wh-label">HTML 介面示意 · 標籤格式標準化</div>
+        <div class="wh-window">
+          <div class="wh-bar">寄件標籤自動轉檔<small>示意資料</small></div>
+          <div class="wh-print">
+            <div>
+              <b>通路下載的 A4</b>
+              <div class="wh-a4" aria-hidden="true">
+                <i>甲</i><i>乙</i><i>丙</i><i>丁</i>
+              </div>
+              <small>一頁四張，先裁再貼</small>
+            </div>
+            <div class="wh-convert">自動轉檔<span aria-hidden="true">→</span></div>
+            <div>
+              <b>標籤機的貼紙</b>
+              <div class="wh-printer" aria-hidden="true">
+                <div class="wh-roll"></div><div class="wh-unit"></div>
+                <div class="wh-output"><i>甲</i></div>
+              </div>
+              <small>一次一張，印好直接貼</small>
+            </div>
+          </div>
+        </div>
+        <figcaption>以一頁四張為例，轉成四張獨立的貼紙，每個包裹各貼一張。</figcaption>
+      </figure>
     </dd>
   </div>
 </dl>
-<figure class="wh-figure">
-  <div class="wh-label">HTML 介面示意 · 標籤格式標準化</div>
-  <div class="wh-window">
-    <div class="wh-bar">寄件標籤自動轉檔<small>示意資料</small></div>
-    <div class="wh-print">
-      <div>
-        <b>通路下載的 A4</b>
-        <div class="wh-a4" aria-hidden="true">
-          <i>甲</i><i>乙</i><i>丙</i><i>丁</i>
-        </div>
-        <small>一頁四張，先裁再貼</small>
-      </div>
-      <div class="wh-convert">自動轉檔<span aria-hidden="true">→</span></div>
-      <div>
-        <b>標籤機的貼紙</b>
-        <div class="wh-printer" aria-hidden="true">
-          <div class="wh-roll"></div><div class="wh-unit"></div>
-          <div class="wh-output"><i>甲</i></div>
-        </div>
-        <small>一次一張，印好直接貼</small>
-      </div>
-    </div>
-  </div>
-  <figcaption>以一頁四張為例，轉成四張獨立的貼紙，每個包裹各貼一張。</figcaption>
-</figure>
 
 <h2 id="stock">四、全通路庫存統計，出完這批還剩多少？</h2>
 <p>撿貨單算出了今天要拿幾包濾紙。換成我要排下一檔活動，問法就不一樣了。假設下星期還想再賣 6 組手沖組，手邊的貨夠嗎？</p>
@@ -169,84 +249,153 @@
   <div>
     <dt>優化前</dt>
     <dd>
-      <p>沿用前面的例子。假設出貨前有 12 個濾杯、9 包濾紙，這批訂單還沒扣庫存。通路乙單賣了 2 個濾杯、1 包濾紙。這樣看起來，濾杯還有 10 個、濾紙還有 8 包，再賣 6 組應該綽綽有餘。</p>
-      <p>可是通路甲那 3 組手沖組，也得從這一批貨裡拿。就算我把兩個通路的報表放在一起，找「濾紙」兩個字，看到的還是單賣的那 1 包。</p>
-      <p>所以每次想知道濾紙還剩多少，我都得再回去找哪些組合用到它。前面倉庫為了撿貨算過一次，現在輪到我為了排活動再算一次。</p>
+      <div class="wh-copy">
+        <p>沿用前面的例子。假設出貨前有 12 個濾杯、9 包濾紙，這批訂單還沒扣庫存。通路乙單賣了 2 個濾杯、1 包濾紙。這樣看起來，濾杯還有 10 個、濾紙還有 8 包，再賣 6 組應該綽綽有餘。</p>
+        <p>可是通路甲那 3 組手沖組，也得從這一批貨裡拿。就算我把兩個通路的報表放在一起，找「濾紙」兩個字，看到的還是單賣的那 1 包。</p>
+        <p>所以每次想知道濾紙還剩多少，我都得再回去找哪些組合用到它。前面倉庫為了撿貨算過一次，現在輪到我為了排活動再算一次。</p>
+      </div>
+      <figure class="wh-figure wh-before wh-overcount">
+        <div class="wh-label">HTML 介面示意 · 只扣掉單買的濾紙</div>
+        <div class="wh-window">
+          <div class="wh-bar">濾紙還有 8 包嗎？<small>示意資料</small></div>
+          <div class="wh-pad">
+            <div class="wh-subtract">
+              <div><small>出貨前</small>9 包</div>－
+              <div><small>單買</small>1 包</div>＝
+              <div class="wh-mark"><small>看似剩下</small>8 包</div>
+            </div>
+            <div class="wh-shelf">
+              <div>
+                <span class="wh-packs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span>出完貨會剩 5 包</span>
+              </div>
+              <div>
+                <span class="wh-packs" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>手沖組要用 3 包</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>這 8 包裡，有 3 包得跟著手沖組出貨。只查品名「濾紙」，就會把這 3 包也算成還有貨。</figcaption>
+      </figure>
     </dd>
   </div>
   <div>
     <dt>優化後</dt>
     <dd>
-      <p>現在各通路的資料一更新，我就能從單品看這批訂單合計會用掉多少貨。12 個濾杯拿走 5 個，剩 7 個。9 包濾紙拿走 4 包，<strong>只剩 5 包</strong>。</p>
-      <p>如果我納悶，明明濾紙只單賣了 1 包，怎麼會用掉 4 包？切回組合看，就能找到另外 3 包是跟著通路甲的手沖組一起出的。</p>
-      <p>那下星期的 6 組呢？濾杯夠，濾紙少 1 包。而且我還得留一些給通路乙單買的客人。假如想留 2 包，手邊這批貨就只能湊 3 組。要照原計畫賣 6 組，我得先確認另外 3 包濾紙什麼時候會到。</p>
+      <div class="wh-copy">
+        <p>現在各通路的資料一更新，我就能從單品看這批訂單合計會用掉多少貨。12 個濾杯拿走 5 個，剩 7 個。9 包濾紙拿走 4 包，<strong>只剩 5 包</strong>。</p>
+        <p>如果我納悶，明明濾紙只單賣了 1 包，怎麼會用掉 4 包？切回組合看，就能找到另外 3 包是跟著通路甲的手沖組一起出的。</p>
+        <p>那下星期的 6 組呢？濾杯夠，濾紙少 1 包。而且我還得留一些給通路乙單買的客人。假如想留 2 包，手邊這批貨就只能湊 3 組。要照原計畫賣 6 組，我得先確認另外 3 包濾紙什麼時候會到。</p>
+      </div>
+      <figure class="wh-figure">
+        <div class="wh-label">HTML 介面示意 · 全通路庫存試算</div>
+        <div class="wh-window">
+          <div class="wh-bar">這批訂單要用掉多少貨？<small>示意資料</small></div>
+          <div class="wh-pad">
+            <div class="wh-switch" data-group="stock" role="group" aria-label="切換庫存試算的角度">
+              <button type="button" data-value="item" aria-pressed="true">看單品</button>
+              <button type="button" data-value="set" aria-pressed="false">回看組合</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <div data-view="item">
+                <table aria-label="出貨前後的單品庫存試算">
+                  <thead><tr><th scope="col">單品</th><th scope="col">出貨前</th><th scope="col">這批用量</th><th scope="col">預計剩下</th></tr></thead>
+                  <tbody><tr><th scope="row">濾杯</th><td>12 個</td><td>5 個</td><td>7 個</td></tr>
+                  <tr><th scope="row">濾紙</th><td>9 包</td><td>4 包</td><td class="wh-mark">5 包</td></tr></tbody>
+                </table>
+                <div class="wh-note">假設這批尚未扣庫存，且沒有其他進出貨。</div>
+              </div>
+              <div data-view="set" hidden>
+                <table aria-label="這批訂單的組合和單買明細">
+                  <thead><tr><th scope="col">品項</th><th scope="col">訂購量</th><th scope="col">用掉濾杯</th><th scope="col">用掉濾紙</th></tr></thead>
+                  <tbody><tr><th scope="row">A＋B</th><td>3 組</td><td>3 個</td><td class="wh-mark">3 包</td></tr>
+                  <tr><th scope="row">單買 A</th><td>2 個</td><td>2 個</td><td>0 包</td></tr>
+                  <tr><th scope="row">單買 B</th><td>1 包</td><td>0 個</td><td>1 包</td></tr></tbody>
+                </table>
+                <div class="wh-note">濾紙共用掉 4 包，其中 3 包是跟著手沖組一起出的。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>點「回看組合」，可以追到這 4 包濾紙分別用在哪裡。</figcaption>
+      </figure>
     </dd>
   </div>
 </dl>
-<figure class="wh-figure">
-  <div class="wh-label">HTML 介面示意 · 全通路庫存試算</div>
-  <div class="wh-window">
-    <div class="wh-bar">這批訂單要用掉多少貨？<small>示意資料</small></div>
-    <div class="wh-pad">
-      <div class="wh-switch" data-group="stock" role="group" aria-label="切換庫存試算的角度">
-        <button type="button" data-value="item" aria-pressed="true">看單品</button>
-        <button type="button" data-value="set" aria-pressed="false">回看組合</button>
-      </div>
-      <div aria-live="polite" aria-atomic="true">
-        <div data-view="item">
-          <table aria-label="出貨前後的單品庫存試算">
-            <thead><tr><th scope="col">單品</th><th scope="col">出貨前</th><th scope="col">這批用量</th><th scope="col">預計剩下</th></tr></thead>
-            <tbody><tr><th scope="row">濾杯</th><td>12 個</td><td>5 個</td><td>7 個</td></tr>
-            <tr><th scope="row">濾紙</th><td>9 包</td><td>4 包</td><td class="wh-mark">5 包</td></tr></tbody>
-          </table>
-          <div class="wh-note">假設這批尚未扣庫存，且沒有其他進出貨。</div>
-        </div>
-        <div data-view="set" hidden>
-          <table aria-label="這批訂單的組合和單買明細">
-            <thead><tr><th scope="col">品項</th><th scope="col">訂購量</th><th scope="col">用掉濾杯</th><th scope="col">用掉濾紙</th></tr></thead>
-            <tbody><tr><th scope="row">A＋B</th><td>3 組</td><td>3 個</td><td class="wh-mark">3 包</td></tr>
-            <tr><th scope="row">單買 A</th><td>2 個</td><td>2 個</td><td>0 包</td></tr>
-            <tr><th scope="row">單買 B</th><td>1 包</td><td>0 個</td><td>1 包</td></tr></tbody>
-          </table>
-          <div class="wh-note">濾紙共用掉 4 包，其中 3 包是跟著手沖組一起出的。</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <figcaption>點「回看組合」，可以追到這 4 包濾紙分別用在哪裡。</figcaption>
-</figure>
 <p>這裡有個小地方我自己很在意。上面算的 5 包，是假設這批訂單還沒扣帳、期間也沒有其他進出貨。各通路更新的時間不一定一樣，我要決定活動能開幾組，還會先確認庫存更新到哪一筆，免得把已經扣過的 4 包又扣一次。</p>
 
 <h2 id="sales">五、全通路 Dashboard，濾紙到底賣得好不好？</h2>
 <p>我覺得這裡最有趣。剛剛看庫存，發現濾紙用得比想像中多。可是打開銷售報表，只看濾紙這一列，生意看起來反而變差了。</p>
-<dl class="wh-compare" aria-labelledby="sales">
+<dl class="wh-compare wh-wide" aria-labelledby="sales">
   <div>
     <dt>優化前</dt>
     <dd>
-      <p>假設 10 月和 11 月各做了一檔活動，11 月就是前面那批訂單。兩檔的售價都一樣，濾杯一個 365 元、濾紙一包 95 元，手沖組一組 435 元。</p>
-      <p>通路乙的濾紙，上一檔單賣了 2 包，這一檔只賣 1 包。銷售金額從 190 元掉到 95 元。假如我只拿這一列來排下個月的進貨量，大概會想，濾紙是不是可以少進一點？</p>
-      <p>再看通路甲，手沖組從 1 組賣到 3 組，業績從 435 元變成 1,305 元。光這一列就多了 870 元。那我下個月是不是應該多推幾個組合？</p>
+      <div class="wh-copy">
+        <p>假設 10 月和 11 月各做了一檔活動，11 月就是前面那批訂單。兩檔的售價都一樣，濾杯一個 365 元、濾紙一包 95 元，手沖組一組 435 元。</p>
+        <p>通路乙的濾紙，上一檔單賣了 2 包，這一檔只賣 1 包。銷售金額從 190 元掉到 95 元。假如我只拿這一列來排下個月的進貨量，大概會想，濾紙是不是可以少進一點？</p>
+        <p>再看通路甲，手沖組從 1 組賣到 3 組，業績從 435 元變成 1,305 元。光這一列就多了 870 元。那我下個月是不是應該多推幾個組合？</p>
+      </div>
+      <figure class="wh-figure wh-before wh-split">
+        <div class="wh-label">HTML 介面示意 · 各看各的銷售報表</div>
+        <div class="wh-window">
+          <div class="wh-bar">兩份通路月報<small>示意資料</small></div>
+          <div class="wh-reports">
+            <div>
+              <div class="wh-product"><b>通路乙</b>單買濾紙</div>
+              <table aria-label="通路乙單買濾紙的銷售變化">
+                <thead><tr><th scope="col">月份</th><th scope="col">數量</th><th scope="col">金額</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">10 月</th><td>2 包</td><td>190 元</td></tr>
+                  <tr><th scope="row">11 月</th><td>1 包</td><td>95 元</td></tr>
+                </tbody>
+              </table>
+              <div class="wh-delta">
+                <svg aria-hidden="true" viewBox="0 0 50 24"><path d="M3 4 46 20m-9 3 9-3-4-8"/></svg>
+                單買濾紙少賣了 <b>95 元</b>
+              </div>
+            </div>
+            <div>
+              <div class="wh-product"><b>通路甲</b>手沖組</div>
+              <table aria-label="通路甲手沖組的銷售變化">
+                <thead><tr><th scope="col">月份</th><th scope="col">數量</th><th scope="col">金額</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">10 月</th><td>1 組</td><td>435 元</td></tr>
+                  <tr><th scope="row">11 月</th><td>3 組</td><td>1,305 元</td></tr>
+                </tbody>
+              </table>
+              <div class="wh-delta">
+                <svg aria-hidden="true" viewBox="0 0 50 24"><path d="M3 20 46 4m-9-3 9 3-4 8"/></svg>
+                手沖組多賣了 <b>870 元</b>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>單買濾紙少了 1 包，手沖組多了 2 組。把兩份報表攤開，我還得自己算，顧客到底多帶走幾包濾紙？</figcaption>
+      </figure>
     </dd>
   </div>
   <div>
     <dt>優化後</dt>
     <dd>
-      <p>現在我把各通路的銷售數量跟金額放在同一張 Dashboard。先看「總數量」，把手沖組拆回單品。上一檔濾紙是單買 2 包、組合帶走 1 包。這一檔是單買 1 包、組合帶走 3 包。</p>
-      <p>兩邊一加，濾紙從 <strong>3 包變成 4 包</strong>。有趣的是，兩檔顧客帶走的濾杯都剛好是 5 個。變的是買法，單買濾杯從 4 個變成 2 個，跟濾紙一起買的從 1 組變成 3 組。</p>
-      <p>再看「總金額」。手沖組多賣了 870 元，單買濾杯少了 730 元，單買濾紙少了 95 元。三筆合起來，這兩檔的業績從 2,085 元變成 2,130 元，<strong>差了 45 元</strong>。</p>
+      <div class="wh-copy">
+        <p>現在我把各通路的銷售數量跟金額放在同一張 Dashboard。先看「總數量」，把手沖組拆回單品。上一檔濾紙是單買 2 包、組合帶走 1 包。這一檔是單買 1 包、組合帶走 3 包。</p>
+        <p>兩邊一加，濾紙從 <strong>3 包變成 4 包</strong>。有趣的是，兩檔顧客帶走的濾杯都剛好是 5 個。變的是買法，單買濾杯從 4 個變成 2 個，跟濾紙一起買的從 1 組變成 3 組。</p>
+        <p>再看「總金額」。手沖組多賣了 870 元，單買濾杯少了 730 元，單買濾紙少了 95 元。三筆合起來，這兩檔的業績從 2,085 元變成 2,130 元，<strong>差了 45 元</strong>。</p>
+      </div>
+      <figure class="wh-figure wh-monthly">
+        <dialog class="wh-monthly-view" open aria-label="全通路商品銷售月表（示意資料）">
+          <div class="wh-monthly-top">
+            <div class="wh-label">HTML 介面示意 · 全通路 Dashboard</div>
+            <button type="button" class="wh-zoom" aria-expanded="false">放大月表</button>
+          </div>
+          <div class="wh-frame-wrap"></div>
+        </dialog>
+        <figcaption>示意資料。月表預設顯示「總金額」。切到「總數量」和「商品版本」，搜尋「體驗版」，就能對照例子裡的兩檔訂單（10 月、11 月）。<span class="wh-pan">左右滑動表格可看其他月份。</span></figcaption>
+      </figure>
     </dd>
   </div>
 </dl>
-<figure class="wh-figure wh-monthly">
-  <dialog class="wh-monthly-view" open aria-label="全通路商品銷售月表（示意資料）">
-    <div class="wh-monthly-top">
-      <div class="wh-label">HTML 介面示意 · 全通路 Dashboard</div>
-      <button type="button" class="wh-zoom" aria-expanded="false">放大月表</button>
-    </div>
-    <div class="wh-frame-wrap"></div>
-  </dialog>
-  <figcaption>示意資料。月表預設顯示「總金額」。切到「總數量」和「商品版本」，搜尋「體驗版」，就能對照例子裡的兩檔訂單（10 月、11 月）。<span class="wh-pan">左右滑動表格可看其他月份。</span></figcaption>
-</figure>
 <p><strong>同一批訂單，銷售表上是 4 包，庫存試算裡是 5 包。</strong>前者是這一檔賣掉的濾紙，後者是出完這批貨還剩的濾紙。今天還能接幾筆訂單，我會回去查最新的庫存。</p>
 <p>再切回「總金額」，搜尋「體驗版」，你會發現 10 月和 11 月的單品金額合計只有 1,650 元和 825 元。手沖組的錢跑去哪裡了？</p>
 <p>賣一組收了 435 元，倉庫確實要拿一個濾杯跟一包濾紙，但顧客只付了一次錢。所以看件數時，我把它拆開。看業績時，這 435 元就留在組合，算一次。把兩檔各自的組合金額加回來，才是上面的 2,085 元跟 2,130 元。</p>

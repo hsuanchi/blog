@@ -17,7 +17,7 @@ const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
 const description = '濾紙只單賣了 1 包，倉庫為什麼要撿 4 包？分享我最近怎麼整理各通路的撿貨單、用出貨單做個人化溝通、統一寄件標籤格式，再從庫存和銷售報表看組合商品。';
 const date = '2026-12-30T09:52:02+08:00';
-const modified = '2026-12-30T10:22:09+08:00';
+const modified = '2026-12-30T10:29:09+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -85,7 +85,13 @@ article.find('time.updated-time').attr('datetime',modified).text('2026 年 12 �
 article.find('.entry-thumb').html('<img width="1200" height="675" decoding="async" fetchpriority="high">');
 article.find('.entry-thumb img').attr({src:'../..'+cover,alt:title});
 article.find('.entry-content').attr('class','entry-content wh-story').html(await readFile(source('scripts/content/'+slug+'.html'),'utf8'));
-assert.equal($('.wh-figure').length,5);
+assert.equal($('.wh-compare').length,5);
+$('.wh-compare').each((_, pair) => {
+  assert.deepEqual($(pair).find('dt').map((_, el) => $(el).text()).get(),['優化前','優化後']);
+  assert.equal($(pair).find('dd > .wh-figure').length,2);
+  assert.equal($(pair).find('div:first-child > dd > .wh-before').length,1);
+  assert.equal($(pair).find('div:last-child > dd > .wh-figure:not(.wh-before)').length,1);
+});
 assert.equal($('link[href*="/posts/warehouse-operations.css"]').length,1);
 await save(route,$);
 const counts=await countArticleArchives(docs);
