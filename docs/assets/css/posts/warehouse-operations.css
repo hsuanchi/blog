@@ -17,7 +17,7 @@
 @media (min-width:992px) {
   .wh-story > ol, .wh-story .wh-ending p { line-height:1.92; letter-spacing:.006em; color:#2a2723 }
 }
-.wh-story h2 { font-size:clamp(22px,2.1vw,28px); line-height:1.55; text-wrap:pretty; margin:1.9em 0 .75em; scroll-margin-top:14px }
+.wh-story h2 { font-size:clamp(22px,2.1vw,28px); line-height:1.55; margin:1.9em 0 .75em; scroll-margin-top:14px }
 .wh-story [hidden] { display:none!important }
 .wh-story .wh-toc { margin:26px 0 32px; padding:16px 22px; font-size:16px; border:1px solid var(--line); border-radius:10px }
 .wh-toc summary { font-weight:600; cursor:pointer }
@@ -48,7 +48,7 @@
 @media (max-width:767px) {
   .wh-story #reading { font-size:17px; margin:1.65em 0 .7em }
   .wh-story .wh-reading { padding-inline-start:1.35em; font-size:clamp(14px,4.4vw,17px); line-height:1.6 }
-  .wh-story .wh-reading a { display:inline-block; max-width:100%; padding-block:7px; text-wrap:pretty }
+  .wh-story .wh-reading a { display:inline-block; max-width:100%; padding-block:7px }
 }
 
 /* Leave space for full paragraphs on both sides of each comparison. */
@@ -64,7 +64,7 @@
 .wh-story .wh-compare dd { padding:0; margin:0 }
 .wh-story .wh-compare dd p {
   margin:0; padding:0; color:inherit; font-size:clamp(16px,1.25vw,18px);
-  line-height:1.9; text-wrap:pretty; letter-spacing:.006em; orphans:2; widows:2;
+  line-height:1.9; letter-spacing:.006em; orphans:2; widows:2;
 }
 .wh-story .wh-compare dd p + p { margin-top:1em }
 .wh-story .wh-compare strong { color:#14213d }
@@ -156,11 +156,12 @@
 }
 @media (max-width:600px) {
   .wh-story .wh-toc { font-size:15px; padding:16px }
-  .wh-story h2 { font-size:22px; margin-top:1.7em; line-height:1.5; text-wrap:balance }
+  .wh-story h2 { font-size:22px; margin-top:1.7em; line-height:1.5 }
   .wh-story .wh-figure { margin:22px 0 26px }
 }
 
-.wh-figure figcaption, .wh-story > p, .wh-ending p { text-wrap:pretty }
+/* Safari's pretty wrapping leaves a wide empty strip in short Chinese paragraphs. */
+body.monster-story #main article .wh-story > p:not([class]) { text-wrap:wrap }
 @media(max-width:362px) {
   .entry-header.maxlist-article-header.wh-head .entry-title { font-size:clamp(22px,7.35vw,26px) }
 }
@@ -293,7 +294,7 @@
 @container example (max-width:335px) {
 }
 
-body.postid-11013 :is(#stock,#sorting), body.postid-11013 .guide-link:is([href="#stock"],[href="#sorting"]) span {
+body.postid-11013 .guide-link:is([href="#stock"],[href="#sorting"]) span {
   word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance;
 }
 .wh-story #sales { scroll-margin-top:14px }
@@ -337,17 +338,17 @@ body.postid-11013 :is(#stock,#sorting), body.postid-11013 .guide-link:is([href="
     padding:4px 9px; border-radius:5px; color:#554f48; background:#eae6de;
   }
   .wh-story .wh-compare > div + div .wh-stage { color:#9c3513; background:#ffe6d9 }
-  .wh-story .wh-case { display:block; color:#241f1a; text-wrap:pretty }
+  .wh-story .wh-case { display:block; color:#241f1a }
   .wh-story .wh-compare .wh-figure { margin-bottom:17px }
   .wh-story .wh-compare dd p, body.monster-story #main article .wh-story > p:not([class]), .wh-story > ol, .wh-story .wh-ending p {
     font:400 clamp(16px,4.32vw,17px)/1.82 var(--type);
-    color:#292622; letter-spacing:.01em; text-wrap:pretty;
+    color:#292622; letter-spacing:.01em;
   }
   .wh-story .wh-compare dd p + p { margin-top:.86em }
   body.monster-story #main article .wh-story > p:not([class]) { margin:0 0 17px }
   body.monster-story #main article .wh-story > h2 {
     margin:36px 0 14px; font:800 clamp(21px,5.7vw,24px)/1.42 var(--type);
-    letter-spacing:-.022em; color:#1e1b18; text-wrap:pretty;
+    letter-spacing:-.022em; color:#1e1b18;
   }
   body.monster-story #main article .wh-story h2 .chapter-number { font-size:0 }
   body.monster-story #main article .wh-story h2 .chapter-number::before {
@@ -422,7 +423,6 @@ body.postid-11013 :is(#stock,#sorting), body.postid-11013 .guide-link:is([href="
   }
   .wh-story .wh-monthly .wh-monthly-top .wh-example { flex:1.35; background:#eaf2ff; color:#174da5 }
   .wh-story .wh-monthly-view:modal .wh-monthly-top { padding-top:0 }
-  body.monster-story #main article .wh-story > h2 { text-wrap:balance }
 }
 
 /* Section 04 uses a single set of orders for both the worksheet and the pick list. */
@@ -496,7 +496,7 @@ body.monster-story #main article .wh-story > h2#picking { margin-bottom:8px }
 .wh-pick-take strong b { font-size:28px; line-height:1.23 }
 .wh-pick-take:has(:checked) strong { background:#e5f4ec; color:#226343 }
 .wh-pick-take:has(:checked)>span { text-decoration:line-through; color:#596c76 }
-.wh-pick-note { font-size:15px; line-height:1.7; margin:12px 0 0; color:#34302e; text-wrap:balance }
+.wh-pick-note { font-size:15px; line-height:1.7; margin:12px 0 0; color:#34302e }
 .wh-pick-note b { color:#202433; white-space:nowrap }
 @container example (max-width:805px) {
  .wh-pick-order { grid-template-columns:152px minmax(0,1fr) 126px; min-height:74px }
