@@ -181,7 +181,7 @@
 .wh-notepad em { color:var(--red); position:relative; font-weight:600; font-style:normal }
 .wh-notepad em::after { content:""; position:absolute; inset:-3px -6px; border:2px solid var(--coral); transform:rotate(19deg); border-radius:50% }
 
-/* Each row is an order at the packing table. A change of column marks a product switch. */
+/* Each row is one package. Multi-item orders span all three product columns. */
 .wh-route { --order:11%; --time:20%; padding:10px clamp(8px,3.4cqi,20px) 14px; font-size:clamp(13px,4cqi,15px); white-space:nowrap }
 .wh-route-head, .wh-route-list li { display:grid; align-items:center; grid-template-columns:var(--order) var(--time) repeat(3,minmax(0,1fr)); text-align:center }
 .wh-route-head { color:#495d76; font-size:clamp(12px,3.8cqi,14px); font-weight:600; padding-bottom:8px; border-bottom:1px solid var(--line) }
@@ -199,7 +199,7 @@
 }
 .wh-route-map polyline { fill:none; stroke:#768ca8; stroke-width:2.5px; stroke-linejoin:round; vector-effect:non-scaling-stroke }
 .wh-story .wh-route-list { list-style:none; padding:0; margin:0; font:inherit; color:var(--ink) }
-.wh-story .wh-route-list li { height:clamp(41px,12.5cqi,48px); padding:0; margin:0; font:inherit; letter-spacing:0 }
+.wh-story .wh-route-list li { height:clamp(38px,11.5cqi,45px); padding:0; margin:0; font:inherit; letter-spacing:0 }
 .wh-route-list li > b, .wh-route-list time { height:100%; display:grid; place-content:center; border-bottom:1px solid #edf1f6; color:inherit; font:inherit }
 .wh-route-list li > b { font-weight:650; font-size:16px }
 .wh-route-list time { color:#52657b; font-variant-numeric:tabular-nums }
@@ -210,15 +210,23 @@
 .wh-route-list .wh-cup { grid-column:3; color:var(--blue); background:#eaf2ff; border-color:#bacfee }
 .wh-route-list .wh-filter { grid-column:4 }
 .wh-route-list .wh-beans { grid-column:5; color:#814915; background:#fff3d9; border-color:#e6c48b }
+.wh-route-list .wh-together {
+  grid-column:3/-1; width:calc(100% - 4px); max-width:none; display:grid; align-items:center;
+  grid-template-columns:1fr 0 1fr 0 1fr; color:#5b6476; background:#fff; border-color:#a4b4c9;
+  box-shadow:0 1px 2px #2534490d; justify-items:center;
+}
+.wh-route-list .wh-together em { font-style:normal; color:var(--blue) }
+.wh-route-list .wh-together em:nth-of-type(2) { color:var(--red) }
+.wh-route-list .wh-together em:last-of-type { color:#814915 }
 .wh-route-foot { display:flex; align-items:center; justify-content:space-between; padding-top:12px; border-top:1px solid var(--line); font-weight:600 }
-.wh-route-foot span { word-spacing:-.08em }
+.wh-route-foot span { word-spacing:-.16em }
 .wh-route-foot b { padding:4px 10px; border-radius:5px; background:#eaf2ff; color:var(--blue) }
 .wh-before .wh-route-foot b { background:var(--rose); color:var(--red); box-shadow:inset 0 0 0 1px var(--edge) }
 
 @container example (max-width:335px) {
   .wh-route { padding-inline:6px }
   .wh-route-list li > span { word-spacing:-.12em }
-  .wh-route-foot span { font-size:12px; word-spacing:-.16em }
+  .wh-route-foot span { font-size:12px; word-spacing:-.26em; letter-spacing:-.02em }
   .wh-route-foot b { padding:4px 7px }
 }
 
