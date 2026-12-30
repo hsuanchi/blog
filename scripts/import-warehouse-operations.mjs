@@ -12,11 +12,12 @@ const template = path.join(root,'docs/post/chrome-extension-import/index.html');
 const route = '/post/'+slug+'/';
 const origin = 'https://www.maxlist.xyz';
 const canonical = origin+route;
-const headline = '最近我怎麼優化倉庫作業？';
+const headline = '倉庫優化經驗談';
 const topic = '電商小細節';
 const title = '【'+topic+'】'+headline;
 const description = '濾紙只單賣了 1 包，倉庫為什麼要撿 4 包？分享我最近怎麼整理各通路的撿貨單、用出貨單做個人化溝通、統一寄件標籤格式，再從庫存和銷售報表看組合商品。';
 const date = '2026-12-30T09:52:02+08:00';
+const modified = '2026-12-30T10:02:22+08:00';
 const id = '11013';
 const classes = 'post-'+id+' post type-post status-publish format-standard has-post-thumbnail hentry category-220 category-analytics tag-215 tag-709';
 const source = file => path.join(root,file);
@@ -42,7 +43,7 @@ const $ = load(await readFile(template,'utf8'));
 $('title').text(title+' - Max行銷誌');
 $('link[rel=canonical]').attr('href',canonical);
 for (const [key,value] of Object.entries({
-  description, 'article:published_time':date, 'article:modified_time':date,
+  description, 'article:published_time':date, 'article:modified_time':modified,
   'article:section':'數據分析', 'og:title':title, 'og:description':description, 'og:url':canonical,
   'og:image':origin+cover,'og:image:alt':title, 'og:image:width':'1200','og:image:height':'675',
   'twitter:title':title,'twitter:description':description,'twitter:image':origin+cover,
@@ -55,10 +56,10 @@ for (const [key,value] of Object.entries({
 const author = JSON.parse($('script.yoast-schema-graph').text())['@graph'].find(x=>x['@type']==='Person');
 const graph = [
   {'@type':'Article','@id':canonical+'#article',mainEntityOfPage:{'@id':canonical},headline:title,description,
-    author:{'@id':author['@id']},datePublished:date,dateModified:date,inLanguage:'zh-TW',
+    author:{'@id':author['@id']},datePublished:date,dateModified:modified,inLanguage:'zh-TW',
     articleSection:['數據分析'],keywords:['電商倉庫','個人化溝通','撿貨單','庫存統計','組合商品'],
     image:{'@type':'ImageObject',url:origin+cover,width:1200,height:675}},
-  {'@type':'WebPage','@id':canonical,url:canonical,name:title+' - Max行銷誌',description,datePublished:date,dateModified:date,inLanguage:'zh-TW'},
+  {'@type':'WebPage','@id':canonical,url:canonical,name:title+' - Max行銷誌',description,datePublished:date,dateModified:modified,inLanguage:'zh-TW'},
   author
 ];
 $('script.yoast-schema-graph').html(JSON.stringify({'@context':'https://schema.org','@graph':graph}));
@@ -79,7 +80,8 @@ const layer = {
   postCountOnPage:1,postCountTotal:1,postFormat:'standard'
 };
 analytics.html(analytics.html().replace(/var dataLayer_content = .*?;/, 'var dataLayer_content = '+JSON.stringify(layer)+';'));
-article.find('time').attr('datetime',date).text('2026 年 12 月 30 日');
+article.find('time.published-time').attr('datetime',date).text('2026 年 12 月 30 日');
+article.find('time.updated-time').attr('datetime',modified).text('2026 年 12 月 30 日');
 article.find('.entry-thumb').html('<img width="1200" height="675" decoding="async" fetchpriority="high">');
 article.find('.entry-thumb img').attr({src:'../..'+cover,alt:title});
 article.find('.entry-content').attr('class','entry-content wh-story').html(await readFile(source('scripts/content/'+slug+'.html'),'utf8'));
@@ -93,7 +95,7 @@ for (const dir of archives) {
   const row = archive('.posts-layout > .row').first();
   assert.equal(row.length,1);
   archive('#post-'+id).remove();
-  row.prepend('<article id="post-'+id+'" class="'+classes+' post-align-center post-vertical-align-middle col-lg-4 col-md-4"><div class="content-inner"><div class="entry-thumb"><a href="'+route+'" title="'+title+'"><img src="'+cover+'" width="1200" height="675" alt="'+title+'" loading="lazy" decoding="async"></a></div><header class="entry-header"><h2 class="title-post entry-title"><a href="'+route+'" rel="bookmark">'+title+'</a></h2></header><div class="entry-meta below-excerpt delimiter-dot"><span class="posted-on">最後更新時間 <a href="'+route+'" rel="bookmark"><time class="entry-date updated-time" datetime="'+date+'">2026 年 12 月 30 日</time></a></span></div></div></article>');
+  row.prepend('<article id="post-'+id+'" class="'+classes+' post-align-center post-vertical-align-middle col-lg-4 col-md-4"><div class="content-inner"><div class="entry-thumb"><a href="'+route+'" title="'+title+'"><img src="'+cover+'" width="1200" height="675" alt="'+title+'" loading="lazy" decoding="async"></a></div><header class="entry-header"><h2 class="title-post entry-title"><a href="'+route+'" rel="bookmark">'+title+'</a></h2></header><div class="entry-meta below-excerpt delimiter-dot"><span class="posted-on">最後更新時間 <a href="'+route+'" rel="bookmark"><time class="entry-date updated-time" datetime="'+modified+'">2026 年 12 月 30 日</time></a></span></div></div></article>');
   row.find('#post-'+id+' img').attr({
     srcset: thumb+' 480w, '+cover+' 1200w', sizes:'(max-width: 720px) 100vw, 480px'
   });
