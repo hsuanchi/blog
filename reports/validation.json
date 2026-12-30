@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-30T09:28:42.898Z",
+  "generatedAt": "2026-12-30T14:16:15.935Z",
   "files": {
-    "total": 11024,
-    "html": 856,
+    "total": 11026,
+    "html": 858,
     "assets": 10168
   },
   "componentCoverage": {
-    "header": 856,
-    "brand": 856,
+    "header": 858,
+    "brand": 858,
     "sidebar": 187,
-    "footer": 856
+    "footer": 858
   },
   "offlineCoverage": {
-    "runtime": 856,
-    "pagesWithoutPreloader": 856
+    "runtime": 858,
+    "pagesWithoutPreloader": 858
   },
   "analytics": {
-    "pagesWithGtm": 856,
+    "pagesWithGtm": 858,
     "gtmContainer": "GTM-WSG8N3Q",
     "ga4Delivery": "via-gtm",
     "ga4MeasurementId": "G-YR986G8PX3"
   },
   "seo": {
-    "pagesWithCanonical": 855,
+    "pagesWithCanonical": 857,
     "missingDescriptions": [],
     "missingIndexableH1": [],
     "missingImageAlts": [],
@@ -94,7 +94,7 @@
     "errors": []
   },
   "externalLinkNavigation": {
-    "linksChecked": 791,
+    "linksChecked": 795,
     "linksMissingAttributes": []
   },
   "netsuiteImageNavigation": {
