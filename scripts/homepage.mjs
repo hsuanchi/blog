@@ -7,7 +7,7 @@ export const HOMEPAGE_META = {
   title: "Max行銷誌｜行銷、數據與自動化",
   description: "寫給行銷人的數據筆記，從埋第一段追蹤碼，到讓程式替你工作。",
   site: "Max行銷誌",
-  modified: "2026-12-30T15:57:14+08:00",
+  modified: "2026-12-30T17:27:13+08:00",
   // Chat apps crop link previews to the centre square, so everything that matters sits in the middle 630px.
   image: "/image/home/share-08531532614a.jpg",
   alt: "橘色底鋪滿文章標題，上面是米白色大字「Max行銷誌」",

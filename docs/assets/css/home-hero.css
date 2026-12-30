@@ -1,4 +1,5 @@
-/* Homepage hero: every article title is the texture behind the blog's name, which stays solid.
+/* Homepage hero: every article title is the texture, and the blog's name shows through it.
+   On phones the letters stay solid, because the titles inside them are too small to read there.
    `npm run finalize` fills .mh-sea-titles (scripts/homepage.mjs), so new articles join on their own.
    Vertical positions are whole lines of titles (--lh), so the solid patches behind the label and the
    tagline never cut a line in half. */
@@ -37,8 +38,6 @@
   letter-spacing: -.045em;
   white-space: nowrap;
   color: var(--hero-cream);
-  z-index: 1;
-  pointer-events: none;
 }
 #maxlist-home .mh-sea h1 span:first-child { letter-spacing: -.06em; }
 #maxlist-home .mh-sea-titles {
@@ -50,17 +49,15 @@
   line-height: var(--lh);
   text-align: justify;
   word-break: break-all;
-  color: #cf4829;
+  color: rgba(120, 18, 0, .22);
+  mix-blend-mode: multiply;
 }
 #maxlist-home .mh-sea-titles a {
   color: inherit;
   transition: none;
 }
-/* A hovered title comes in front of the big letters, so it can be read whole before it is clicked. */
 #maxlist-home .mh-sea-titles a:hover {
-  position: relative;
-  z-index: 2;
-  color: var(--hero-cream);
+  color: #fff;
   background: var(--hero-ink);
   box-shadow: 0 0 0 2px var(--hero-ink);
 }
@@ -146,7 +143,12 @@
     font-size: 32.4cqw;
     line-height: 1.16;
     letter-spacing: -.05em;
+    z-index: 1;
+    pointer-events: none;
   }
+  /* The same tone as on wide screens, but opaque and behind the name. A hovered title comes in front. */
+  #maxlist-home .mh-sea-titles { color: #cf4829; mix-blend-mode: normal; }
+  #maxlist-home .mh-sea-titles a:hover { position: relative; z-index: 2; color: var(--hero-cream); }
   #maxlist-home .mh-sea h1 span { display: block; margin-left: 2.8cqw; }
   #maxlist-home .mh-sea h1 span:first-child {
     margin-left: 3.9cqw;
