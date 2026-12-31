@@ -161,7 +161,7 @@
   /* small phones: the button keeps its 44 px and grows upwards, away from the clock */
   #maxlist-home .mh-hero > * { --u: calc(var(--column) / 358); --button: max(44px, calc(46 * var(--u))); }
   /* the empty cards, until the script has drawn the first picture */
-  #maxlist-home .mh-hero:not([data-drawn]) canvas { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358 660' preserveAspectRatio='none'><g fill='none' stroke='%23e4e1da'><rect x='.5' y='.5' width='357' height='659' rx='18.5'/><rect x='184.5' y='480.5' width='163' height='79' rx='18.5'/></g><rect x='10' y='480' width='164' height='80' rx='19' fill='%23fcd9c8'/><rect x='10' y='570' width='338' height='80' rx='19' fill='%23e8603c'/></svg>") 0 0 / 100% 100%; }
+  #maxlist-home .mh-hero:not([data-drawn]) canvas { background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 358 660' preserveAspectRatio='none'><g fill='none' stroke='%23e4e1da'><rect x='.5' y='.5' width='357' height='659' rx='18.5'/><rect x='10.5' y='540.5' width='337' height='49' rx='18.5'/><rect x='10.5' y='600.5' width='337' height='49' rx='18.5'/></g><rect x='10' y='480' width='338' height='50' rx='19' fill='%23e8603c'/></svg>") 0 0 / 100% 100%; }
   #maxlist-home .mh-hero-name { width: 100%; }
   #maxlist-home .mh-hero h1 { left: calc(22 * var(--u)); top: calc(24 * var(--u)); font-size: calc(66.6 * var(--u)); line-height: 1; }
   #maxlist-home .mh-hero h1 b { display: inline; margin-left: .02em; line-height: 1; }
